@@ -2,6 +2,16 @@
 
 Commercial product demonstration for independent used car dealerships. The site uses the static files under `docs/`. English is at the root, Finnish at `fi.html` and Dutch at `nl.html`. Use the globe menu to keep the current section when switching language.
 
+## Preview
+
+![C1Drive on desktop](previews/desktop.jpg)
+
+| English | Suomi | Nederlands |
+| --- | --- | --- |
+| ![English on mobile](previews/en.jpg) | ![Suomi](previews/fi.jpg) | ![Nederlands](previews/nl.jpg) |
+
+[Download the site](https://github.com/kallesi/c1drive-web/archive/refs/heads/main.zip), extract the archive and open `docs/index.html`.
+
 ## Maintenance
 
 Edit the language copy in `translations.py`, or the HTML template in `build.py`. Run `python3 build.py` and commit the regenerated pages. Styles and behaviour live in `docs/site.css` and `docs/site.js`. Preview with `python3 -m http.server 8080 --directory docs`.
