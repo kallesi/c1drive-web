@@ -1,0 +1,17 @@
+# C1Drive dealership site
+
+Commercial product demonstration for independent used car dealerships. The site uses the static files under `docs/`. English is at the root, Finnish at `fi.html` and Dutch at `nl.html`. Use the globe menu to keep the current section when switching language.
+
+## Maintenance
+
+Edit the language copy in `translations.py`, or the HTML template in `build.py`. Run `python3 build.py` and commit the regenerated pages. Styles and behaviour live in `docs/site.css` and `docs/site.js`. Preview with `python3 -m http.server 8080 --directory docs`.
+
+For project checks install Python Playwright and Chromium, then run `python3 test_site.py`. The tests use a temporary localhost web server.
+
+## Hosting
+
+Use GitHub Pages with **Deploy from a branch**, **main** and **/docs**. All asset references are relative. No backend, external analytics or cookie storage is used by this project. The quote form prepares a mail draft for the visitor to review and send. GitHub hosts the pages and processes requests according to its privacy terms.
+
+## Credits and commercial review
+
+The illustrated cabin and street photography were generated for this site. The display previews are screenshots from C1 Drive 2.1.2. The colour selector shows the Wide layout. Other layouts are captured in blue. The founder story is adapted from the founder’s description. Before commercial rollout, confirm rights to product branding and assets, local business disclosures and compatibility with each head unit. See LICENSE and the bundled Manrope licence.

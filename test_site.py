@@ -1,0 +1,44 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
+Thread(target=server.serve_forever,daemon=True).start()
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
+    for lang in ['en','fi','nl']:
+        page=browser.new_page(reduced_motion='reduce')
+        errors=[]
+        page.on('pageerror',lambda e: errors.append(str(e)))
+        page.goto(f'http://127.0.0.1:{server.server_port}/docs/'+('index' if lang=='en' else lang)+'.html')
+        page.evaluate('document.fonts.ready')
+        for w in [1440,1024,840,768,390,320]:
+            page.set_viewport_size(dict(width=w,height=900))
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(lang,w)
+            page.screenshot(path=f'/tmp/web-{lang}-{w}.jpg',quality=84)
+        page.click('#menu')
+        page.click('nav a')
+        assert page.url.endswith('#demo')
+        for tab in page.locator('.tab').all():
+            tab.click()
+            assert tab.get_attribute('data-file') in page.locator('.monitor img').get_attribute('src')
+        for btn in page.locator('.paint').all():
+            btn.click()
+            assert btn.get_attribute('data-file') in page.locator('.monitor img').get_attribute('src')
+            page.locator('.monitor img').evaluate('img=>img.decode()')
+        page.click('.monitor')
+        assert page.locator('dialog').is_visible()
+        page.keyboard.press('Escape')
+        page.click('.faq summary')
+        assert page.locator('.faq p').first.is_visible()
+        page.fill('input[name=field0]','Auto & Co')
+        page.fill('input[name=field1]','C1 2010')
+        assert page.locator('form').evaluate('f=>f.checkValidity()')
+        assert page.locator('#mail').get_attribute('href')=='mailto:kalle.t.sipila@outlook.com'
+        page.click('#lang summary')
+        page.locator('#lang a').nth(1).click()
+        assert page.locator('html').get_attribute('lang')=='fi'
+        assert not errors,errors
+        print(lang,'passed')
+        page.close()
+    browser.close()
