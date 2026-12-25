@@ -4,6 +4,8 @@ Commercial product demonstration for independent used car dealerships. The site 
 
 ## Preview
 
+[View the full page](previews/full.jpg)
+
 ![C1Drive on desktop](previews/desktop.jpg)
 
 | English | Suomi | Nederlands |

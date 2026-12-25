@@ -29,6 +29,8 @@ with sync_playwright() as pw:
         page.click('.monitor')
         assert page.locator('dialog').is_visible()
         page.keyboard.press('Escape')
+        page.locator('#story img').scroll_into_view_if_needed()
+        page.locator('#story img').evaluate('img=>img.decode()')
         page.click('.faq summary')
         assert page.locator('.faq p').first.is_visible()
         page.fill('input[name=field0]','Auto & Co')
