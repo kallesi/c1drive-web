@@ -94,6 +94,8 @@ with sync_playwright() as pw:
         assert page.url.endswith('#demo')
         assert 'light-paint-red' in page.locator('.monitor img').get_attribute('src')
         page.locator('.paint').first.click()
+        assert page.locator('.tabs .tab').count()==6
+        assert page.locator('.tab[data-file=showroom]').is_visible()
         for tab in page.locator('.tab').all():
             tab.click()
             assert tab.get_attribute('data-file') in page.locator('.monitor img').get_attribute('src')
@@ -102,13 +104,13 @@ with sync_playwright() as pw:
             check_theme(page.locator('.monitor img'),tab.get_attribute('data-file')=='native-home')
             if tab.get_attribute('data-file') in ('drive','orbit'):
                 check_icon(tab, True)
-                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.9-day')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.3.1-day')
                 page.locator('.monitor img').evaluate('img=>img.decode()')
                 tab.click()
-                assert page.locator('.monitor img').get_attribute('src').endswith('.webp?v=2.2.9-day')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.webp?v=2.3.1-day')
                 tab.click()
                 check_icon(tab, True)
-                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.9-day')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.3.1-day')
                 tab.click()
         for layout in ['wide','native-home','light']:
             page.click(f'.tab[data-file="{layout}"]')
@@ -117,7 +119,7 @@ with sync_playwright() as pw:
                 name=layout if i==0 else {'wide':'','light':'light-','native-home':'dark-'}[layout]+btn.get_attribute('data-file')
                 for target in ['.display img','.monitor img']:
                     img=page.locator(target)
-                    assert img.get_attribute('src')==f'assets/{name}.webp?v=2.2.9-day'
+                    assert img.get_attribute('src')==f'assets/{name}.webp?v=2.3.1-day'
                     check_theme(img,layout=="native-home")
                     if layout!="native-home": check_clock(img,layout=="wide")
         page.click('.monitor')

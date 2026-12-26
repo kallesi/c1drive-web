@@ -26,7 +26,7 @@ en = {
  'demoBody': 'Picture a ten-year-old hatchback on Nettiauto or AutoScout24. A photo of its matching '
              'dashboard shows buyers what the upgrade adds. Try the paint colours and layouts '
              'below.',
- 'layouts': ['Light', 'Wide', 'Dark', 'Trip', 'Controls'],
+ 'layouts': ['Light', 'Wide', 'Dark', 'Trip', 'Controls', 'Showroom'],
  'layout': 'Screen view',
  'note': 'Design previews in an illustrated cabin. The demo uses English and simulated trip data.',
  'full': 'View full screen',
@@ -41,7 +41,7 @@ en = {
                ('Will C1Drive work with the radios we already fit?', 'Most aftermarket CarPlay radios that support a custom home screen are suitable. Send us a photo of the radio or its model number and we’ll check compatibility for you.'),
                ('Which models can you customise?', 'Send us the makes, models and years you sell most often. We’ll show you how the dashboard could look across your stock and quote for the models you choose.'),
                ('Can you integrate the owner’s manual for each car?', 'Yes. We match the manual to the model, year and engine. For example, a buyer can tap a high coolant reading to see the manufacturer’s instructions and the relevant handbook page. We check which readings the car can share through a compatible adapter before installation.'),
-               ('Will buyers need an internet connection?', 'No. The home screen works offline, even without a diagnostic adapter. Buyers can use it as soon as they get in the car.'),
+               ('Will buyers need an internet connection?', 'No. The home screen works without internet, GPS or a diagnostic adapter. In the showroom, you can show the car parked or animate the road beneath it without displaying simulated readings.'),
                ('Can I sell the demo with a car?',
                 'The demo is free. Your dealership may use the sample software for an internal '
                 'technical audit. Selling it or including it with a vehicle or head unit for sale '
@@ -168,7 +168,7 @@ fi = {
  'demoTitle': 'Näytä ero jo ennen koeajoa.',
  'demoBody': 'Kun myyt kymmenvuotiasta autoa Nettiautossa, kuva autoon sopivasta näytöstä kertoo '
              'enemmän kuin sana ”CarPlay-soitin”. Kokeile eri värejä ja näkymiä.',
- 'layouts': ['Vaalea', 'Laaja', 'Tumma', 'Matka', 'Säädöt'],
+ 'layouts': ['Vaalea', 'Laaja', 'Tumma', 'Matka', 'Säädöt', 'Esittely'],
  'layout': 'Näkymä',
  'note': 'Havainnekuvia kojelaudasta ja näytön ulkoasusta. Demo on englanninkielinen ja matkatiedot on simuloitu.',
  'full': 'Avaa koko näytölle',
@@ -183,7 +183,7 @@ fi = {
                ('Sopiiko C1Drive jo käyttämiimme soittimiin?', 'C1Drive sopii useimpiin jälkiasennettaviin CarPlay-soittimiin, joiden aloitusnäytön voi vaihtaa. Lähetä soittimen kuva tai mallinumero, niin tarkistamme yhteensopivuuden.'),
                ('Mihin automalleihin näkymän voi räätälöidä?', 'Kerro, mitä merkkejä, malleja ja vuosimalleja myytte eniten. Näytämme, miltä kojelauta voisi näyttää eri autoissa, ja teemme tarjouksen valitsemistanne malleista.'),
                ('Voiko auton käyttöohjekirjan liittää näyttöön?', 'Kyllä. Valitsemme käyttöohjekirjan mallin, vuosimallin ja moottorin mukaan. Esimerkiksi jäähdytysnesteen lämpötilaa napauttamalla ostaja näkee valmistajan toimintaohjeet ja viittauksen oikealle sivulle. Tarkistamme ennen asennusta, mitä tietoja autosta saadaan yhteensopivalla sovittimella.'),
-               ('Tarvitseeko ostaja verkkoyhteyden?', 'Ei. Aloitusnäyttö toimii ilman verkkoyhteyttä ja diagnostiikkasovitinta. Se on käyttövalmis heti, kun ostaja istuu autoon.'),
+               ('Tarvitseeko ostaja verkkoyhteyden?', 'Ei. Aloitusnäyttö toimii ilman verkkoyhteyttä, GPS:ää tai diagnostiikkasovitinta. Myymälässä voit näyttää auton paikallaan tai valita liikkuvan tiemaiseman. Näytölle ei tule keksittyjä mittarilukemia.'),
                ('Voinko myydä demon auton mukana?',
                 'Demo on ilmainen. Autoliikkeesi saa käyttää esimerkkiohjelmistoa sisäiseen tekniseen '
                 'arviointiin. Sen myynti erikseen tai auton tai soittimen mukana ilman kirjallista '
@@ -315,7 +315,7 @@ nl = {
  'demoTitle': 'Laat het verschil al vóór de proefrit zien.',
  'demoBody': 'Verkoop je een tien jaar oude auto op Marktplaats of AutoScout24? Laat met een '
              'interieurfoto zien wat de koper erbij krijgt. Probeer verschillende kleuren en indelingen.',
- 'layouts': ['Licht', 'Breed', 'Donker', 'Rit', 'Bediening'],
+ 'layouts': ['Licht', 'Breed', 'Donker', 'Rit', 'Bediening', 'Showroom'],
  'layout': 'Weergave',
  'note': 'Ontwerpvoorbeelden in een geïllustreerd interieur. De demo is Engelstalig en gebruikt gesimuleerde ritgegevens.',
  'full': 'Volledig scherm',
@@ -330,7 +330,7 @@ nl = {
                ('Werkt C1Drive met de radio’s die we al inbouwen?', 'De meeste achteraf ingebouwde CarPlay-radio’s met een aanpasbaar startscherm zijn geschikt. Stuur ons een foto of het modelnummer van de radio en we controleren het voor je.'),
                ('Voor welke modellen is maatwerk mogelijk?', 'Stuur ons de merken, modellen en bouwjaren die je het vaakst verkoopt. We laten zien hoe het dashboard er in die auto’s uit kan zien en maken een offerte voor de gekozen modellen.'),
                ('Kunnen jullie het instructieboekje van elke auto verwerken?', 'Ja. We kiezen het juiste boekje voor het model, het bouwjaar en de motor. Bij een hoge koelvloeistoftemperatuur kan de koper op de waarde tikken voor het advies van de fabrikant en het juiste paginanummer. Voor de installatie controleren we welke gegevens de auto via een geschikte adapter kan doorgeven.'),
-               ('Heeft de koper internet nodig?', 'Nee. Het startscherm werkt zonder internet en zonder diagnoseadapter. De koper kan het meteen gebruiken.'),
+               ('Heeft de koper internet nodig?', 'Nee. Het startscherm werkt zonder internet, gps of diagnoseadapter. In de showroom kun je de auto stilstaand tonen of de weg eronder laten bewegen, zonder fictieve meetwaarden te laten zien.'),
                ('Mag ik de demo meeverkopen met een auto?',
                 'De demo is gratis. Je autobedrijf mag de voorbeeldsoftware gebruiken voor een interne '
                 'technische audit. Verkoop zonder schriftelijke toestemming is in strijd met de '
