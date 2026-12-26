@@ -29,6 +29,8 @@ with sync_playwright() as pw:
         page.click('.display')
         assert 'native-home.webp' in page.locator('dialog img').get_attribute('src')
         page.keyboard.press('Escape')
+        assert '2 G' in page.locator('#performance p').inner_text()
+        assert '2 MB' in page.locator('.downloadSize').inner_text()
         for w in [1440,1024,840,768,390,320]:
             page.set_viewport_size(dict(width=w,height=900))
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(lang,w)
@@ -36,6 +38,7 @@ with sync_playwright() as pw:
                 check_icon(button, False)
             if w in [390,1440]:
                 page.locator('.clips').screenshot(path=f'/tmp/clips-{lang}-{w}.png')
+                page.locator('#performance').screenshot(path=f'/tmp/perf-{lang}-{w}.jpg')
                 page.locator('.bundle').screenshot(path=f'/tmp/bundle-{lang}-{w}.jpg')
                 page.locator('#demo').screenshot(path=f'/tmp/studio-{lang}-{w}.jpg')
                 section=page.locator('#diagnostics')
@@ -66,13 +69,13 @@ with sync_playwright() as pw:
             assert page.locator('.monitor img').evaluate('img=>img.naturalWidth') >= 896
             if tab.get_attribute('data-file') in ('drive','orbit'):
                 check_icon(tab, True)
-                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.5')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.6')
                 page.locator('.monitor img').evaluate('img=>img.decode()')
                 tab.click()
-                assert page.locator('.monitor img').get_attribute('src').endswith('.webp?v=2.2.5')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.webp?v=2.2.6')
                 tab.click()
                 check_icon(tab, True)
-                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.5')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.6')
                 tab.click()
         for layout in ['wide','native-home']:
             page.click(f'.tab[data-file="{layout}"]')
@@ -81,7 +84,7 @@ with sync_playwright() as pw:
                 name=layout if i==0 else ('dark-' if layout=='native-home' else '')+btn.get_attribute('data-file')
                 for target in ['.display img','.monitor img']:
                     img=page.locator(target)
-                    assert img.get_attribute('src')==f'assets/{name}.webp?v=2.2.5'
+                    assert img.get_attribute('src')==f'assets/{name}.webp?v=2.2.6'
                     img.evaluate('img=>img.decode()')
         page.click('.monitor')
         assert page.locator('dialog').is_visible()

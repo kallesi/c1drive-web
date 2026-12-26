@@ -1,11 +1,11 @@
 {
   "codes.webp": [
     "faults.png",
-    "3bc2a5631fb6eece4c82c36db9a26d4388504795235c3e4451a8cfd521eed400"
+    "98a7d5423e8020d7f007cdd4b3c8a76c78b00176a2a48e5c1efa014ba198672b"
   ],
   "controls.webp": [
     "controls.png",
-    "9a5703ff55db0c64936f411478601d51adf8438b07c4e9ccdebe4685ebbf9517"
+    "738099c301676ee22777c01e390f5091b23b7fcba0518b467eb8d3da158ae89a"
   ],
   "dark-paint-black.webp": [
     "dark-paint-black.png",
@@ -41,7 +41,7 @@
   ],
   "downshift.webp": [
     "downshift.png",
-    "2c62500755ab5d0ce9b25e02899e2bb21a758418df36ab478085168e1966fe4e"
+    "3dfcdf43d4bb3e8ad026effb1234caa519b84b6bd80cf650e1fc03fb99c319f9"
   ],
   "drive.gif": [
     "drive.gif",
@@ -53,19 +53,19 @@
   ],
   "handbook.webp": [
     "handbook.png",
-    "fd7b7b2ad9cc9d3be8f6d13f4a65155cc5d2010ab1bdd8aed4db4f08c91da290"
+    "e1d713b49df152eb0e014720cd69a063cc08974cd4b964cec1391bd6e8c542dc"
   ],
   "history.webp": [
     "graphs.png",
-    "47d41c738885482c832469313dde1be982418d6b532d061f54a68781f75c8951"
+    "4925ae1ec682aaf9b771fbbcb6934c6faa5bc6414a9bae290432f672a266c119"
   ],
   "light.webp": [
     "light.png",
-    "35e4cd90be8bd4bc039d3936e6c3a385d5b68c63dd080c8f1238efd4e05cf645"
+    "469b5ad479ce64ec944181d1ee214b479f572a9caf48ab98bf14d6ee7a13f6f8"
   ],
   "native-home.webp": [
     "native-home.png",
-    "fe05f9e76ce7c0551e8a634194f4b94968d4af080c15a6169bb43a9369f72bde"
+    "98ae5614b99b55bbc45817df95ee73476c18720454e3bbb0a84f2f33c45d0223"
   ],
   "orbit.gif": [
     "orbit.gif",
@@ -73,46 +73,46 @@
   ],
   "paint-black.webp": [
     "paint-black.png",
-    "daa6e2dedde6394c03489fed0e5591c31ff70f23b9a2e2a1dfacc31c162f140c"
+    "a91805709d28683cee0461924a7a7fe8a56127c6a9f08dc41c189e3a70f4e329"
   ],
   "paint-green.webp": [
     "paint-green.png",
-    "f05f355622065eb9071dcddc579d208e3eb678dd11d5256c30abfa42aa25f02f"
+    "ff8f37d2e27d4ed1d5bb8bc5d911cc5e5beaa2d50c73017d35eb3dbbc5fbce8d"
   ],
   "paint-orange.webp": [
     "paint-orange.png",
-    "9f18d25a68b93250255731ee3d88778f14f8822450532954c799b8f3bf7804f1"
+    "9ba5b52ae113ec46b1b6165bf8ad5515ce28e9b0393f77ee5c532b57f89ed914"
   ],
   "paint-red.webp": [
     "paint-red.png",
-    "8ac1fa4c0246ed2115c8f63f3aa84bb12e9d4af934faad87fd340629d2852ca2"
+    "8bb0c8640b86f275634481937f256c8132d3d4d7a5848deb8abe5094247fa5ae"
   ],
   "paint-slate.webp": [
     "paint-slate.png",
-    "dabe0b853414360a5bf773debc408701365961b66f2f15c817700cd684f98e6d"
+    "5c578e0f7cc7ad2b3501e4048efea1bef5b4cedbec34b3bed533b6841d63842e"
   ],
   "paint-teal.webp": [
     "paint-teal.png",
-    "781066bb634b78d06cace3b212e308169641e0e0e7ddbbac3935564f3f4e5c21"
+    "90615dd858883c778f56b937c7627a9688e59e137dee19c41a625a1b6862fa0c"
   ],
   "paint-violet.webp": [
     "paint-violet.png",
-    "aa3a0a91b331e4f0cba005a3197a150448468a62c6532a368e5079a6bca11ef0"
+    "12b442ed374cd3030aec11ceebb0f371741999bd6d2a1a5aaf738f5a9b72030c"
   ],
   "paint-white.webp": [
     "paint-white.png",
-    "2de68c3e1d10ba25b807d4e4b215d2e50e700bdb7fef7a9c369786c577169601"
+    "41fd323b9dadcc8dcf52c67155f1c9fce79c90bb7caf8f7f92fa206e85c4ee4f"
   ],
   "readings.webp": [
     "simulator.png",
-    "20e3409c2cbfa4fa6fa1cc07f8d1da382b9d553df23985c218e672561ba4006e"
+    "d58d66afe931595865976ec2a86210710e4435186cd24ae3dcfc631dac7d1c16"
   ],
   "upshift.webp": [
     "upshift.png",
-    "2f99248f94c9f77915ed85fb73c513a9ddf20edf81375adf32073f5721648d37"
+    "87a3d9d5f57d1c73e4208567ca30a135a1b9ceba6520372c9527fb07559d0dca"
   ],
   "wide.webp": [
     "wide.png",
-    "526e5cf2e4710c8499df70da9f18aafb91a39be7b16db70adf1dfa467e0cf9ee"
+    "bd454a10e4964f48202eb8c0ddc5d25af58c66ef4893339e34cfed0f46f3852a"
   ]
 }

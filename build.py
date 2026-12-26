@@ -3,7 +3,7 @@ import json
 from html import escape
 from translations import en,fi,nl
 
-release='2.2.5'
+release='2.2.6'
 media=json.dumps(json.loads(Path('media.json').read_text()),separators=(',',':'))
 email='kalle.t.sipila@outlook.com'
 languages={'en':('English',en),'fi':('Suomi',fi),'nl':('Nederlands',nl)}
@@ -59,7 +59,7 @@ def page(lang,t):
 <title>C1Drive — {t['title']}</title><meta name="description" content="{escape(t['body'])}">
 <meta name="theme-color" content="#0b0e11"><link rel="icon" href="assets/mark.svg">{alternatives}
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=studio2"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-studio2"></script></head>
+<link rel="stylesheet" href="site.css?v=studio3"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-studio3"></script></head>
 <body id="top">
 <header><div class="wrap bar">{logo}<nav id="nav">{nav}</nav>
 <div class="tools"><details id="lang"><summary aria-label="{t['language']}">{icon('globe')}{lang.upper()}{icon('down')}</summary><div>{links}</div></details>
@@ -85,7 +85,9 @@ def page(lang,t):
 <div class="clips" role="group" aria-label="{t['motion'][0]}">{motion}</div>
 <a class="diagnosticsLink" href="#diagnostics">{obdLink} ↓</a></div></div>
 <figure><div class="stage"><button class="monitor" aria-label="{t['full']}"><img class="shot" alt="C1Drive · Citroën C1" width="1024" height="600" src="assets/native-home.webp?v={release}"></button></div>
-<figcaption><span>{t['note']}</span><button class="zoom" aria-label="{t['full']}">{icon('expand')}</button></figcaption></figure><p class="audit">{t['audit']} <a href="https://github.com/kallesi/c1drive">{t['sample']} ↗</a></p></section>
+<figcaption><span>{t['note']}</span><button class="zoom" aria-label="{t['full']}">{icon('expand')}</button></figcaption></figure><p class="audit">{t['audit']} <a href="https://github.com/kallesi/c1drive">{t['sample']} ↗</a></p>
+<aside id="performance"><div><h3>{t['performance'][0]}</h3><p>{t['performance'][1]}</p></div>
+<div class="downloadSize"><strong>≈ 2 MB</strong><span>{t['performance'][2]}</span></div></aside></section>
 <section id="diagnostics" class="wrap block">
 <div class="obdCopy"><div class="eyebrow">{obdTag}</div><h2>{obdTitle}</h2><p>{obdBody}</p>
 <div class="obdTabs" role="group" aria-label="{obdTag}">{diagnostics}</div>

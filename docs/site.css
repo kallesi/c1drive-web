@@ -352,3 +352,9 @@ form .bundleField{display:flex;align-items:center;gap:12px;cursor:pointer;min-he
 .animation[aria-pressed=true] svg{fill:var(--dark)}
 .animation[aria-pressed=true] circle{fill:var(--accent)}
 .animation[aria-pressed=false] rect,.animation[aria-pressed=true] path{display:none}
+#performance{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6%;padding:clamp(22px,3vw,42px);border-radius:22px;background:var(--fog);min-width:0}
+#performance h3{font-size:clamp(21px,2vw,29px);letter-spacing:-.035em;margin-bottom:10px;line-height:1.2}
+#performance p{max-width:76ch;font-size:16px}
+.downloadSize{display:grid;gap:4px;padding-inline:clamp(24px,4vw,60px);border-left:1px solid var(--line);font-size:14px;color:var(--mute)}
+.downloadSize strong{font-size:clamp(28px,3vw,42px);letter-spacing:-.04em;color:var(--dark)}
+@media(max-width:960px){#performance{grid-row:7;grid-template-columns:1fr;gap:18px}.downloadSize{display:flex;align-items:center;gap:14px;padding:12px 0 0;border:0;border-top:1px solid var(--line)}}

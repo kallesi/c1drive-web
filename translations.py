@@ -21,6 +21,7 @@ en = {
               ('Keep existing features', 'A new home screen on top'),
               ('Ready for installation', 'Supplier preinstallation in China')],
  'demo': 'Interactive preview',
+ 'performance': ('Built for smooth operation on older radios.', 'C1Drive is designed for older CarPlay radios with as little as 2 GB of RAM. Our lightweight native software draws the car once and reuses that image while the wheels and road move. That leaves more processing power for the radio’s other functions.', 'Demo download'),
  'demoTitle': 'Show the difference before the test drive.',
  'demoBody': 'Picture a ten-year-old hatchback on Nettiauto or AutoScout24. A photo of its matching '
              'dashboard shows buyers what the upgrade adds. Try the Citroën C1 colours and layouts '
@@ -172,6 +173,7 @@ fi = {
               ('Tutut toiminnot säilyvät', 'Uusi aloitusnäyttö'),
               ('Valmiina asennukseen', 'Esiasennus Kiinassa')],
  'demo': 'Kokeile itse',
+ 'performance': ('Suunniteltu toimimaan sujuvasti myös vanhemmissa soittimissa.', 'C1Drive on suunniteltu myös vanhemmille CarPlay-soittimille, joissa on vain 2 Gt keskusmuistia. Kevyt natiivisovellus piirtää auton kerran ja käyttää samaa kuvaa pyörien ja tien liikkuessa. Näin soittimen muille toiminnoille jää enemmän tehoa.', 'Demon latauskoko'),
  'demoTitle': 'Näytä ero jo ennen koeajoa.',
  'demoBody': 'Kun myyt kymmenvuotiasta autoa Nettiautossa, kuva autoon sopivasta näytöstä kertoo '
              'enemmän kuin sana ”CarPlay-soitin”. Kokeile Citroën C1:n eri värejä ja näkymiä.',
@@ -326,6 +328,7 @@ nl = {
               ('Functies blijven behouden', 'Een nieuw startscherm'),
               ('Klaar voor inbouw', 'Voorinstallatie in China')],
  'demo': 'Interactieve demo',
+ 'performance': ('Ontworpen voor soepel gebruik op oudere radio’s.', 'C1Drive is ook ontwikkeld voor oudere CarPlay-radio’s met slechts 2 GB werkgeheugen. Onze lichte, native software tekent de auto één keer en hergebruikt dat beeld terwijl de wielen en de weg bewegen. Zo blijft er meer rekenkracht over voor de andere functies van de radio.', 'Downloadgrootte demo'),
  'demoTitle': 'Laat het verschil al vóór de proefrit zien.',
  'demoBody': 'Verkoop je een tien jaar oude auto op Marktplaats of AutoScout24? Laat met een '
              'interieurfoto zien wat de koper erbij krijgt. Probeer de kleuren en indelingen van de '
