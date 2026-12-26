@@ -39,13 +39,15 @@ with sync_playwright() as pw:
         for tab in page.locator('.tab').all():
             tab.click()
             assert tab.get_attribute('data-file') in page.locator('.monitor img').get_attribute('src')
+            page.locator('.monitor img').evaluate('img=>img.decode()')
+            assert page.locator('.monitor img').evaluate('img=>img.naturalWidth') >= 896
             if tab.get_attribute('data-file') in ('drive','orbit'):
-                assert page.locator('.monitor img').get_attribute('src').endswith('.gif')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.3')
                 page.locator('.monitor img').evaluate('img=>img.decode()')
                 tab.click()
-                assert page.locator('.monitor img').get_attribute('src').endswith('.webp')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.webp?v=2.2.3')
                 tab.click()
-                assert page.locator('.monitor img').get_attribute('src').endswith('.gif')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.3')
                 tab.click()
         for btn in page.locator('.paint').all():
             btn.click()
@@ -68,6 +70,8 @@ with sync_playwright() as pw:
         assert page.locator('output').inner_text()=='—'
         page.click('#reset')
         assert inputs.first.input_value()=='10' and inputs.last.input_value()=='50'
+        prices=page.locator('.plans article > strong').all_text_contents()
+        assert [''.join(filter(str.isdigit, price)) for price in prices]==['1470','2770',''],prices
         for i,link in enumerate(page.locator('.offer').all()):
             link.click()
             assert page.locator('select').evaluate('el=>el.selectedIndex')==i+1

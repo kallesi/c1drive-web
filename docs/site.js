@@ -19,6 +19,8 @@ all('#lang a').forEach(link => link.onclick = () => {
 function choose(group, selected){
   all(group).forEach(button => button.setAttribute('aria-pressed',button===selected))
 }
+const previewURL=(file,animated=false)=>
+  'assets/'+file+(animated?'.gif':'.webp')+'?v='+document.documentElement.dataset.release
 function show(){
   const tab=$('.tab[aria-pressed=true]')
   const paint=$('.paint[aria-pressed=true]')
@@ -32,7 +34,7 @@ function show(){
   $('#current').textContent=wide?paint.title:$('.paint').title
   choose('.swatch',all('.swatch').find(s=>s.dataset.file===paint.dataset.file))
   all('.shot').forEach(img=>{
-    img.src='assets/'+file+(animated?'.gif':'.webp')
+    img.src=previewURL(file,animated)
     img.alt='Citroën C1 · '+tab.textContent+' · '+$('#current').textContent
   })
 }
@@ -60,7 +62,7 @@ all('.obdScreen,.obdZoom').forEach(b=>b.onclick=()=>expandPreview($('.obdScreen 
 all('.obdTabs button').forEach(b=>b.onclick=()=>{
   choose('.obdTabs button',b)
   const screen=$('.obdScreen img')
-  screen.src='assets/'+b.dataset.screen+'.webp'
+  screen.src=previewURL(b.dataset.screen)
   screen.alt=b.textContent
   $('.obdHelp').textContent=b.dataset.help
 })
