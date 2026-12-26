@@ -39,15 +39,12 @@ en = {
                 'supported hardware, number of installations, licence and support in a written quote. '
                 'You arrange the hardware and fitting. We can coordinate software installation with '
                 'your supplier in China.'),
-               ('Will C1Drive work on my CarPlay radio?', 'C1Drive should work with any aftermarket CarPlay radio running Android 6 or newer that lets you set a custom home screen. The demo also targets units with 2 GB of RAM. Send us the model number and we’ll check the firmware with you.'),
+               ('Will C1Drive work with the radios we already fit?', 'Most aftermarket CarPlay radios that support a custom home screen are suitable. Send us a photo of the radio or its model number and we’ll check compatibility for you.'),
                ('Can I use it on other cars?',
                 'Yes, we can quote a custom design for another model. The current demo covers the '
                 'Citroën C1, Peugeot 107 and Toyota Aygo. Send a photo of the cars you sell most '
                 'often.'),
-               ('Does it include CarPlay or Android Auto?',
-                'The main shortcut opens the compatible receiver app already installed on your unit. '
-                'Phone projection requires its own compatible hardware and software. The launcher works '
-                'offline without an OBD adapter.'),
+               ('Will buyers need an internet connection?', 'No. The home screen works offline, even without a diagnostic adapter. Buyers can use it as soon as they get in the car.'),
                ('Can I sell the demo with a car?',
                 'The demo is free. Your dealership may use the sample software for an internal '
                 'technical audit. Selling it or including it with a vehicle or head unit for sale '
@@ -81,9 +78,7 @@ en = {
  'team': 'We know the Chinese head unit ecosystem, from firmware differences to factory preinstallation. Our team in China brings software engineers together with professional 3D modellers who have '
          '20 years of combined modelling experience.',
  'keep': 'Same functions. A more polished first impression.',
- 'keepBody': 'C1Drive changes the home screen and shortcuts. The head unit’s own apps and firmware stay '
-             'in place. We check the radio, reversing camera, steering wheel controls and phone '
-             'connection on your exact setup before rollout.',
+ 'keepBody': 'C1Drive gives the dashboard a fresh look while keeping the features buyers expect. Before rollout, we check the radio, reversing camera, steering wheel controls and phone connection in your car.',
  'market': 'The market',
  'marketTitle': 'Nearly 4.9 million cars aged 10–20.',
  'marketBody': 'In 2025, Finland had 1.25 million registered passenger cars in this age group and the '
@@ -112,7 +107,6 @@ en = {
              'Dealer Plus',
              'Bespoke',
              'Profit sharing'],
- 'ref': 'Technical references',
  'pricing': 'Pricing',
  'see': 'View pricing',
  'plansTitle': 'How much would you like to customise?',
@@ -190,14 +184,11 @@ fi = {
                 'ulkoasusta, laitetuesta, asennusmääristä, käyttöoikeuksista ja tuesta kirjallisessa '
                 'tarjouksessa. Liikkeesi vastaa laitteista ja asennuksesta autoon. Voimme sopia '
                 'ohjelmiston esiasennuksesta kiinalaisen toimittajan kanssa.'),
-               ('Sopiiko C1Drive CarPlay-soittimeeni?', 'C1Driven pitäisi toimia kaikissa jälkiasennettavissa CarPlay-soittimissa, joissa on vähintään Android 6 ja mahdollisuus vaihtaa oletusaloitusnäyttö. Demo on suunniteltu myös 2 Gt:n laitteille. Lähetä mallinumero, niin tarkistamme ohjelmistoversion kanssasi.'),
+               ('Sopiiko C1Drive jo käyttämiimme soittimiin?', 'C1Drive sopii useimpiin jälkiasennettaviin CarPlay-soittimiin, joiden aloitusnäytön voi vaihtaa. Lähetä soittimen kuva tai mallinumero, niin tarkistamme yhteensopivuuden.'),
                ('Entä muut automallit?',
                 'Teemme tarjouksen myös muista malleista. Nykyinen demo kattaa Citroën C1:n, Peugeot '
                 '107:n ja Toyota Aygon. Lähetä kuva liikkeesi myydyimmistä malleista.'),
-               ('Sisältyykö CarPlay tai Android Auto hintaan?',
-                'Pikavalinta avaa laitteeseen jo asennetun vastaanotinsovelluksen. Puhelimen '
-                'liittäminen edellyttää yhteensopivaa laitetta ja ohjelmistoa. Aloitusnäyttö toimii '
-                'ilman verkkoyhteyttä ja OBD-sovitinta.'),
+               ('Tarvitseeko ostaja verkkoyhteyden?', 'Ei. Aloitusnäyttö toimii ilman verkkoyhteyttä ja diagnostiikkasovitinta. Se on käyttövalmis heti, kun ostaja istuu autoon.'),
                ('Voinko myydä demon auton mukana?',
                 'Demo on ilmainen. Autoliikkeesi saa käyttää esimerkkiohjelmistoa sisäiseen tekniseen '
                 'arviointiin. Sen myynti erikseen tai auton tai soittimen mukana ilman kirjallista '
@@ -232,9 +223,7 @@ fi = {
  'team': 'Tunnemme kiinalaiset soittimet ohjelmistoversioista tehdasasennuksiin asti. Kiinan-tiimimme ohjelmistoinsinöörit työskentelevät yhdessä ammattimaisten 3D-mallintajien '
          'kanssa. Mallintajilla on yhteensä 20 vuoden kokemus.',
  'keep': 'Tutut toiminnot, viimeistelty ilme.',
- 'keepBody': 'C1Drive uudistaa aloitusnäytön ja pikavalinnat. Laitteen omat sovellukset ja '
-             'laiteohjelmisto säilyvät. Tarkistamme radion, peruutuskameran, ratin painikkeiden ja '
-             'puhelinyhteyden toiminnan kyseisellä kokoonpanolla ennen laajempaa käyttöönottoa.',
+ 'keepBody': 'C1Drive uudistaa kojelaudan ilmeen ja säilyttää ostajalle tutut toiminnot. Ennen käyttöönottoa tarkistamme autossa radion, peruutuskameran, ratin painikkeiden ja puhelinyhteyden toiminnan.',
  'market': 'Markkinat',
  'marketTitle': 'Lähes 4,9 miljoonaa 10–20-vuotiasta autoa.',
  'marketBody': 'Vuonna 2025 Suomessa oli tässä ikäluokassa 1,25 miljoonaa rekisteröityä henkilöautoa ja '
@@ -265,7 +254,6 @@ fi = {
              'Dealer Plus',
              'Täysin yksilöllinen',
              'Provisiomalli'],
- 'ref': 'Tekniset lähteet',
  'pricing': 'Hinnasto',
  'see': 'Katso hinnat',
  'plansTitle': 'Kuinka paljon haluat räätälöidä?',
@@ -346,14 +334,11 @@ nl = {
                 'ondersteunde apparatuur, het aantal installaties, de licentie en de begeleiding vast '
                 'in een offerte. Je regelt de schermen en de inbouw. Wij kunnen de voorinstallatie met '
                 'de leverancier in China afstemmen.'),
-               ('Werkt C1Drive op mijn CarPlay-radio?', 'C1Drive zou moeten werken op elke achteraf ingebouwde CarPlay-radio met Android 6 of hoger waarop je zelf het standaardstartscherm kunt kiezen. De demo is ook geschikt voor toestellen met 2 GB werkgeheugen. Stuur ons het modelnummer, dan controleren we samen de firmware.'),
+               ('Werkt C1Drive met de radio’s die we al inbouwen?', 'De meeste achteraf ingebouwde CarPlay-radio’s met een aanpasbaar startscherm zijn geschikt. Stuur ons een foto of het modelnummer van de radio en we controleren het voor je.'),
                ('Kan het ook voor andere auto’s?',
                 'Ja, we maken graag een offerte voor andere modellen. De huidige demo omvat de Citroën '
                 'C1, Peugeot 107 en Toyota Aygo. Stuur een foto van de modellen die je vaak verkoopt.'),
-               ('Zit CarPlay of Android Auto erbij?',
-                'De snelkoppeling opent de ontvangstapp die al op het toestel staat. Telefoonprojectie '
-                'vereist geschikte hardware en software. Het startscherm werkt offline en zonder '
-                'OBD-adapter.'),
+               ('Heeft de koper internet nodig?', 'Nee. Het startscherm werkt zonder internet en zonder diagnoseadapter. De koper kan het meteen gebruiken.'),
                ('Mag ik de demo meeverkopen met een auto?',
                 'De demo is gratis. Je autobedrijf mag de voorbeeldsoftware gebruiken voor een interne '
                 'technische audit. Verkoop zonder schriftelijke toestemming is in strijd met de '
@@ -388,9 +373,7 @@ nl = {
  'team': 'We kennen de Chinese autoradiomarkt, van firmwareverschillen tot installatie in de fabriek. Ons team in China bestaat uit softwareontwikkelaars en professionele 3D-modelleurs. De '
          'modelleurs hebben samen 20 jaar ervaring.',
  'keep': 'Dezelfde functies, een verzorgde eerste indruk.',
- 'keepBody': 'C1Drive vernieuwt het startscherm en de snelkoppelingen. De bestaande apps en firmware '
-             'blijven intact. Voor de uitrol controleren we de radio, achteruitrijcamera, '
-             'stuurwielbediening en telefoonverbinding op jouw specifieke toestel.',
+ 'keepBody': 'C1Drive geeft het dashboard een nieuwe uitstraling en behoudt de functies die kopers verwachten. Voor de levering testen we de radio, achteruitrijcamera, stuurwielbediening en telefoonverbinding in de auto.',
  'market': 'De markt',
  'marketTitle': 'Bijna 4,9 miljoen auto’s van 10 tot 20 jaar.',
  'marketBody': 'In 2025 telde Nederland 3,66 miljoen geregistreerde personenauto’s in deze '
@@ -421,7 +404,6 @@ nl = {
              'Dealer Plus',
              'Volledig op maat',
              'Winstdeling'],
- 'ref': 'Technische bronnen',
  'pricing': 'Prijzen',
  'see': 'Bekijk prijzen',
  'plansTitle': 'Hoeveel wil je laten aanpassen?',

@@ -69,13 +69,13 @@ with sync_playwright() as pw:
             assert page.locator('.monitor img').evaluate('img=>img.naturalWidth') >= 896
             if tab.get_attribute('data-file') in ('drive','orbit'):
                 check_icon(tab, True)
-                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.6')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.6-dock')
                 page.locator('.monitor img').evaluate('img=>img.decode()')
                 tab.click()
-                assert page.locator('.monitor img').get_attribute('src').endswith('.webp?v=2.2.6')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.webp?v=2.2.6-dock')
                 tab.click()
                 check_icon(tab, True)
-                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.6')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.6-dock')
                 tab.click()
         for layout in ['wide','native-home']:
             page.click(f'.tab[data-file="{layout}"]')
@@ -84,7 +84,7 @@ with sync_playwright() as pw:
                 name=layout if i==0 else ('dark-' if layout=='native-home' else '')+btn.get_attribute('data-file')
                 for target in ['.display img','.monitor img']:
                     img=page.locator(target)
-                    assert img.get_attribute('src')==f'assets/{name}.webp?v=2.2.6'
+                    assert img.get_attribute('src')==f'assets/{name}.webp?v=2.2.6-dock'
                     img.evaluate('img=>img.decode()')
         page.click('.monitor')
         assert page.locator('dialog').is_visible()

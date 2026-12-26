@@ -3,7 +3,7 @@ import json
 from html import escape
 from translations import en,fi,nl
 
-release='2.2.6'
+release='2.2.6-dock'
 media=json.dumps(json.loads(Path('media.json').read_text()),separators=(',',':'))
 email='kalle.t.sipila@outlook.com'
 languages={'en':('English',en),'fi':('Suomi',fi),'nl':('Nederlands',nl)}
@@ -116,7 +116,7 @@ def page(lang,t):
 <div class="summary"><h3>{t['money'][0]}</h3><output aria-live="polite"></output><div class="each">{t['money'][3]} <strong></strong></div>
 <div class="bars">{bars}</div><p>{t['disclaimer']}</p><a class="btn" href="#contact">{t['quote']}{icon('up')}</a></div>
 </div></section>
-<section id="faq" class="wrap block faq"><h2>{t['faq']}</h2><div>{faq}<p class="refs">{t['ref']} · <a href="https://developer.android.com/reference/android/content/Intent#CATEGORY_HOME">Android Home</a> · <a href="https://www.apple.com/ios/carplay/">Apple CarPlay</a> · <a href="https://www.android.com/auto/">Android Auto</a></p></div></section>
+<section id="faq" class="wrap block faq"><h2>{t['faq']}</h2><div>{faq}</div></section>
 <section id="contact"><div class="wrap block contact"><div><div class="eyebrow">{t['contact']}</div><h2>{t['cta']}</h2><p>{t['ctaBody']}</p><p class="team">{t['team']}</p><div class="address"><a href="mailto:{email}" id="mail">{email}</a><button type="button" id="copy" aria-label="{t['copy']}" data-done="{t['copied']}">{icon('copy')}</button></div></div>
 <form data-subject="{t['subject']}" action="mailto:{email}" method="post" enctype="text/plain"><label><span>{t['choice']}</span><select name="service">{options}</select></label>{fields}
 <label>{t['fields'][3]}<textarea name="details" maxlength="400" rows="3"></textarea></label>
