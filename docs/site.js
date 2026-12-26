@@ -62,7 +62,6 @@ function show(){
   $('.stage').style.setProperty('--finish',paint.style.getPropertyValue('--swatch'))
   const animated=tab.classList.contains('animation')
   all('.animation').forEach(button=>{
-    button.querySelector('span').textContent=button===tab?'■':'▶︎'
     button.setAttribute('aria-label',button===tab?button.dataset.stop:button.lastChild.textContent.trim())
   })
   let file=layout

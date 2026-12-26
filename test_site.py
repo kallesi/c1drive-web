@@ -2,6 +2,15 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
+def check_icon(button, playing):
+    svg=button.locator('svg')
+    circle=svg.locator('circle').bounding_box()
+    symbol=svg.locator('rect' if playing else 'path').bounding_box()
+    assert symbol and circle
+    for axis,dim in [('y','height'),('x','width')]:
+        # A triangle balances at its centroid, a third of its width from the base.
+        fraction=1/3 if axis=='x' and not playing else .5
+        assert abs(symbol[axis]+symbol[dim]*fraction-circle[axis]-circle[dim]/2)<.1
 server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
 Thread(target=server.serve_forever,daemon=True).start()
 with sync_playwright() as pw:
@@ -23,7 +32,10 @@ with sync_playwright() as pw:
         for w in [1440,1024,840,768,390,320]:
             page.set_viewport_size(dict(width=w,height=900))
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(lang,w)
+            for button in page.locator('.animation').all():
+                check_icon(button, False)
             if w in [390,1440]:
+                page.locator('.clips').screenshot(path=f'/tmp/clips-{lang}-{w}.png')
                 page.locator('.bundle').screenshot(path=f'/tmp/bundle-{lang}-{w}.jpg')
                 page.locator('#demo').screenshot(path=f'/tmp/studio-{lang}-{w}.jpg')
                 section=page.locator('#diagnostics')
@@ -32,6 +44,8 @@ with sync_playwright() as pw:
                 section.screenshot(path=f'/tmp/obd-{lang}-{w}.jpg')
                 page.evaluate('window.scrollTo(0,0)')
             page.screenshot(path=f'/tmp/web-{lang}-{w}.jpg',quality=84)
+            for button in page.locator('.animation').all():
+                check_icon(button, False)
             if w in [390,1440]:
                 page.locator('.services img').last.scroll_into_view_if_needed()
                 for img in page.locator('.services img').all(): img.evaluate('el=>el.decode()')
@@ -51,12 +65,14 @@ with sync_playwright() as pw:
             page.locator('.monitor img').evaluate('img=>img.decode()')
             assert page.locator('.monitor img').evaluate('img=>img.naturalWidth') >= 896
             if tab.get_attribute('data-file') in ('drive','orbit'):
-                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.3')
+                check_icon(tab, True)
+                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.4')
                 page.locator('.monitor img').evaluate('img=>img.decode()')
                 tab.click()
-                assert page.locator('.monitor img').get_attribute('src').endswith('.webp?v=2.2.3')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.webp?v=2.2.4')
                 tab.click()
-                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.3')
+                check_icon(tab, True)
+                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.4')
                 tab.click()
         for layout in ['wide','native-home']:
             page.click(f'.tab[data-file="{layout}"]')
@@ -65,7 +81,7 @@ with sync_playwright() as pw:
                 name=layout if i==0 else ('dark-' if layout=='native-home' else '')+btn.get_attribute('data-file')
                 for target in ['.display img','.monitor img']:
                     img=page.locator(target)
-                    assert img.get_attribute('src')==f'assets/{name}.webp?v=2.2.3'
+                    assert img.get_attribute('src')==f'assets/{name}.webp?v=2.2.4'
                     img.evaluate('img=>img.decode()')
         page.click('.monitor')
         assert page.locator('dialog').is_visible()
