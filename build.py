@@ -3,7 +3,7 @@ import json
 from html import escape
 from translations import en,fi,nl
 
-release='2.2.7-day'
+release='2.2.8-day'
 media=json.dumps(json.loads(Path('media.json').read_text()),separators=(',',':'))
 email='kalle.t.sipila@outlook.com'
 languages={'en':('English',en),'fi':('Suomi',fi),'nl':('Nederlands',nl)}
@@ -34,7 +34,7 @@ def page(lang,t):
     diagnostics=''.join(f'<button data-screen="{file}" data-help="{escape(helptext)}" aria-pressed="{str(i==0).lower()}">{label}</button>' for i,(file,label,helptext) in enumerate(zip(['readings','history','codes','handbook','upshift','downshift'],obdViews,obdHelp)))
     services=''.join(f"""<article><img src="assets/{picture}.webp" loading="lazy" alt="">
     <div><h3>{title}</h3><p>{body}</p><a class="offer" href="#contact" data-option="{i+1}">{cta}{icon('arrow')}</a></div></article>"""
-    for i,((title,body,cta),picture) in enumerate(zip(t['services'],['c1','supplier'])))
+    for i,((title,body,cta),picture) in enumerate(zip(t['services'],['city-car','supplier'])))
     plans=''
     for i,(name,price,description,features,action) in enumerate(t['plans'],3):
         points=''.join(f'<li>{feature}</li>' for feature in features)
@@ -59,7 +59,7 @@ def page(lang,t):
 <title>C1Drive — {t['title']}</title><meta name="description" content="{escape(t['body'])}">
 <meta name="theme-color" content="#0b0e11"><link rel="icon" href="assets/mark.svg">{alternatives}
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=studio3"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-studio3"></script></head>
+<link rel="stylesheet" href="site.css?v=studio4"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-studio4"></script></head>
 <body id="top">
 <header><div class="wrap bar">{logo}<nav id="nav">{nav}</nav>
 <div class="tools"><details id="lang"><summary aria-label="{t['language']}">{icon('globe')}{lang.upper()}{icon('down')}</summary><div>{links}</div></details>
@@ -68,7 +68,7 @@ def page(lang,t):
 <main>
 <section class="hero">
 <div class="cabin"><img fetchpriority="high" src="assets/cabin.webp" width="1774" height="887" alt="">
-<button class="display" aria-label="{t['expand']}"><img class="shot" fetchpriority="high" alt="C1Drive · Citroën C1" src="assets/light.webp?v={release}"></button>
+<button class="display" aria-label="{t['expand']}"><img class="shot" fetchpriority="high" alt="C1Drive · {t['vehicle'][0]}" src="assets/light.webp?v={release}"></button>
 <div class="quick" role="group" aria-label="{t['paint']}"><span>{t['paint']}</span>{paints.replace('class="paint"', 'class="swatch"')}</div></div>
 <div class="wrap intro"><div class="pitch">
 <div class="eyebrow">{t['tag']}</div><h1>{line1}<br><em>{line2}</em></h1>
@@ -78,13 +78,13 @@ def page(lang,t):
 <section class="wrap block demo" id="demo">
 <div class="desc"><div class="eyebrow">{t['demo']}</div><h2>{t['demoTitle']}</h2><p>{t['demoBody']}</p>
 <div class="configuration">
-<div class="vehicleName">Citroën C1 <span>1.0 · 2010</span></div>
+<div class="vehicleName">{t['vehicle'][0]}</div>
 <div class="label">{t['layout']}</div><div class="tabs" role="group" aria-label="{t['layout']}">{tabs}</div>
 <div class="label">{t['paint']} <span id="current" aria-live="polite">{t['colours'][0]}</span></div>
 <div class="paints" role="group" aria-label="{t['paint']}">{paints}</div>
 <div class="clips" role="group" aria-label="{t['motion'][0]}">{motion}</div>
 <a class="diagnosticsLink" href="#diagnostics">{obdLink} ↓</a></div></div>
-<figure><div class="stage"><button class="monitor" aria-label="{t['full']}"><img class="shot" alt="C1Drive · Citroën C1" width="1024" height="600" src="assets/light.webp?v={release}"></button></div>
+<figure><div class="stage"><button class="monitor" aria-label="{t['full']}"><img class="shot" alt="C1Drive · {t['vehicle'][0]}" width="1024" height="600" src="assets/light.webp?v={release}"></button></div>
 <figcaption><span>{t['note']}</span><button class="zoom" aria-label="{t['full']}">{icon('expand')}</button></figcaption></figure><p class="audit">{t['audit']} <a href="https://github.com/kallesi/c1drive">{t['sample']} ↗</a></p>
 <aside id="performance"><div><h3>{t['performance'][0]}</h3><p>{t['performance'][1]}</p></div>
 <div class="downloadSize"><strong>≈ 2 MB</strong><span>{t['performance'][2]}</span></div></aside></section>
@@ -100,7 +100,7 @@ def page(lang,t):
 <article class="bundle" id="website-bundle">
 <div><div class="eyebrow">{t['bundle'][0]}</div><h3>{t['bundle'][1]}</h3><p>{t['bundle'][2]}</p>
 <a class="bundleLink" href="#contact">{t['bundle'][3]}{icon('arrow')}</a></div>
-<div class="sampleSite" aria-hidden="true"><div>● ● ●</div><img loading="lazy" src="assets/c1.webp" alt=""><div class="sampleFoot"><strong>Citroën C1</strong><span>{t['bundle'][6]}</span></div></div>
+<div class="sampleSite" aria-hidden="true"><div>● ● ●</div><img loading="lazy" src="assets/city-car.webp" alt=""><div class="sampleFoot"><strong>{t['vehicle'][1]}</strong><span>{t['bundle'][6]}</span></div></div>
 </article>
 <div class="compat"><div>{icon('screen')}<h3>{t['keep']}</h3></div><p>{t['keepBody']}</p></div>
 </div></section>
@@ -124,6 +124,6 @@ def page(lang,t):
 <small>{t['hint']}</small><button class="btn">{t['send']}{icon('up')}</button><small>{t['privacy']}</small></form>
 </div></section></main>
 <footer><div class="wrap">{logo}<span>© 2026 C1Drive · {t['legal']}</span><a href="#top">{t['top']} ↑</a></div></footer>
-<dialog aria-label="{t['demo']}"><button aria-label="{t['close']}">{icon('close')}</button><img class="shot" alt="C1Drive · Citroën C1" src="assets/light.webp?v={release}"></dialog></body></html>'''
+<dialog aria-label="{t['demo']}"><button aria-label="{t['close']}">{icon('close')}</button><img class="shot" alt="C1Drive · {t['vehicle'][0]}" src="assets/light.webp?v={release}"></dialog></body></html>'''
 for code,(_,strings) in languages.items():
     Path('docs',('index' if code=='en' else code)+'.html').write_text(page(code,strings),encoding='utf-8')

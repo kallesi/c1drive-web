@@ -1,6 +1,6 @@
 en = {
  'bundle': ['Dealer website', 'From the first listing to the test drive.', 'Give buyers a modern, mobile-friendly place to browse your cars, view photos and request a test drive. We design your website and dashboard together, using your colours and logo.', 'Add a website to my quote', 'A custom dealership website can be bundled with any package. We quote it together with your software.', 'Include a custom dealership website in my quote', 'Book a test drive'],
- 'obd': ('Explore OBD2', 'Optional OBD2 integration', 'Car diagnostics on the same screen.', 'We offer full OBD2 integration for supported engine diagnostics. Connect a compatible ELM327 adapter over Bluetooth, BLE or USB. Your dealership decides whether to enable diagnostics. Available readings depend on the car.', ['Live readings', 'Live graphs', 'Fault codes', 'Handbook', 'Shift up', 'Shift down'], ['Check engine speed, coolant temperature, battery voltage and fuel trims at a glance.', 'Follow engine speed over a test drive. Switch readings to spot changes in temperature or load.', 'Read stored engine codes with plain-language descriptions. Here P0217 indicates overheating. Clearing a code requires confirmation and does not repair the fault.', 'Tap a reading for offline guidance. At 108 °C the coolant card explains how to stop safely and points to pages 19 and 70 of the 2010 Citroën C1 handbook.', 'Shift advice is available only in OBD2 mode. It uses vehicle speed and engine RPM to estimate the gear on the C1 1.0 five-speed manual. In third at 2,631 rpm, it suggests shifting up.', 'In OBD2 mode at 1,250 rpm in fourth, the display suggests shifting down. The driver decides based on traffic, load and road conditions.'], 'Simulator demo · No vehicle connected'),
+ 'obd': ('Explore OBD2', 'Optional OBD2 integration', 'Car diagnostics on the same screen.', 'We use the owner’s manual for each model and year to connect supported OBD2 readings with the manufacturer’s advice. Tap a warning to see what it means, what to do next and where to find it in the manual. Guidance works offline. Your dealership chooses whether to include diagnostics.', ['Live readings', 'Live graphs', 'Fault codes', 'Handbook', 'Shift up', 'Shift down'], ['Check engine speed, coolant temperature, battery voltage and fuel trims at a glance.', 'Follow engine speed over a test drive. Switch readings to spot changes in temperature or load.', 'Read stored engine codes with plain-language descriptions. Here P0217 indicates overheating. Clearing a code requires confirmation and does not repair the fault.', 'Tap a reading for offline guidance. At 108 °C the coolant card explains how to stop safely and shows advice from the vehicle handbook.', 'With live OBD2 speed and RPM, an optional arrow appears inside the speedometer. GPS alone suggests a cruising gear without showing the current gear. In third at 2,631 rpm, it suggests shifting up.', 'In OBD2 mode at 1,250 rpm in fourth, the display suggests shifting down. The driver decides based on traffic, load and road conditions.'], 'Simulator demo · No vehicle connected'),
  'motion': ['In motion', 'Drive', 'Rotate car', 'Stop'],
  'title': 'Custom dashboard software for used car dealers',
  'nav': ['Demo', 'Services', 'Pricing', 'Margin calculator', 'FAQ'],
@@ -9,8 +9,7 @@ en = {
  'language': 'Language',
  'tag': 'For used car dealers',
  'headline': 'A newer feel.<br>A stronger price.',
- 'body': 'We build custom software for Chinese CarPlay radio head units. Your dealership decides exactly how far to '
-         'go, from your logo and the cars you sell to a dashboard built from scratch.',
+ 'body': 'We tailor software for Chinese CarPlay radios to any make, model and year. You choose how far to go, from your dealership logo and matching vehicle graphics to a dashboard built from scratch.',
  'tryit': 'Free demo',
  'quote': 'Get a quote',
  'paint': 'Car colour',
@@ -20,11 +19,12 @@ en = {
  'benefits': [('Made for each car', 'Matching model and paint'),
               ('Keep existing features', 'A new home screen on top'),
               ('Ready for installation', 'Supplier preinstallation in China')],
+ 'vehicle': ('Your dashboard', 'City car'),
  'demo': 'Interactive preview',
  'performance': ('Built for smooth operation on older radios.', 'C1Drive is designed for older CarPlay radios with as little as 2 GB of RAM. Our lightweight native software draws the car once and reuses that image while the wheels and road move. That leaves more processing power for the radio’s other functions.', 'Demo download'),
  'demoTitle': 'Show the difference before the test drive.',
  'demoBody': 'Picture a ten-year-old hatchback on Nettiauto or AutoScout24. A photo of its matching '
-             'dashboard shows buyers what the upgrade adds. Try the Citroën C1 colours and layouts '
+             'dashboard shows buyers what the upgrade adds. Try the paint colours and layouts '
              'below.',
  'layouts': ['Light', 'Wide', 'Dark', 'Trip', 'Controls'],
  'layout': 'Screen view',
@@ -39,10 +39,8 @@ en = {
                 'You arrange the hardware and fitting. We can coordinate software installation with '
                 'your supplier in China.'),
                ('Will C1Drive work with the radios we already fit?', 'Most aftermarket CarPlay radios that support a custom home screen are suitable. Send us a photo of the radio or its model number and we’ll check compatibility for you.'),
-               ('Can I use it on other cars?',
-                'Yes, we can quote a custom design for another model. The current demo covers the '
-                'Citroën C1, Peugeot 107 and Toyota Aygo. Send a photo of the cars you sell most '
-                'often.'),
+               ('Which models can you customise?', 'Send us the makes, models and years you sell most often. We’ll show you how the dashboard could look across your stock and quote for the models you choose.'),
+               ('Can you integrate the owner’s manual for each car?', 'Yes. We match the manual to the model, year and engine. For example, a buyer can tap a high coolant reading to see the manufacturer’s instructions and the relevant handbook page. We check which readings the car can share through a compatible adapter before installation.'),
                ('Will buyers need an internet connection?', 'No. The home screen works offline, even without a diagnostic adapter. Buyers can use it as soon as they get in the car.'),
                ('Can I sell the demo with a car?',
                 'The demo is free. Your dealership may use the sample software for an internal '
@@ -137,7 +135,7 @@ en = {
  'sample': 'Review sample software'}
 fi = {
  'bundle': ['Autoliikkeen verkkosivut', 'Autoilmoituksesta koeajolle.', 'Asiakas voi selata vaihtoautoja, katsoa kuvia ja varata koeajon suoraan puhelimella. Suunnittelemme modernit verkkosivut ja auton näytön käyttöliittymän samalla ilmeellä, liikkeesi väreillä ja logolla.', 'Lisää verkkosivut tarjouspyyntöön', 'Voit yhdistää autoliikkeesi omat verkkosivut mihin tahansa pakettiin. Saat niistä ja ohjelmistosta yhteisen tarjouksen.', 'Pyydän tarjouksen myös autoliikkeeni verkkosivuista', 'Varaa koeajo'],
- 'obd': ('Tutustu OBD2-toimintoihin', 'Valinnainen OBD2-integraatio', 'Auton diagnostiikka samalla näytöllä.', 'Tarjoamme täyden OBD2-integraation auton tukemiin moottorin diagnostiikkatoimintoihin. Liitä yhteensopiva ELM327-sovitin Bluetooth-, BLE- tai USB-yhteydellä. Autoliikkeesi päättää, otetaanko diagnostiikka käyttöön. Saatavilla olevat tiedot riippuvat autosta.', ['Reaaliaikaiset arvot', 'Kuvaajat', 'Vikakoodit', 'Ohjekirja', 'Vaihda isommalle', 'Vaihda pienemmälle'], ['Näet yhdellä silmäyksellä kierrosluvun, jäähdytysnesteen lämpötilan, akun jännitteen ja polttoainekorjaukset.', 'Seuraa kierroslukua koeajon aikana. Vaihda mittausta nähdäksesi lämpötilan tai moottorin kuormituksen muutokset.', 'Lue tallennetut vikakoodit ja niiden selitykset. Esimerkin P0217 kertoo ylikuumenemisesta. Koodin poisto edellyttää vahvistusta eikä korjaa vikaa.', 'Napauta lukemaa, niin saat ohjeet myös ilman verkkoyhteyttä. Kun jäähdytysnesteen lämpötila on 108 °C, näet pysähtymisohjeet ja viittaukset vuoden 2010 Citroën C1:n ohjekirjan sivuille 19 ja 70.', 'Vaihdeopastin toimii vain OBD2-tilassa. Se arvioi C1 1.0:n viisivaihteisen käsivaihteiston vaihteen nopeuden ja kierrosluvun perusteella. Kolmosella 2 631 r/min kohdalla se suosittelee isompaa vaihdetta.', 'Kun kierrosluku on OBD2-tilassa nelosella 1 250 r/min, näyttö ehdottaa pienempää vaihdetta. Kuljettaja päättää vaihdosta liikenteen, kuorman ja keliolosuhteiden mukaan.'], 'Simulaatio · Autoa ei ole yhdistetty'),
+ 'obd': ('Tutustu OBD2-toimintoihin', 'Valinnainen OBD2-integraatio', 'Auton diagnostiikka samalla näytöllä.', 'Yhdistämme auton tukemat OBD2-lukemat valmistajan ohjeisiin juuri kyseisen mallin ja vuosimallin käyttöohjekirjan avulla. Varoitusta napauttamalla näet, mitä se tarkoittaa, miten toimia ja mistä ohje löytyy kirjasta. Ohjeet toimivat myös ilman verkkoyhteyttä. Liikkeesi päättää, otetaanko diagnostiikka käyttöön.', ['Reaaliaikaiset arvot', 'Kuvaajat', 'Vikakoodit', 'Ohjekirja', 'Vaihda isommalle', 'Vaihda pienemmälle'], ['Näet yhdellä silmäyksellä kierrosluvun, jäähdytysnesteen lämpötilan, akun jännitteen ja polttoainekorjaukset.', 'Seuraa kierroslukua koeajon aikana. Vaihda mittausta nähdäksesi lämpötilan tai moottorin kuormituksen muutokset.', 'Lue tallennetut vikakoodit ja niiden selitykset. Esimerkin P0217 kertoo ylikuumenemisesta. Koodin poisto edellyttää vahvistusta eikä korjaa vikaa.', 'Napauta lukemaa, niin saat ohjeet myös ilman verkkoyhteyttä. Kun jäähdytysnesteen lämpötila on 108 °C, näet pysähtymisohjeet ja auton ohjekirjan neuvot.', 'Kun nopeus ja kierrosluku saadaan OBD2:n kautta, nopeusmittari voi näyttää vaihtonuolen. Pelkän GPS-nopeuden perusteella näytetään vaihdesuositus ilman tietoa nykyisestä vaihteesta. Kolmosella 2 631 r/min kohdalla se suosittelee isompaa vaihdetta.', 'Kun kierrosluku on OBD2-tilassa nelosella 1 250 r/min, näyttö ehdottaa pienempää vaihdetta. Kuljettaja päättää vaihdosta liikenteen, kuorman ja keliolosuhteiden mukaan.'], 'Simulaatio · Autoa ei ole yhdistetty'),
  'motion': ['Liikkeessä', 'Ajo', 'Pyöritä autoa', 'Pysäytä'],
  'title': 'Räätälöity ohjelmisto kiinalaisiin CarPlay-soittimiin',
  'nav': ['Demo', 'Palvelut', 'Hinnasto', 'Katelaskuri', 'Kysymyksiä'],
@@ -146,8 +144,7 @@ fi = {
  'language': 'Kieli',
  'tag': 'Vaihtoautoliikkeille',
  'headline': 'Uudempi ilme.<br>Parempi hinta.',
- 'body': 'Räätälöimme kiinalaisten CarPlay-soittimien ohjelmistot autoliikkeellesi. Päätät itse, kuinka paljon '
-         'muutetaan. Voit valita oman logon ja automallit tai tilata koko ohjelmiston alusta asti.',
+ 'body': 'Räätälöimme kiinalaisten CarPlay-soittimien ohjelmistot kaikille automerkeille, malleille ja vuosimalleille. Sinä päätät laajuuden liikkeesi logosta ja auton näköisestä 3D-mallista kokonaan uuteen käyttöliittymään.',
  'tryit': 'Ilmainen demo',
  'quote': 'Pyydä tarjous',
  'paint': 'Auton väri',
@@ -165,11 +162,12 @@ fi = {
  'benefits': [('Auton oma ilme', 'Malli ja väri auton mukaan'),
               ('Tutut toiminnot säilyvät', 'Uusi aloitusnäyttö'),
               ('Valmiina asennukseen', 'Esiasennus Kiinassa')],
+ 'vehicle': ('Oma näkymä', 'Kaupunkiauto'),
  'demo': 'Kokeile itse',
  'performance': ('Suunniteltu toimimaan sujuvasti myös vanhemmissa soittimissa.', 'C1Drive on suunniteltu myös vanhemmille CarPlay-soittimille, joissa on vain 2 Gt keskusmuistia. Kevyt natiivisovellus piirtää auton kerran ja käyttää samaa kuvaa pyörien ja tien liikkuessa. Näin soittimen muille toiminnoille jää enemmän tehoa.', 'Demon latauskoko'),
  'demoTitle': 'Näytä ero jo ennen koeajoa.',
  'demoBody': 'Kun myyt kymmenvuotiasta autoa Nettiautossa, kuva autoon sopivasta näytöstä kertoo '
-             'enemmän kuin sana ”CarPlay-soitin”. Kokeile Citroën C1:n eri värejä ja näkymiä.',
+             'enemmän kuin sana ”CarPlay-soitin”. Kokeile eri värejä ja näkymiä.',
  'layouts': ['Vaalea', 'Laaja', 'Tumma', 'Matka', 'Säädöt'],
  'layout': 'Näkymä',
  'note': 'Havainnekuvia kojelaudasta ja näytön ulkoasusta. Demo on englanninkielinen ja matkatiedot on simuloitu.',
@@ -183,9 +181,8 @@ fi = {
                 'tarjouksessa. Liikkeesi vastaa laitteista ja asennuksesta autoon. Voimme sopia '
                 'ohjelmiston esiasennuksesta kiinalaisen toimittajan kanssa.'),
                ('Sopiiko C1Drive jo käyttämiimme soittimiin?', 'C1Drive sopii useimpiin jälkiasennettaviin CarPlay-soittimiin, joiden aloitusnäytön voi vaihtaa. Lähetä soittimen kuva tai mallinumero, niin tarkistamme yhteensopivuuden.'),
-               ('Entä muut automallit?',
-                'Teemme tarjouksen myös muista malleista. Nykyinen demo kattaa Citroën C1:n, Peugeot '
-                '107:n ja Toyota Aygon. Lähetä kuva liikkeesi myydyimmistä malleista.'),
+               ('Mihin automalleihin näkymän voi räätälöidä?', 'Kerro, mitä merkkejä, malleja ja vuosimalleja myytte eniten. Näytämme, miltä kojelauta voisi näyttää eri autoissa, ja teemme tarjouksen valitsemistanne malleista.'),
+               ('Voiko auton käyttöohjekirjan liittää näyttöön?', 'Kyllä. Valitsemme käyttöohjekirjan mallin, vuosimallin ja moottorin mukaan. Esimerkiksi jäähdytysnesteen lämpötilaa napauttamalla ostaja näkee valmistajan toimintaohjeet ja viittauksen oikealle sivulle. Tarkistamme ennen asennusta, mitä tietoja autosta saadaan yhteensopivalla sovittimella.'),
                ('Tarvitseeko ostaja verkkoyhteyden?', 'Ei. Aloitusnäyttö toimii ilman verkkoyhteyttä ja diagnostiikkasovitinta. Se on käyttövalmis heti, kun ostaja istuu autoon.'),
                ('Voinko myydä demon auton mukana?',
                 'Demo on ilmainen. Autoliikkeesi saa käyttää esimerkkiohjelmistoa sisäiseen tekniseen '
@@ -285,7 +282,7 @@ fi = {
  'sample': 'Tutustu esimerkkiohjelmistoon'}
 nl = {
  'bundle': ['Website voor je autobedrijf', 'Van advertentie tot proefrit.', 'Laat kopers op hun telefoon je aanbod bekijken, door foto’s bladeren en een proefrit aanvragen. We ontwerpen een moderne website en het dashboard in dezelfde huisstijl, met je eigen kleuren en logo.', 'Voeg een website toe aan mijn aanvraag', 'Je kunt elk pakket combineren met een website op maat voor je autobedrijf. Je ontvangt één offerte voor de website en de software.', 'Neem een website op maat op in mijn offerte', 'Plan een proefrit'],
- 'obd': ('Bekijk OBD2', 'Optionele OBD2-integratie', 'Autodiagnose op hetzelfde scherm.', 'We bieden volledige OBD2-integratie voor de motordiagnose die de auto ondersteunt. Sluit een geschikte ELM327-adapter aan via Bluetooth, BLE of USB. Je autobedrijf bepaalt of de functie aanstaat. Welke gegevens beschikbaar zijn, verschilt per auto.', ['Live waarden', 'Grafieken', 'Foutcodes', 'Handboek', 'Opschakelen', 'Terugschakelen'], ['Bekijk het toerental, de koelvloeistoftemperatuur, de accuspanning en de brandstofcorrecties in één oogopslag.', 'Volg het toerental tijdens een proefrit. Wissel van meetwaarde om veranderingen in temperatuur of motorbelasting te zien.', 'Lees opgeslagen motorcodes met uitleg. In dit voorbeeld wijst P0217 op oververhitting. Wissen vereist bevestiging en verhelpt de storing niet.', 'Tik op een waarde voor offline uitleg. Bij 108 °C zie je hoe je veilig stopt en waar je dit terugvindt in het instructieboekje van de Citroën C1 uit 2010 (p. 19 en 70).', 'Schakeladvies werkt alleen in de OBD2-modus. Het systeem schat de versnelling van de handgeschakelde C1 1.0 met vijf versnellingen op basis van snelheid en toerental. In de derde versnelling bij 2.631 tpm adviseert het scherm om op te schakelen.', 'In de OBD2-modus bij 1.250 tpm in de vierde versnelling adviseert het scherm om terug te schakelen. De bestuurder beslist op basis van verkeer, belading en wegomstandigheden.'], 'Simulatie · Geen auto verbonden'),
+ 'obd': ('Bekijk OBD2', 'Optionele OBD2-integratie', 'Autodiagnose op hetzelfde scherm.', 'Met het instructieboekje van het juiste model en bouwjaar koppelen we ondersteunde OBD2-waarden aan het advies van de fabrikant. Tik op een waarschuwing om te zien wat die betekent, wat je moet doen en waar het in het boekje staat. De uitleg werkt ook offline. Je kiest zelf of je diagnosefuncties aanbiedt.', ['Live waarden', 'Grafieken', 'Foutcodes', 'Handboek', 'Opschakelen', 'Terugschakelen'], ['Bekijk het toerental, de koelvloeistoftemperatuur, de accuspanning en de brandstofcorrecties in één oogopslag.', 'Volg het toerental tijdens een proefrit. Wissel van meetwaarde om veranderingen in temperatuur of motorbelasting te zien.', 'Lees opgeslagen motorcodes met uitleg. In dit voorbeeld wijst P0217 op oververhitting. Wissen vereist bevestiging en verhelpt de storing niet.', 'Tik op een waarde voor offline uitleg. Bij 108 °C zie je hoe je veilig stopt en wat het instructieboekje adviseert.', 'Met snelheid en toerental via OBD2 kan de snelheidsmeter een schakelpijl tonen. Met alleen GPS zie je een aanbevolen versnelling zonder weergave van de huidige versnelling. In de derde versnelling bij 2.631 tpm adviseert het scherm om op te schakelen.', 'In de OBD2-modus bij 1.250 tpm in de vierde versnelling adviseert het scherm om terug te schakelen. De bestuurder beslist op basis van verkeer, belading en wegomstandigheden.'], 'Simulatie · Geen auto verbonden'),
  'motion': ['In beweging', 'Rijden', 'Auto draaien', 'Stop'],
  'title': 'Dashboardsoftware op maat voor occasionbedrijven',
  'nav': ['Demo', 'Diensten', 'Prijzen', 'Marge berekenen', 'Veelgestelde vragen'],
@@ -294,8 +291,7 @@ nl = {
  'language': 'Taal',
  'tag': 'Voor occasionbedrijven',
  'headline': 'Jongere uitstraling.<br>Sterkere prijs.',
- 'body': 'Wij maken software op maat voor de Chinese CarPlay-radio’s van je autobedrijf. Jij bepaalt hoe '
-         'ver we gaan, van je eigen logo en automodellen tot een compleet nieuw dashboard.',
+ 'body': 'We maken software voor Chinese CarPlay-radio’s op maat voor elk merk, model en bouwjaar. Jij bepaalt hoe ver we gaan, van je bedrijfslogo en een herkenbaar 3D-model van de auto tot een volledig nieuw dashboard.',
  'tryit': 'Gratis demo',
  'quote': 'Offerte aanvragen',
  'paint': 'Autokleur',
@@ -313,12 +309,12 @@ nl = {
  'benefits': [('Op maat per auto', 'Bijpassend model en lakkleur'),
               ('Functies blijven behouden', 'Een nieuw startscherm'),
               ('Klaar voor inbouw', 'Voorinstallatie in China')],
+ 'vehicle': ('Jouw dashboard', 'Stadsauto'),
  'demo': 'Interactieve demo',
  'performance': ('Ontworpen voor soepel gebruik op oudere radio’s.', 'C1Drive is ook ontwikkeld voor oudere CarPlay-radio’s met slechts 2 GB werkgeheugen. Onze lichte, native software tekent de auto één keer en hergebruikt dat beeld terwijl de wielen en de weg bewegen. Zo blijft er meer rekenkracht over voor de andere functies van de radio.', 'Downloadgrootte demo'),
  'demoTitle': 'Laat het verschil al vóór de proefrit zien.',
  'demoBody': 'Verkoop je een tien jaar oude auto op Marktplaats of AutoScout24? Laat met een '
-             'interieurfoto zien wat de koper erbij krijgt. Probeer de kleuren en indelingen van de '
-             'Citroën C1.',
+             'interieurfoto zien wat de koper erbij krijgt. Probeer verschillende kleuren en indelingen.',
  'layouts': ['Licht', 'Breed', 'Donker', 'Rit', 'Bediening'],
  'layout': 'Weergave',
  'note': 'Ontwerpvoorbeelden in een geïllustreerd interieur. De demo is Engelstalig en gebruikt gesimuleerde ritgegevens.',
@@ -332,9 +328,8 @@ nl = {
                 'in een offerte. Je regelt de schermen en de inbouw. Wij kunnen de voorinstallatie met '
                 'de leverancier in China afstemmen.'),
                ('Werkt C1Drive met de radio’s die we al inbouwen?', 'De meeste achteraf ingebouwde CarPlay-radio’s met een aanpasbaar startscherm zijn geschikt. Stuur ons een foto of het modelnummer van de radio en we controleren het voor je.'),
-               ('Kan het ook voor andere auto’s?',
-                'Ja, we maken graag een offerte voor andere modellen. De huidige demo omvat de Citroën '
-                'C1, Peugeot 107 en Toyota Aygo. Stuur een foto van de modellen die je vaak verkoopt.'),
+               ('Voor welke modellen is maatwerk mogelijk?', 'Stuur ons de merken, modellen en bouwjaren die je het vaakst verkoopt. We laten zien hoe het dashboard er in die auto’s uit kan zien en maken een offerte voor de gekozen modellen.'),
+               ('Kunnen jullie het instructieboekje van elke auto verwerken?', 'Ja. We kiezen het juiste boekje voor het model, het bouwjaar en de motor. Bij een hoge koelvloeistoftemperatuur kan de koper op de waarde tikken voor het advies van de fabrikant en het juiste paginanummer. Voor de installatie controleren we welke gegevens de auto via een geschikte adapter kan doorgeven.'),
                ('Heeft de koper internet nodig?', 'Nee. Het startscherm werkt zonder internet en zonder diagnoseadapter. De koper kan het meteen gebruiken.'),
                ('Mag ik de demo meeverkopen met een auto?',
                 'De demo is gratis. Je autobedrijf mag de voorbeeldsoftware gebruiken voor een interne '

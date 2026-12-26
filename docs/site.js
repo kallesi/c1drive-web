@@ -72,7 +72,7 @@ function show(){
   choose('.swatch',all('.swatch').find(s=>s.dataset.file===paint.dataset.file))
   all('.shot').forEach(img=>{
     present(img,previewURL(file,animated))
-    img.alt='Citroën C1 · '+tab.textContent+' · '+$('#current').textContent
+    img.alt='C1Drive · '+tab.textContent+' · '+$('#current').textContent
   })
 }
 all('.paint').forEach(p=>p.onclick=()=>{

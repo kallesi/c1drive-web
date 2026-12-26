@@ -47,6 +47,7 @@ with sync_playwright() as pw:
         page.route('**/demo-media/demo.json',lambda route:route.abort())
         page.goto(f'http://127.0.0.1:{server.server_port}/docs/'+('index' if lang=='en' else lang)+'.html')
         page.evaluate('document.fonts.ready')
+        assert not page.evaluate(r'''/citro[eë]n|\bC1\b|peugeot|aygo/i.test(document.documentElement.outerHTML)''')
         assert page.locator('.tab[aria-pressed=true]').get_attribute('data-file')=='light'
         for img in page.locator('.shot').all():
             assert 'light.webp' in img.get_attribute('src')
@@ -59,6 +60,9 @@ with sync_playwright() as pw:
         for w in [1440,1024,840,768,390,320]:
             page.set_viewport_size(dict(width=w,height=900))
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(lang,w)
+            for selector in ('.display img','.monitor img','.obdScreen img'):
+                box=page.locator(selector).bounding_box()
+                assert abs(box['width']/box['height']-1024/600)<.01,(lang,w,selector,box)
             for button in page.locator('.animation').all():
                 check_icon(button, False)
             if w in [390,1440]:
@@ -72,6 +76,9 @@ with sync_playwright() as pw:
                 section.screenshot(path=f'/tmp/obd-{lang}-{w}.jpg')
                 page.evaluate('window.scrollTo(0,0)')
             page.screenshot(path=f'/tmp/web-{lang}-{w}.jpg',quality=84)
+            for selector in ('.display img','.monitor img','.obdScreen img'):
+                box=page.locator(selector).bounding_box()
+                assert abs(box['width']/box['height']-1024/600)<.01,(lang,w,selector,box)
             for button in page.locator('.animation').all():
                 check_icon(button, False)
             if w in [390,1440]:
@@ -95,13 +102,13 @@ with sync_playwright() as pw:
             check_theme(page.locator('.monitor img'),tab.get_attribute('data-file')=='native-home')
             if tab.get_attribute('data-file') in ('drive','orbit'):
                 check_icon(tab, True)
-                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.7-day')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.8-day')
                 page.locator('.monitor img').evaluate('img=>img.decode()')
                 tab.click()
-                assert page.locator('.monitor img').get_attribute('src').endswith('.webp?v=2.2.7-day')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.webp?v=2.2.8-day')
                 tab.click()
                 check_icon(tab, True)
-                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.7-day')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.8-day')
                 tab.click()
         for layout in ['wide','native-home','light']:
             page.click(f'.tab[data-file="{layout}"]')
@@ -110,7 +117,7 @@ with sync_playwright() as pw:
                 name=layout if i==0 else {'wide':'','light':'light-','native-home':'dark-'}[layout]+btn.get_attribute('data-file')
                 for target in ['.display img','.monitor img']:
                     img=page.locator(target)
-                    assert img.get_attribute('src')==f'assets/{name}.webp?v=2.2.7-day'
+                    assert img.get_attribute('src')==f'assets/{name}.webp?v=2.2.8-day'
                     check_theme(img,layout=="native-home")
                     if layout!="native-home": check_clock(img,layout=="wide")
         page.click('.monitor')
@@ -159,7 +166,7 @@ with sync_playwright() as pw:
         page.click('.faq summary')
         assert page.locator('.faq p').first.is_visible()
         page.fill('input[name=field0]','Auto & Co')
-        page.fill('input[name=field1]','C1 2010')
+        page.fill('input[name=field1]','City car')
         assert page.locator('form').evaluate('f=>f.checkValidity()')
         assert page.locator('#mail').get_attribute('href')=='mailto:kalle.t.sipila@outlook.com'
         page.click('#lang summary')
