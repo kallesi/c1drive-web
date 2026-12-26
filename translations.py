@@ -1,13 +1,13 @@
 en = {'title': 'Custom dashboard software for used car dealers',
- 'nav': ['Demo', 'Services', 'Margin calculator', 'FAQ'],
+ 'nav': ['Demo', 'Services', 'Pricing', 'Margin calculator', 'FAQ'],
  'contact': 'Get in touch',
  'menu': 'Menu',
  'language': 'Language',
  'tag': 'For used car dealers',
  'headline': 'A newer feel.<br>A stronger price.',
- 'body': 'Give used cars a factory-style dashboard with custom software for Android head units. Give buyers '
-         'a reason to pay more from the first listing photo.',
- 'tryit': 'See the demo',
+ 'body': 'We build custom software for Chinese CarPlay radio head units. Your dealership decides exactly how far to '
+         'go, from your logo and the cars you sell to a dashboard built from scratch.',
+ 'tryit': 'Free demo',
  'quote': 'Get a quote',
  'paint': 'Car colour',
  'expand': 'Enlarge preview',
@@ -19,34 +19,37 @@ en = {'title': 'Custom dashboard software for used car dealers',
  'demo': 'Interactive preview',
  'demoTitle': 'Show the difference before the test drive.',
  'demoBody': 'Picture a ten-year-old hatchback on Nettiauto or AutoScout24. A photo of its matching '
-             'dashboard shows buyers what the upgrade adds. Try the Citroën C1 colours and layouts below.',
+             'dashboard shows buyers what the upgrade adds. Try the Citroën C1 colours and layouts '
+             'below.',
  'layouts': ['Wide', 'Dark', 'Light', 'Trip', 'Controls'],
  'layout': 'Screen view',
- 'note': 'Real app screenshots in an illustrated cabin. The demo unit uses English. Trip data is simulated.',
+ 'note': 'Real app screenshots in an illustrated cabin. The demo unit uses English. Trip data is '
+         'simulated.',
  'full': 'View full screen',
  'process': 'Our services',
  'stepsTitle': 'Two ways to upgrade your stock.',
  'faq': 'Dealer questions',
  'questions': [('What exactly am I buying?',
-                'Custom Android home-screen software for your dealership. We agree on the design, supported '
-                'hardware, number of installations, licence and support in a written quote. You arrange the hardware and fitting. We can coordinate software installation with your supplier in China.'),
-               ('Will it work on a budget Android unit?',
-                'The C1 demo targets Android 6 and newer, including 2 GB units. Some manufacturers lock the '
-                'home screen. We check your exact model and firmware before recommending a rollout.'),
+                'Custom home-screen software for your dealership. We agree on the design, '
+                'supported hardware, number of installations, licence and support in a written quote. '
+                'You arrange the hardware and fitting. We can coordinate software installation with '
+                'your supplier in China.'),
+               ('Will C1Drive work on my CarPlay radio?', 'C1Drive should work with any aftermarket CarPlay radio running Android 6 or newer that lets you set a custom home screen. The demo also targets units with 2 GB of RAM. Send us the model number and we’ll check the firmware with you.'),
                ('Can I use it on other cars?',
-                'Yes, we can quote a custom design for another model. The current demo covers the Citroën '
-                'C1, Peugeot 107 and Toyota Aygo. Send a photo of the cars you sell most often.'),
+                'Yes, we can quote a custom design for another model. The current demo covers the '
+                'Citroën C1, Peugeot 107 and Toyota Aygo. Send a photo of the cars you sell most '
+                'often.'),
                ('Does it include CarPlay or Android Auto?',
-                'The main shortcut opens the compatible receiver app already installed on your unit. Phone '
-                'projection requires its own compatible hardware and software. The launcher works offline '
-                'without an OBD adapter.'),
-               ('How much does a pilot cost?',
-                'Pricing depends on the models, custom artwork and number of screens. Tell us what you fit '
-                'and roughly how many cars you prepare each month. We’ll quote the first setup and repeat '
-                'installations separately.')],
+                'The main shortcut opens the compatible receiver app already installed on your unit. '
+                'Phone projection requires its own compatible hardware and software. The launcher works '
+                'offline without an OBD adapter.'),
+               ('Can I sell the demo with a car?',
+                'The demo is free. Your dealership may use the sample software for an internal '
+                'technical audit. Selling it or including it with a vehicle or head unit for sale '
+                'without written permission violates the licence.')],
  'cta': 'Get a quote for your stock.',
- 'ctaBody': 'Send us one car and head unit model, or your next order quantity. Ask for the pilot cost and '
-            'the cost per additional unit.',
+ 'ctaBody': 'Tell us which cars you sell, which screens you fit and what you want to change. We’ll '
+            'confirm the scope and price in writing.',
  'fields': ['Dealership',
             'Vehicle or batch size',
             'Head unit model or supplier',
@@ -54,7 +57,7 @@ en = {'title': 'Custom dashboard software for used car dealers',
  'hint': 'Add photos in your email app if you have them.',
  'send': 'Open email draft',
  'email': 'Send an email',
- 'subject': 'C1Drive dealership pilot',
+ 'subject': 'C1Drive dealership enquiry',
  'privacy': 'This opens your email app. Nothing is sent until you press send.',
  'legal': 'Independent aftermarket software. Vehicle and technology brands belong to their owners. No '
           'manufacturer endorsement.',
@@ -62,49 +65,88 @@ en = {'title': 'Custom dashboard software for used car dealers',
  'copy': 'Copy email',
  'copied': 'Copied',
  'services': [('Software for your units',
-               'Already fitting Android screens? We build a home screen around your cars, languages and '
+               'Already fitting aftermarket CarPlay radios? We build a home screen around your cars, languages and '
                'favourite apps. Send a head unit model and a dashboard photo to start with one car.',
                'Quote my software'),
               ('Preinstalled in China',
-               'Ordering a batch? We work with Chinese suppliers to install your approved software before '
-               'shipping. Agree on a sample first, so your fitters can repeat the setup across the batch.',
+               'Ordering a batch? We work with Chinese suppliers to install your approved software '
+               'before shipping. Agree on a sample first, so your fitters can repeat the setup across '
+               'the batch.',
                'Discuss a batch')],
- 'team': 'Our team in China brings software engineers together with professional 3D modellers who have 20 '
-         'years of combined modelling experience.',
+ 'team': 'We know the Chinese head unit ecosystem, from firmware differences to factory preinstallation. Our team in China brings software engineers together with professional 3D modellers who have '
+         '20 years of combined modelling experience.',
  'keep': 'Same functions. A more polished first impression.',
- 'keepBody': 'C1Drive changes the home screen and shortcuts. The head unit’s own apps and firmware stay in '
-             'place. We check the radio, reversing camera, steering wheel controls and phone connection on '
-             'your exact setup before rollout.',
+ 'keepBody': 'C1Drive changes the home screen and shortcuts. The head unit’s own apps and firmware stay '
+             'in place. We check the radio, reversing camera, steering wheel controls and phone '
+             'connection on your exact setup before rollout.',
  'market': 'The market',
  'marketTitle': 'Nearly 4.9 million cars aged 10–20.',
- 'marketBody': 'In 2025, Finland had 1.25 million registered passenger cars in this age group and the Netherlands had 3.66 million. Start with a model you sell regularly so you can reuse the design.',
+ 'marketBody': 'In 2025, Finland had 1.25 million registered passenger cars in this age group and the '
+               'Netherlands had 3.66 million. Start with a model you sell regularly so you can reuse '
+               'the design.',
  'countries': ['Finland', 'Netherlands'],
  'share': 'Share of registered passenger cars aged 10–20',
+ 'commission': 'Prefer to share the profit on each sale? Ask about a commission agreement.',
  'source': 'Source',
  'data': 'View figures',
  'study': 'Vehicle stock, not sales or measured price increases.',
  'calc': 'Margin calculator',
  'calcTitle': 'What could you earn per car?',
- 'calcBody': 'Compare the extra amount a buyer might pay with your added costs. If you already fit the '
-             'screen, count only the extra software and setup costs.',
+ 'calcBody': 'Enter your expected price increase and cost per car. Spread the package price across the '
+             'cars you expect to sell and include any extra installation costs.',
  'inputs': ['Upgraded cars sold per month', 'Extra sale price per car (€)', 'Added cost per car (€)'],
  'money': ['Monthly contribution', 'Extra revenue', 'Added costs', 'Per car'],
- 'disclaimer': 'Illustrative figures only. Use amounts excluding VAT. Contribution is before fixed overheads '
-               'and tax. Actual selling prices depend on your market.',
+ 'disclaimer': 'Illustrative figures only. Use amounts excluding VAT. Contribution is before fixed '
+               'overheads and tax. Actual selling prices depend on your market.',
  'reset': 'Reset example',
  'choice': 'Service',
- 'options': ['Help me choose', 'Custom software', 'Supplier preinstallation'],
- 'ref': 'Technical references'}
-fi = {'title': 'Räätälöity ohjelmisto vaihtoautojen Android-näytöille',
- 'nav': ['Demo', 'Palvelut', 'Katelaskuri', 'Kysymyksiä'],
+ 'options': ['Help me choose',
+             'Custom software',
+             'Supplier preinstallation',
+             'Dealer',
+             'Dealer Plus',
+             'Bespoke',
+             'Profit sharing'],
+ 'ref': 'Technical references',
+ 'pricing': 'Pricing',
+ 'see': 'View pricing',
+ 'plansTitle': 'How much would you like to customise?',
+ 'included': 'Every package includes ownership of the source code we deliver and one year of support.',
+ 'plans': [('Dealer',
+            '€2,500',
+            'Give the cars you sell most often a factory-style dashboard.',
+            ['Original C1Drive software',
+             'Five custom 3D car models of your choice',
+             'Your dealership name and logo'],
+            'Choose five models'),
+           ('Dealer Plus',
+            '€5,000',
+            'Use C1Drive across your entire inventory.',
+            ['Unlimited custom car models',
+             'Your dealership name and logo',
+             'Request any feasible feature. We quote extra hours at cost for your approval before work '
+             'starts. A typical small feature costs tens of euros.'],
+            'Discuss features'),
+           ('Bespoke',
+            'On request',
+            'We build your head unit software from scratch around your requirements.',
+            ['You define the design, features and hardware',
+             'We agree on the scope, schedule and price with you'],
+            'Get a quote')],
+ 'audit': 'The demo is free. Your dealership may use the sample software for an internal technical '
+          'audit. Selling it or including it with a vehicle or head unit for sale without written '
+          'permission violates the licence.',
+ 'sample': 'Review sample software'}
+fi = {'title': 'Räätälöity ohjelmisto kiinalaisiin CarPlay-soittimiin',
+ 'nav': ['Demo', 'Palvelut', 'Hinnasto', 'Katelaskuri', 'Kysymyksiä'],
  'contact': 'Ota yhteyttä',
  'menu': 'Valikko',
  'language': 'Kieli',
  'tag': 'Vaihtoautoliikkeille',
  'headline': 'Uudempi ilme.<br>Parempi hinta.',
- 'body': 'Teemme Android-soittimiin räätälöityjä käyttöliittymiä, jotka näyttävät auton '
-         'alkuperäisvarusteilta. Näytä uudistus jo myyntikuvissa ja anna ostajalle syy maksaa enemmän.',
- 'tryit': 'Kokeile demoa',
+ 'body': 'Räätälöimme kiinalaisten CarPlay-soittimien ohjelmistot autoliikkeellesi. Päätät itse, kuinka paljon '
+         'muutetaan. Voit valita oman logon ja automallit tai tilata koko ohjelmiston alusta asti.',
+ 'tryit': 'Ilmainen demo',
  'quote': 'Pyydä tarjous',
  'paint': 'Auton väri',
  'expand': 'Suurenna kuva',
@@ -123,76 +165,81 @@ fi = {'title': 'Räätälöity ohjelmisto vaihtoautojen Android-näytöille',
               ('Valmiina asennukseen', 'Esiasennus Kiinassa')],
  'demo': 'Kokeile itse',
  'demoTitle': 'Näytä ero jo ennen koeajoa.',
- 'demoBody': 'Kun myyt kymmenvuotiasta autoa Nettiautossa, kuva autoon sopivasta näytöstä kertoo enemmän '
-             'kuin sana ”Android-soitin”. Kokeile Citroën C1:n eri värejä ja näkymiä.',
+ 'demoBody': 'Kun myyt kymmenvuotiasta autoa Nettiautossa, kuva autoon sopivasta näytöstä kertoo '
+             'enemmän kuin sana ”CarPlay-soitin”. Kokeile Citroën C1:n eri värejä ja näkymiä.',
  'layouts': ['Laaja', 'Tumma', 'Vaalea', 'Matka', 'Säädöt'],
  'layout': 'Näkymä',
- 'note': 'Oikeita kuvakaappauksia havainnekuvassa. Demolaitteen kieli on englanti. Matkatiedot on simuloitu.',
+ 'note': 'Oikeita kuvakaappauksia havainnekuvassa. Demolaitteen kieli on englanti. Matkatiedot on '
+         'simuloitu.',
  'full': 'Avaa koko näytölle',
  'process': 'Palvelut',
  'stepsTitle': 'Kaksi tapaa uudistaa vaihtoautosi.',
  'faq': 'Autoliikkeiden kysymyksiä',
  'questions': [('Mitä palveluun kuuluu?',
-                'Toimitamme autoliikkeellesi räätälöidyn aloitusnäytön Android-laitteisiin. Sovimme '
+                'Toimitamme autoliikkeellesi räätälöidyn aloitusnäytön CarPlay-soittimiin. Sovimme '
                 'ulkoasusta, laitetuesta, asennusmääristä, käyttöoikeuksista ja tuesta kirjallisessa '
-                'tarjouksessa. Liikkeesi vastaa laitteista ja asennuksesta autoon. Voimme sopia ohjelmiston esiasennuksesta kiinalaisen toimittajan kanssa.'),
-               ('Toimiiko ohjelmisto edullisessa soittimessa?',
-                'C1-demo on suunniteltu Android 6:lle ja uudemmille versioille, myös 2 Gt:n laitteille. Osa '
-                'valmistajista estää aloitusnäytön vaihtamisen. Tarkistamme laitemallin ja ohjelmistoversion '
-                'ennen käyttöönottoa.'),
+                'tarjouksessa. Liikkeesi vastaa laitteista ja asennuksesta autoon. Voimme sopia '
+                'ohjelmiston esiasennuksesta kiinalaisen toimittajan kanssa.'),
+               ('Sopiiko C1Drive CarPlay-soittimeeni?', 'C1Driven pitäisi toimia kaikissa jälkiasennettavissa CarPlay-soittimissa, joissa on vähintään Android 6 ja mahdollisuus vaihtaa oletusaloitusnäyttö. Demo on suunniteltu myös 2 Gt:n laitteille. Lähetä mallinumero, niin tarkistamme ohjelmistoversion kanssasi.'),
                ('Entä muut automallit?',
-                'Teemme tarjouksen myös muista malleista. Nykyinen demo kattaa Citroën C1:n, Peugeot 107:n '
-                'ja Toyota Aygon. Lähetä kuva liikkeesi myydyimmistä malleista.'),
+                'Teemme tarjouksen myös muista malleista. Nykyinen demo kattaa Citroën C1:n, Peugeot '
+                '107:n ja Toyota Aygon. Lähetä kuva liikkeesi myydyimmistä malleista.'),
                ('Sisältyykö CarPlay tai Android Auto hintaan?',
-                'Pikavalinta avaa laitteeseen jo asennetun vastaanotinsovelluksen. Puhelimen liittäminen '
-                'edellyttää yhteensopivaa laitetta ja ohjelmistoa. Aloitusnäyttö toimii ilman verkkoyhteyttä '
-                'ja OBD-sovitinta.'),
-               ('Mitä kokeilu maksaa?',
-                'Hintaan vaikuttavat automallit, grafiikan määrä ja näyttöjen lukumäärä. Kerro mitä '
-                'laitteita asennat ja montako autoa varustelet kuukaudessa. Erittelemme ensimmäisen '
-                'toteutuksen ja lisäasennusten hinnat.')],
+                'Pikavalinta avaa laitteeseen jo asennetun vastaanotinsovelluksen. Puhelimen '
+                'liittäminen edellyttää yhteensopivaa laitetta ja ohjelmistoa. Aloitusnäyttö toimii '
+                'ilman verkkoyhteyttä ja OBD-sovitinta.'),
+               ('Voinko myydä demon auton mukana?',
+                'Demo on ilmainen. Autoliikkeesi saa käyttää esimerkkiohjelmistoa sisäiseen tekniseen '
+                'arviointiin. Sen myynti erikseen tai auton tai soittimen mukana ilman kirjallista '
+                'lupaa rikkoo lisenssiehtoja.')],
  'cta': 'Pyydä tarjous autoliikkeellesi.',
- 'ctaBody': 'Kerro auton ja soittimen malli tai seuraavan tilauksesi koko. Pyydä erilliset hinnat kokeilulle '
-            'ja lisälaitteille.',
- 'fields': ['Autoliike', 'Auto tai erän koko', 'Laitteen malli tai toimittaja', 'Mitä haluaisit räätälöidä?'],
+ 'ctaBody': 'Kerro, mitä autoja myyt, mitä soittimia asennat ja mitä haluat muuttaa. Vahvistamme työn '
+            'laajuuden ja hinnan kirjallisesti.',
+ 'fields': ['Autoliike',
+            'Auto tai erän koko',
+            'Laitteen malli tai toimittaja',
+            'Mitä haluaisit räätälöidä?'],
  'hint': 'Voit liittää kuvia sähköpostiin.',
  'send': 'Avaa sähköpostiluonnos',
  'email': 'Lähetä sähköpostia',
- 'subject': 'C1Drive-kokeilu autoliikkeelle',
+ 'subject': 'C1Drive-tarjouspyyntö',
  'privacy': 'Sähköpostisovellus avautuu. Viesti lähtee vasta, kun lähetät sen itse.',
- 'legal': 'Riippumaton jälkiasennettava ohjelmisto. Tavaramerkit kuuluvat omistajilleen. Autonvalmistajat '
-          'eivät ole palvelun tarjoajia.',
+ 'legal': 'Riippumaton jälkiasennettava ohjelmisto. Tavaramerkit kuuluvat omistajilleen. '
+          'Autonvalmistajat eivät ole palvelun tarjoajia.',
  'top': 'Takaisin ylös',
  'copy': 'Kopioi osoite',
  'copied': 'Kopioitu',
  'services': [('Ohjelmisto omiin laitteisiisi',
-               'Asennatko jo Android-soittimia? Suunnittelemme aloitusnäytön automallien, kielten ja '
-               'sovellusten mukaan. Lähetä soittimen malli ja kuva kojelaudasta, niin aloitetaan yhdestä '
-               'autosta.',
+               'Asennatko jo autoihin CarPlay-soittimia? Suunnittelemme aloitusnäytön automallien, kielten ja '
+               'sovellusten mukaan. Lähetä soittimen malli ja kuva kojelaudasta, niin aloitetaan '
+               'yhdestä autosta.',
                'Pyydä ohjelmistotarjous'),
               ('Esiasennus Kiinassa',
                'Tilaatko useita laitteita? Sovimme kiinalaisten laitetoimittajien kanssa hyväksymäsi '
                'ohjelmiston asennuksesta ennen toimitusta. Tarkista ensin mallikappale, niin asentajasi '
                'saavat koko erän samoilla asetuksilla.',
                'Kysy esiasennuksesta')],
- 'team': 'Kiinan-tiimimme ohjelmistoinsinöörit työskentelevät yhdessä ammattimaisten 3D-mallintajien kanssa. '
-         'Mallintajilla on yhteensä 20 vuoden kokemus.',
+ 'team': 'Tunnemme kiinalaiset soittimet ohjelmistoversioista tehdasasennuksiin asti. Kiinan-tiimimme ohjelmistoinsinöörit työskentelevät yhdessä ammattimaisten 3D-mallintajien '
+         'kanssa. Mallintajilla on yhteensä 20 vuoden kokemus.',
  'keep': 'Tutut toiminnot, viimeistelty ilme.',
- 'keepBody': 'C1Drive uudistaa aloitusnäytön ja pikavalinnat. Laitteen omat sovellukset ja laiteohjelmisto '
-             'säilyvät. Tarkistamme radion, peruutuskameran, ratin painikkeiden ja puhelinyhteyden toiminnan '
-             'kyseisellä kokoonpanolla ennen laajempaa käyttöönottoa.',
+ 'keepBody': 'C1Drive uudistaa aloitusnäytön ja pikavalinnat. Laitteen omat sovellukset ja '
+             'laiteohjelmisto säilyvät. Tarkistamme radion, peruutuskameran, ratin painikkeiden ja '
+             'puhelinyhteyden toiminnan kyseisellä kokoonpanolla ennen laajempaa käyttöönottoa.',
  'market': 'Markkinat',
  'marketTitle': 'Lähes 4,9 miljoonaa 10–20-vuotiasta autoa.',
- 'marketBody': 'Vuonna 2025 Suomessa oli tässä ikäluokassa 1,25 miljoonaa rekisteröityä henkilöautoa ja Alankomaissa 3,66 miljoonaa. Aloita usein myymästäsi mallista, niin voit käyttää samaa toteutusta uudelleen.',
+ 'marketBody': 'Vuonna 2025 Suomessa oli tässä ikäluokassa 1,25 miljoonaa rekisteröityä henkilöautoa ja '
+               'Alankomaissa 3,66 miljoonaa. Aloita usein myymästäsi mallista, niin voit käyttää samaa '
+               'toteutusta uudelleen.',
  'countries': ['Suomi', 'Alankomaat'],
  'share': '10–20-vuotiaiden osuus rekisteröidyistä henkilöautoista',
+ 'commission': 'Haluatko jakaa myyntikatteen autokohtaisesti? Kysy provisiomallista.',
  'source': 'Lähde',
  'data': 'Katso luvut',
  'study': 'Luvut kuvaavat autokantaa. Ne eivät mittaa myyntiä tai hinnannousua.',
  'calc': 'Katelaskuri',
  'calcTitle': 'Paljonko lisäkatetta voisi jäädä?',
- 'calcBody': 'Vertaa mahdollista lisähintaa kustannuksiin. Jos asennat näytön joka tapauksessa, laske mukaan '
-             'vain ohjelmistosta ja käyttöönotosta aiheutuvat lisäkulut.',
+ 'calcBody': 'Arvioi lisähinta ja kustannus autoa kohden. Jaa paketin hinta arvioidulla myyntimäärällä '
+             'ja lisää mahdolliset asennuksen lisäkulut.',
  'inputs': ['Varusteltuja autoja myyty kuukaudessa',
             'Lisähinta autoa kohden (€)',
             'Lisäkulu autoa kohden (€)'],
@@ -201,60 +248,104 @@ fi = {'title': 'Räätälöity ohjelmisto vaihtoautojen Android-näytöille',
                'kiinteitä kuluja tai veroja. Toteutuva hinta riippuu markkinasta.',
  'reset': 'Palauta esimerkki',
  'choice': 'Palvelu',
- 'options': ['Auta valinnassa', 'Räätälöity ohjelmisto', 'Esiasennus Kiinassa'],
- 'ref': 'Tekniset lähteet'}
+ 'options': ['Auta valinnassa',
+             'Räätälöity ohjelmisto',
+             'Esiasennus Kiinassa',
+             'Dealer',
+             'Dealer Plus',
+             'Täysin yksilöllinen',
+             'Provisiomalli'],
+ 'ref': 'Tekniset lähteet',
+ 'pricing': 'Hinnasto',
+ 'see': 'Katso hinnat',
+ 'plansTitle': 'Kuinka paljon haluat räätälöidä?',
+ 'included': 'Kaikkiin paketteihin sisältyy vuoden tuki. Saat omistusoikeuden toimittamaamme '
+             'lähdekoodiin.',
+ 'plans': [('Dealer',
+            '2 500 €',
+            'Anna suosituimmille vaihtoautoillesi tehdasasenteisen näytön ilme.',
+            ['Alkuperäinen C1Drive-ohjelmisto',
+             'Viisi valitsemaasi automallia 3D-mallinnettuina',
+             'Autoliikkeesi nimi ja logo'],
+            'Valitse viisi mallia'),
+           ('Dealer Plus',
+            '5 000 €',
+            'Sovita C1Drive kaikkiin myynnissä oleviin autoihisi.',
+            ['Rajaton määrä yksilöllisiä automalleja',
+             'Autoliikkeesi nimi ja logo',
+             'Voit ehdottaa mitä tahansa toteuttamiskelpoista toimintoa. Laskutamme lisätyön '
+             'omakustannushintaan ja hyväksyt tarjouksen ennen työn alkua. Pieni lisätoiminto maksaa '
+             'yleensä kymmeniä euroja.'],
+            'Keskustele toiminnoista'),
+           ('Täysin yksilöllinen',
+            'Tarjouksella',
+            'Rakennamme soittimen ohjelmiston alusta asti tarpeidesi mukaan.',
+            ['Sinä valitset ulkoasun, toiminnot ja laitteet',
+             'Sovimme yhdessä työn laajuudesta, aikataulusta ja hinnasta'],
+            'Pyydä tarjous')],
+ 'audit': 'Demo on ilmainen. Autoliikkeesi saa käyttää esimerkkiohjelmistoa sisäiseen tekniseen '
+          'arviointiin. Sen myynti erikseen tai auton tai soittimen mukana ilman kirjallista lupaa '
+          'rikkoo lisenssiehtoja.',
+ 'sample': 'Tutustu esimerkkiohjelmistoon'}
 nl = {'title': 'Dashboardsoftware op maat voor occasionbedrijven',
- 'nav': ['Demo', 'Diensten', 'Marge berekenen', 'Veelgestelde vragen'],
+ 'nav': ['Demo', 'Diensten', 'Prijzen', 'Marge berekenen', 'Veelgestelde vragen'],
  'contact': 'Neem contact op',
  'menu': 'Menu',
  'language': 'Taal',
  'tag': 'Voor occasionbedrijven',
  'headline': 'Jongere uitstraling.<br>Sterkere prijs.',
- 'body': 'Wij maken software op maat voor Android-autoradio’s. Een dashboard dat oogt als af fabriek laat je '
-         'occasion jonger aanvoelen en geeft kopers een reden om meer te betalen.',
- 'tryit': 'Bekijk demo',
+ 'body': 'Wij maken software op maat voor de Chinese CarPlay-radio’s van je autobedrijf. Jij bepaalt hoe '
+         'ver we gaan, van je eigen logo en automodellen tot een compleet nieuw dashboard.',
+ 'tryit': 'Gratis demo',
  'quote': 'Offerte aanvragen',
  'paint': 'Autokleur',
  'expand': 'Voorbeeld vergroten',
  'close': 'Sluiten',
- 'colours': ['Blauw', 'Rood', 'Parelzilver', 'Zwart', 'Groen', 'Oranje', 'Turquoise', 'Paars', 'Leigrijs'],
+ 'colours': ['Blauw',
+             'Rood',
+             'Parelzilver',
+             'Zwart',
+             'Groen',
+             'Oranje',
+             'Turquoise',
+             'Paars',
+             'Leigrijs'],
  'benefits': [('Op maat per auto', 'Bijpassend model en lakkleur'),
               ('Functies blijven behouden', 'Een nieuw startscherm'),
               ('Klaar voor inbouw', 'Voorinstallatie in China')],
  'demo': 'Interactieve demo',
  'demoTitle': 'Laat het verschil al vóór de proefrit zien.',
- 'demoBody': 'Verkoop je een tien jaar oude auto op Marktplaats of AutoScout24? Laat met een interieurfoto '
-             'zien wat de koper erbij krijgt. Probeer de kleuren en indelingen van de Citroën C1.',
+ 'demoBody': 'Verkoop je een tien jaar oude auto op Marktplaats of AutoScout24? Laat met een '
+             'interieurfoto zien wat de koper erbij krijgt. Probeer de kleuren en indelingen van de '
+             'Citroën C1.',
  'layouts': ['Breed', 'Donker', 'Licht', 'Rit', 'Bediening'],
  'layout': 'Weergave',
- 'note': 'Echte schermafbeeldingen in een illustratief interieur. De demo gebruikt Engels en gesimuleerde '
-         'ritgegevens.',
+ 'note': 'Echte schermafbeeldingen in een illustratief interieur. De demo gebruikt Engels en '
+         'gesimuleerde ritgegevens.',
  'full': 'Volledig scherm',
  'process': 'Diensten',
  'stepsTitle': 'Twee manieren om je voorraad te vernieuwen.',
  'faq': 'Vragen van autobedrijven',
  'questions': [('Wat koop ik precies?',
-                'Een Android-startscherm op maat voor je autobedrijf. We leggen het ontwerp, de ondersteunde '
-                'apparatuur, het aantal installaties, de licentie en de begeleiding vast in een offerte. Je '
-                'regelt de schermen en de inbouw. Wij kunnen de voorinstallatie met de leverancier in China afstemmen.'),
-               ('Werkt het ook op een goedkope Android-radio?',
-                'De C1-demo is ontworpen voor Android 6 en hoger, ook voor toestellen met 2 GB werkgeheugen. '
-                'Sommige fabrikanten blokkeren het wijzigen van het startscherm. We controleren eerst je '
-                'toestel en firmware.'),
+                'Een startscherm op maat voor je autobedrijf. We leggen het ontwerp, de '
+                'ondersteunde apparatuur, het aantal installaties, de licentie en de begeleiding vast '
+                'in een offerte. Je regelt de schermen en de inbouw. Wij kunnen de voorinstallatie met '
+                'de leverancier in China afstemmen.'),
+               ('Werkt C1Drive op mijn CarPlay-radio?', 'C1Drive zou moeten werken op elke achteraf ingebouwde CarPlay-radio met Android 6 of hoger waarop je zelf het standaardstartscherm kunt kiezen. De demo is ook geschikt voor toestellen met 2 GB werkgeheugen. Stuur ons het modelnummer, dan controleren we samen de firmware.'),
                ('Kan het ook voor andere auto’s?',
-                'Ja, we maken graag een offerte voor andere modellen. De huidige demo omvat de Citroën C1, '
-                'Peugeot 107 en Toyota Aygo. Stuur een foto van de modellen die je vaak verkoopt.'),
+                'Ja, we maken graag een offerte voor andere modellen. De huidige demo omvat de Citroën '
+                'C1, Peugeot 107 en Toyota Aygo. Stuur een foto van de modellen die je vaak verkoopt.'),
                ('Zit CarPlay of Android Auto erbij?',
                 'De snelkoppeling opent de ontvangstapp die al op het toestel staat. Telefoonprojectie '
                 'vereist geschikte hardware en software. Het startscherm werkt offline en zonder '
                 'OBD-adapter.'),
-               ('Wat kost een proefproject?',
-                'De prijs hangt af van de modellen, het grafisch maatwerk en het aantal schermen. Vertel ons '
-                'welke apparatuur je inbouwt en hoeveel auto’s je per maand aflevert. We geven aparte '
-                'prijzen voor de eerste uitvoering en de vervolginstallaties.')],
+               ('Mag ik de demo meeverkopen met een auto?',
+                'De demo is gratis. Je autobedrijf mag de voorbeeldsoftware gebruiken voor een interne '
+                'technische audit. Verkoop zonder schriftelijke toestemming is in strijd met de '
+                'licentie, ook als je de software meelevert met een auto of autoradio.')],
  'cta': 'Vraag een offerte voor je voorraad.',
- 'ctaBody': 'Stuur het model van de auto en de radio of het aantal toestellen voor je volgende bestelling. '
-            'Vraag naar de kosten voor de proef en per extra toestel.',
+ 'ctaBody': 'Vertel ons welke auto’s je verkoopt, welke schermen je inbouwt en wat je wilt aanpassen. '
+            'We bevestigen de werkzaamheden en prijs schriftelijk.',
  'fields': ['Autobedrijf',
             'Auto of aantal toestellen',
             'Type autoradio of leverancier',
@@ -262,45 +353,88 @@ nl = {'title': 'Dashboardsoftware op maat voor occasionbedrijven',
  'hint': 'Voeg eventueel foto’s toe in je mailapp.',
  'send': 'Open conceptmail',
  'email': 'Stuur een e-mail',
- 'subject': 'C1Drive proefproject voor autobedrijf',
+ 'subject': 'C1Drive aanvraag voor autobedrijf',
  'privacy': 'Je mailapp opent. Je verstuurt het bericht zelf.',
- 'legal': 'Onafhankelijke software voor achteraf ingebouwde schermen. Merken behoren toe aan hun eigenaren. '
-          'Geen officiële samenwerking met autofabrikanten.',
+ 'legal': 'Onafhankelijke software voor achteraf ingebouwde schermen. Merken behoren toe aan hun '
+          'eigenaren. Geen officiële samenwerking met autofabrikanten.',
  'top': 'Terug naar boven',
  'copy': 'E-mailadres kopiëren',
  'copied': 'Gekopieerd',
  'services': [('Software voor je eigen toestellen',
-               'Bouw je al Android-radio’s in? We ontwerpen een startscherm voor jouw modellen, talen en '
-               'apps. Stuur het type radio en een foto van het dashboard om met één auto te beginnen.',
+               'Bouw je al CarPlay-radio’s in? We ontwerpen een startscherm voor jouw modellen, talen '
+               'en apps. Stuur het type radio en een foto van het dashboard om met één auto te '
+               'beginnen.',
                'Offerte voor software'),
               ('Voorinstallatie in China',
                'Bestel je meerdere toestellen? We regelen met Chinese leveranciers dat je goedgekeurde '
-               'software er vóór verzending op staat. Keur eerst een proefmodel goed, zodat je monteurs de '
-               'hele partij met dezelfde instellingen ontvangen.',
+               'software er vóór verzending op staat. Keur eerst een proefmodel goed, zodat je monteurs '
+               'de hele partij met dezelfde instellingen ontvangen.',
                'Bespreek je bestelling')],
- 'team': 'Ons team in China bestaat uit softwareontwikkelaars en professionele 3D-modelleurs. De modelleurs '
-         'hebben samen 20 jaar ervaring.',
+ 'team': 'We kennen de Chinese autoradiomarkt, van firmwareverschillen tot installatie in de fabriek. Ons team in China bestaat uit softwareontwikkelaars en professionele 3D-modelleurs. De '
+         'modelleurs hebben samen 20 jaar ervaring.',
  'keep': 'Dezelfde functies, een verzorgde eerste indruk.',
- 'keepBody': 'C1Drive vernieuwt het startscherm en de snelkoppelingen. De bestaande apps en firmware blijven '
-             'intact. Voor de uitrol controleren we de radio, achteruitrijcamera, stuurwielbediening en '
-             'telefoonverbinding op jouw specifieke toestel.',
+ 'keepBody': 'C1Drive vernieuwt het startscherm en de snelkoppelingen. De bestaande apps en firmware '
+             'blijven intact. Voor de uitrol controleren we de radio, achteruitrijcamera, '
+             'stuurwielbediening en telefoonverbinding op jouw specifieke toestel.',
  'market': 'De markt',
  'marketTitle': 'Bijna 4,9 miljoen auto’s van 10 tot 20 jaar.',
- 'marketBody': 'In 2025 telde Nederland 3,66 miljoen geregistreerde personenauto’s in deze leeftijdsgroep en Finland 1,25 miljoen. Begin met een model dat je vaak verkoopt, zodat je het ontwerp kunt hergebruiken.',
+ 'marketBody': 'In 2025 telde Nederland 3,66 miljoen geregistreerde personenauto’s in deze '
+               'leeftijdsgroep en Finland 1,25 miljoen. Begin met een model dat je vaak verkoopt, zodat '
+               'je het ontwerp kunt hergebruiken.',
  'countries': ['Finland', 'Nederland'],
  'share': 'Aandeel geregistreerde personenauto’s van 10 tot 20 jaar',
+ 'commission': 'Liever de winst per verkochte auto delen? Vraag naar een samenwerking op commissiebasis.',
  'source': 'Bron',
  'data': 'Bekijk de cijfers',
  'study': 'De cijfers gaan over het wagenpark. Ze meten geen verkopen of prijsstijgingen.',
  'calc': 'Marge berekenen',
  'calcTitle': 'Wat kan het per auto opleveren?',
- 'calcBody': 'Vergelijk de mogelijke meerprijs met je extra kosten. Bouw je het scherm sowieso in? Tel dan '
-             'alleen de extra kosten voor software en installatie mee.',
- 'inputs': ['Verkochte auto’s met upgrade per maand', 'Meerprijs per auto (€)', 'Extra kosten per auto (€)'],
+ 'calcBody': 'Vul de verwachte meerprijs en kosten per auto in. Verdeel de pakketprijs over het '
+             'verwachte aantal verkopen en tel eventuele extra montagekosten erbij op.',
+ 'inputs': ['Verkochte auto’s met upgrade per maand',
+            'Meerprijs per auto (€)',
+            'Extra kosten per auto (€)'],
  'money': ['Extra marge per maand', 'Extra omzet', 'Extra kosten', 'Per auto'],
- 'disclaimer': 'Rekenvoorbeeld met bedragen exclusief btw. De marge is vóór vaste kosten en belastingen. De '
-               'werkelijke verkoopprijs hangt af van je markt.',
+ 'disclaimer': 'Rekenvoorbeeld met bedragen exclusief btw. De marge is vóór vaste kosten en '
+               'belastingen. De werkelijke verkoopprijs hangt af van je markt.',
  'reset': 'Herstel voorbeeld',
  'choice': 'Dienst',
- 'options': ['Help me kiezen', 'Software op maat', 'Voorinstallatie bij leverancier'],
- 'ref': 'Technische bronnen'}
+ 'options': ['Help me kiezen',
+             'Software op maat',
+             'Voorinstallatie bij leverancier',
+             'Dealer',
+             'Dealer Plus',
+             'Volledig op maat',
+             'Winstdeling'],
+ 'ref': 'Technische bronnen',
+ 'pricing': 'Prijzen',
+ 'see': 'Bekijk prijzen',
+ 'plansTitle': 'Hoeveel wil je laten aanpassen?',
+ 'included': 'Bij elk pakket word je eigenaar van de geleverde broncode en krijg je één jaar '
+             'ondersteuning.',
+ 'plans': [('Dealer',
+            '€ 2.500',
+            'Geef je best verkochte modellen een dashboard dat oogt als af fabriek.',
+            ['Originele C1Drive-software',
+             'Vijf automodellen naar keuze, op maat gemaakt in 3D',
+             'Je bedrijfsnaam en logo'],
+            'Kies vijf modellen'),
+           ('Dealer Plus',
+            '€ 5.000',
+            'Gebruik C1Drive voor je hele voorraad.',
+            ['Onbeperkt automodellen op maat',
+             'Je bedrijfsnaam en logo',
+             'Vraag elke technisch haalbare functie aan. We rekenen extra uren tegen kostprijs en '
+             'starten pas na je akkoord op de offerte. Een kleine functie kost meestal enkele '
+             'tientallen euro’s.'],
+            'Bespreek functies'),
+           ('Volledig op maat',
+            'Op aanvraag',
+            'We bouwen de software voor je autoradio vanaf de basis op.',
+            ['Jij bepaalt het ontwerp, de functies en de hardware',
+             'We spreken samen de omvang, planning en prijs af'],
+            'Offerte aanvragen')],
+ 'audit': 'De demo is gratis. Je autobedrijf mag de voorbeeldsoftware gebruiken voor een interne '
+          'technische audit. Verkoop zonder schriftelijke toestemming is in strijd met de licentie, ook '
+          'als je de software meelevert met een auto of autoradio.',
+ 'sample': 'Bekijk de voorbeeldsoftware'}

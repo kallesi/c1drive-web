@@ -249,3 +249,25 @@ html[lang=nl] h1{font-size:clamp(30px,9vw,54px)}
 .market h2,.services h3,.compat h3,.calculator h2{overflow-wrap:anywhere;hyphens:auto}
 .market>*,.calculator>*,.services>*{min-width:0}
 .pitch p{text-wrap:pretty}
+
+.audit{font-size:14px;line-height:1.55;color:var(--mute);margin-top:16px}
+.audit a{text-decoration:underline;text-underline-offset:3px;color:var(--dark)}
+#pricing{border-bottom:1px solid var(--line);overflow-wrap:anywhere;hyphens:auto}
+#pricing>p{max-width:48em;color:var(--mute)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:36px 0 24px}
+.plans article{padding:clamp(22px,2.4vw,36px);border-radius:24px;display:flex;flex-direction:column;background:var(--fog)}
+.plans h3{font-size:20px;letter-spacing:-.03em}
+.plans strong{font-size:clamp(31px,3vw,48px);letter-spacing:-.055em;line-height:1.15;margin:16px 0}
+.plans ul{list-style:none;padding:20px 0 0;margin:20px 0 30px;border-top:1px solid #91989c55}
+.plans li{padding-left:24px;position:relative;margin-bottom:12px}
+.plans li:before{content:'✓';position:absolute;left:0;color:#507800;font-weight:800}
+.plans li,.plans p{font-size:16px;line-height:1.55}
+.plans article:nth-child(2){background:var(--dark);color:white}
+.plans article:nth-child(2) :is(strong,li:before){color:var(--accent)}
+.plans article:nth-child(2) p{color:#dae0e4}
+.plans .offer{justify-content:space-between}
+.offer svg{color:var(--dark)}
+.commission{width:fit-content;line-height:1.5}
+#pricing+.market{padding-top:clamp(56px,6vw,90px)}
+@media(max-width:1100px){nav{font-size:13px;gap:12px}}
+@media(max-width:950px){.plans{grid-template-columns:1fr}.plans article{padding:26px}.plans strong{font-size:36px}}

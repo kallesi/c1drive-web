@@ -18,7 +18,7 @@ def icon(k):
     return f'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="{icons[k]}"/></svg>'
 def page(lang,t):
     assert set(t)==set(en)
-    nav=''.join(f'<a href="#{key}">{text}</a>' for key,text in zip(['demo','process','margin','faq'],t['nav']))
+    nav=''.join(f'<a href="#{key}">{text}</a>' for key,text in zip(['demo','process','pricing','margin','faq'],t['nav']))
     def href(code):return 'index.html' if code=='en' else code+'.html'
     alternatives=''.join(f'<link rel="alternate" hreflang="{k}" href="{href(k)}">' for k in languages)
     links=''.join(f'<a lang="{k}" hreflang="{k}" href="{href(k)}" {"aria-current=page" if lang==k else ""}>{v[0]}</a>' for k,v in languages.items())
@@ -29,6 +29,11 @@ def page(lang,t):
     services=''.join(f"""<article><img src="assets/{picture}.webp" loading="lazy" alt="">
     <div><h3>{title}</h3><p>{body}</p><a class="offer" href="#contact" data-option="{i+1}">{cta}{icon('arrow')}</a></div></article>"""
     for i,((title,body,cta),picture) in enumerate(zip(t['services'],['c1','supplier'])))
+    plans=''
+    for i,(name,price,description,features,action) in enumerate(t['plans'],3):
+        points=''.join(f'<li>{feature}</li>' for feature in features)
+        plans+=f"""<article><h3>{name}</h3><strong>{price}</strong><p>{description}</p><ul>{points}</ul>
+        <a class="offer" href="#contact" data-option="{i}">{action}{icon('arrow')}</a></article>"""
     # Eurostat road_eqs_carage (2025), NR, Y10-20 divided by TOTAL
     market=''
     for country,(count,total) in zip(t['countries'],[(1247286,3792918),(3656146,9415540)]):
@@ -36,7 +41,7 @@ def page(lang,t):
         display=str(pct) if lang=='en' else str(pct).replace('.',',')
         market+=f'<div class="country"><strong>{country}</strong><b>{display}%</b></div><div class="track"><div style="width:{pct}%"></div></div>'
     inputs=''.join(f'<label>{label}<input type="number" step="1" inputmode="numeric" min="0" max="{maximum}" value="{default}" required></label>'
-                   for label,maximum,default in zip(t['inputs'],[10000,100000,100000],[10,250,150]))
+                   for label,maximum,default in zip(t['inputs'],[10000,100000,100000],[10,250,50]))
     bars=''.join(f'<div class="country"><span>{name}</span><b></b></div><div class="track"><div></div></div>' for name in t['money'][1:3])
     options=''.join(f'<option>{o}</option>' for o in t['options'])
     line1,line2=t['headline'].split('<br>')
@@ -61,7 +66,7 @@ def page(lang,t):
 <div class="quick" role="group" aria-label="{t['paint']}"><span>{t['paint']}</span>{paints.replace('class="paint"', 'class="swatch"')}</div></div>
 <div class="wrap intro"><div class="pitch">
 <div class="eyebrow">{t['tag']}</div><h1>{line1}<br><em>{line2}</em></h1>
-<p>{t['body']}</p><div class="actions"><a href="#demo" class="btn">{t['tryit']}{icon('arrow')}</a><a href="#contact" class="btn outline">{t['quote']}</a></div>
+<p>{t['body']}</p><div class="actions"><a href="#demo" class="btn">{t['tryit']}{icon('arrow')}</a><a href="#pricing" class="btn outline">{t['see']}</a></div>
 </div></div></section>
 <div class="strip"><div class="wrap benefits">{benefits}</div></div>
 <section class="wrap block demo" id="demo">
@@ -70,11 +75,14 @@ def page(lang,t):
 <div class="label">{t['paint']} <span id="current" aria-live="polite">{t['colours'][0]}</span></div>
 <div class="paints" role="group" aria-label="{t['paint']}">{paints}</div></div>
 <figure><button class="monitor" aria-label="{t['full']}"><img class="shot" alt="C1Drive · Citroën C1" width="1024" height="600" src="assets/wide.webp"></button>
-<figcaption><span>{t['note']}</span><button class="zoom" aria-label="{t['full']}">{icon('expand')}</button></figcaption></figure></section>
+<figcaption><span>{t['note']}</span><button class="zoom" aria-label="{t['full']}">{icon('expand')}</button></figcaption><p class="audit">{t['audit']} <a href="https://github.com/kallesi/c1drive">{t['sample']} ↗</a></p></figure></section>
 <section class="process" id="process"><div class="wrap block">
 <div class="eyebrow">{t['process']}</div><h2>{t['stepsTitle']}</h2><div class="services">{services}</div>
 <div class="compat"><div>{icon('screen')}<h3>{t['keep']}</h3></div><p>{t['keepBody']}</p></div>
 </div></section>
+<section id="pricing" class="wrap block"><div class="eyebrow">{t['pricing']}</div>
+<h2>{t['plansTitle']}</h2><p>{t['included']}</p><div class="plans">{plans}</div>
+<a class="offer commission" href="#contact" data-option="6">{t['commission']}{icon('arrow')}</a></section>
 <section class="wrap block market"><div><div class="eyebrow">{t['market']}</div><h2>{t['marketTitle']}</h2><p>{t['marketBody']}</p></div>
 <figure><h3>{t['share']} · 2025</h3>{market}
 <figcaption><span>{t['study']}<br>{t['source']} · <a href="https://doi.org/10.2908/ROAD_EQS_CARAGE">Eurostat</a> · <a href="https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/road_eqs_carage?lang=en&amp;geo=FI&amp;geo=NL&amp;time=2025">{t['data']}</a></span></figcaption></figure></section>
