@@ -26,10 +26,9 @@ en = {
  'demoBody': 'Picture a ten-year-old hatchback on Nettiauto or AutoScout24. A photo of its matching '
              'dashboard shows buyers what the upgrade adds. Try the Citroën C1 colours and layouts '
              'below.',
- 'layouts': ['Dark', 'Wide', 'Light', 'Trip', 'Controls'],
+ 'layouts': ['Light', 'Wide', 'Dark', 'Trip', 'Controls'],
  'layout': 'Screen view',
- 'note': 'Real app screenshots in an illustrated cabin. The demo unit uses English. Trip data is '
-         'simulated.',
+ 'note': 'Design previews in an illustrated cabin. The demo uses English and simulated trip data.',
  'full': 'View full screen',
  'process': 'Our services',
  'stepsTitle': 'Two ways to upgrade your stock.',
@@ -171,10 +170,9 @@ fi = {
  'demoTitle': 'Näytä ero jo ennen koeajoa.',
  'demoBody': 'Kun myyt kymmenvuotiasta autoa Nettiautossa, kuva autoon sopivasta näytöstä kertoo '
              'enemmän kuin sana ”CarPlay-soitin”. Kokeile Citroën C1:n eri värejä ja näkymiä.',
- 'layouts': ['Tumma', 'Laaja', 'Vaalea', 'Matka', 'Säädöt'],
+ 'layouts': ['Vaalea', 'Laaja', 'Tumma', 'Matka', 'Säädöt'],
  'layout': 'Näkymä',
- 'note': 'Oikeita kuvakaappauksia havainnekuvassa. Demolaitteen kieli on englanti. Matkatiedot on '
-         'simuloitu.',
+ 'note': 'Havainnekuvia kojelaudasta ja näytön ulkoasusta. Demo on englanninkielinen ja matkatiedot on simuloitu.',
  'full': 'Avaa koko näytölle',
  'process': 'Palvelut',
  'stepsTitle': 'Kaksi tapaa uudistaa vaihtoautosi.',
@@ -321,10 +319,9 @@ nl = {
  'demoBody': 'Verkoop je een tien jaar oude auto op Marktplaats of AutoScout24? Laat met een '
              'interieurfoto zien wat de koper erbij krijgt. Probeer de kleuren en indelingen van de '
              'Citroën C1.',
- 'layouts': ['Donker', 'Breed', 'Licht', 'Rit', 'Bediening'],
+ 'layouts': ['Licht', 'Breed', 'Donker', 'Rit', 'Bediening'],
  'layout': 'Weergave',
- 'note': 'Echte schermafbeeldingen in een illustratief interieur. De demo gebruikt Engels en '
-         'gesimuleerde ritgegevens.',
+ 'note': 'Ontwerpvoorbeelden in een geïllustreerd interieur. De demo is Engelstalig en gebruikt gesimuleerde ritgegevens.',
  'full': 'Volledig scherm',
  'process': 'Diensten',
  'stepsTitle': 'Twee manieren om je voorraad te vernieuwen.',

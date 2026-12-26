@@ -3,7 +3,7 @@ import json
 from html import escape
 from translations import en,fi,nl
 
-release='2.2.6-dock'
+release='2.2.7-day'
 media=json.dumps(json.loads(Path('media.json').read_text()),separators=(',',':'))
 email='kalle.t.sipila@outlook.com'
 languages={'en':('English',en),'fi':('Suomi',fi),'nl':('Nederlands',nl)}
@@ -28,7 +28,7 @@ def page(lang,t):
     logo='<a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="43" height="32">C1Drive</a>'
     benefits=''.join(f'<article>{icon(k)}<div><h3>{a}</h3><span>{b}</span></div></article>' for (a,b),k in zip(t['benefits'],['car','screen','offline']))
     paints=''.join(f'<button type="button" class="paint" data-file="{f}" style="--swatch:{v}" aria-label="{label}" title="{label}" aria-pressed="{str(i==0).lower()}"></button>' for i,(v,f,label) in enumerate(zip(colors,files,t['colours'])))
-    tabs=''.join(f'<button class="tab" data-file="{k}" aria-pressed="{str(i==0).lower()}">{name}</button>' for i,(k,name) in enumerate(zip(['native-home','wide','light','gps-speed','controls'],t['layouts'])))
+    tabs=''.join(f'<button class="tab" data-file="{k}" aria-pressed="{str(i==0).lower()}">{name}</button>' for i,(k,name) in enumerate(zip(['light','wide','native-home','gps-speed','controls'],t['layouts'])))
     motion=''.join(f'<button class="tab animation" data-file="{file}" aria-pressed="false" data-stop="{t["motion"][3]}"><svg aria-hidden="true" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11"/><path d="M8.5 6.5 16 11 8.5 15.5Z"/><rect x="7" y="7" width="8" height="8" rx="1"/></svg> {title}</button>' for file,title in zip(['drive','orbit'],t['motion'][1:]))
     obdLink,obdTag,obdTitle,obdBody,obdViews,obdHelp,obdNote=t['obd']
     diagnostics=''.join(f'<button data-screen="{file}" data-help="{escape(helptext)}" aria-pressed="{str(i==0).lower()}">{label}</button>' for i,(file,label,helptext) in enumerate(zip(['readings','history','codes','handbook','upshift','downshift'],obdViews,obdHelp)))
@@ -68,7 +68,7 @@ def page(lang,t):
 <main>
 <section class="hero">
 <div class="cabin"><img fetchpriority="high" src="assets/cabin.webp" width="1774" height="887" alt="">
-<button class="display" aria-label="{t['expand']}"><img class="shot" fetchpriority="high" alt="C1Drive · Citroën C1" src="assets/native-home.webp?v={release}"></button>
+<button class="display" aria-label="{t['expand']}"><img class="shot" fetchpriority="high" alt="C1Drive · Citroën C1" src="assets/light.webp?v={release}"></button>
 <div class="quick" role="group" aria-label="{t['paint']}"><span>{t['paint']}</span>{paints.replace('class="paint"', 'class="swatch"')}</div></div>
 <div class="wrap intro"><div class="pitch">
 <div class="eyebrow">{t['tag']}</div><h1>{line1}<br><em>{line2}</em></h1>
@@ -84,7 +84,7 @@ def page(lang,t):
 <div class="paints" role="group" aria-label="{t['paint']}">{paints}</div>
 <div class="clips" role="group" aria-label="{t['motion'][0]}">{motion}</div>
 <a class="diagnosticsLink" href="#diagnostics">{obdLink} ↓</a></div></div>
-<figure><div class="stage"><button class="monitor" aria-label="{t['full']}"><img class="shot" alt="C1Drive · Citroën C1" width="1024" height="600" src="assets/native-home.webp?v={release}"></button></div>
+<figure><div class="stage"><button class="monitor" aria-label="{t['full']}"><img class="shot" alt="C1Drive · Citroën C1" width="1024" height="600" src="assets/light.webp?v={release}"></button></div>
 <figcaption><span>{t['note']}</span><button class="zoom" aria-label="{t['full']}">{icon('expand')}</button></figcaption></figure><p class="audit">{t['audit']} <a href="https://github.com/kallesi/c1drive">{t['sample']} ↗</a></p>
 <aside id="performance"><div><h3>{t['performance'][0]}</h3><p>{t['performance'][1]}</p></div>
 <div class="downloadSize"><strong>≈ 2 MB</strong><span>{t['performance'][2]}</span></div></aside></section>
@@ -124,6 +124,6 @@ def page(lang,t):
 <small>{t['hint']}</small><button class="btn">{t['send']}{icon('up')}</button><small>{t['privacy']}</small></form>
 </div></section></main>
 <footer><div class="wrap">{logo}<span>© 2026 C1Drive · {t['legal']}</span><a href="#top">{t['top']} ↑</a></div></footer>
-<dialog aria-label="{t['demo']}"><button aria-label="{t['close']}">{icon('close')}</button><img class="shot" alt="C1Drive · Citroën C1" src="assets/native-home.webp?v={release}"></dialog></body></html>'''
+<dialog aria-label="{t['demo']}"><button aria-label="{t['close']}">{icon('close')}</button><img class="shot" alt="C1Drive · Citroën C1" src="assets/light.webp?v={release}"></dialog></body></html>'''
 for code,(_,strings) in languages.items():
     Path('docs',('index' if code=='en' else code)+'.html').write_text(page(code,strings),encoding='utf-8')

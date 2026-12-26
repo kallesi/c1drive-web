@@ -2,6 +2,31 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
+def check_theme(img, dark=False):
+    # Sample the dock to catch wrong-theme exports even when URLs are correct.
+    light = img.evaluate("""async el => {
+        await el.decode()
+        const canvas = document.createElement('canvas')
+        const ctx = canvas.getContext('2d')
+        ctx.drawImage(el,0,510,20,20,0,0,20,20)
+        return ctx.getImageData(6,5,1,1).data[0] > 65
+    }""")
+    assert light != dark, img.get_attribute("src")
+
+def check_clock(img, wide):
+    # The clock must have a dark text core on every light paint variant.
+    ratio = img.evaluate("""(el,wide) => {
+        const ctx=document.createElement('canvas').getContext('2d')
+        const [x,y,w,h]=wide?[48,98,300,82]:[886,4,110,49]
+        ctx.drawImage(el,x,y,w,h,0,0,w,h)
+        const pixels=ctx.getImageData(0,0,w,h).data
+        let dark=0
+        for(let i=0;i<pixels.length;i+=4)
+            if(pixels[i+1]<100) dark++
+        return dark/(w*h)
+    }""",wide)
+    assert ratio > .01, (img.get_attribute("src"),ratio)
+
 def check_icon(button, playing):
     svg=button.locator('svg')
     circle=svg.locator('circle').bounding_box()
@@ -22,12 +47,12 @@ with sync_playwright() as pw:
         page.route('**/demo-media/demo.json',lambda route:route.abort())
         page.goto(f'http://127.0.0.1:{server.server_port}/docs/'+('index' if lang=='en' else lang)+'.html')
         page.evaluate('document.fonts.ready')
-        assert page.locator('.tab[aria-pressed=true]').get_attribute('data-file')=='native-home'
+        assert page.locator('.tab[aria-pressed=true]').get_attribute('data-file')=='light'
         for img in page.locator('.shot').all():
-            assert 'native-home.webp' in img.get_attribute('src')
+            assert 'light.webp' in img.get_attribute('src')
             img.evaluate('el=>el.decode()')
         page.click('.display')
-        assert 'native-home.webp' in page.locator('dialog img').get_attribute('src')
+        assert 'light.webp' in page.locator('dialog img').get_attribute('src')
         page.keyboard.press('Escape')
         assert '2 G' in page.locator('#performance p').inner_text()
         assert '2 MB' in page.locator('.downloadSize').inner_text()
@@ -56,36 +81,38 @@ with sync_playwright() as pw:
                 page.screenshot(full_page=True,path=f'/tmp/long-{lang}-{w}.jpg',quality=84)
                 page.evaluate('window.scrollTo(0,0)')
         page.locator('.swatch').nth(1).click()
-        assert 'dark-paint-red' in page.locator('.display img').get_attribute('src')
+        assert 'light-paint-red' in page.locator('.display img').get_attribute('src')
         page.click('#menu')
         page.click('nav a')
         assert page.url.endswith('#demo')
-        assert 'dark-paint-red' in page.locator('.monitor img').get_attribute('src')
+        assert 'light-paint-red' in page.locator('.monitor img').get_attribute('src')
         page.locator('.paint').first.click()
         for tab in page.locator('.tab').all():
             tab.click()
             assert tab.get_attribute('data-file') in page.locator('.monitor img').get_attribute('src')
             page.locator('.monitor img').evaluate('img=>img.decode()')
             assert page.locator('.monitor img').evaluate('img=>img.naturalWidth') >= 896
+            check_theme(page.locator('.monitor img'),tab.get_attribute('data-file')=='native-home')
             if tab.get_attribute('data-file') in ('drive','orbit'):
                 check_icon(tab, True)
-                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.6-dock')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.7-day')
                 page.locator('.monitor img').evaluate('img=>img.decode()')
                 tab.click()
-                assert page.locator('.monitor img').get_attribute('src').endswith('.webp?v=2.2.6-dock')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.webp?v=2.2.7-day')
                 tab.click()
                 check_icon(tab, True)
-                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.6-dock')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.7-day')
                 tab.click()
-        for layout in ['wide','native-home']:
+        for layout in ['wide','native-home','light']:
             page.click(f'.tab[data-file="{layout}"]')
             for i,btn in enumerate(page.locator('.paint').all()):
                 btn.click()
-                name=layout if i==0 else ('dark-' if layout=='native-home' else '')+btn.get_attribute('data-file')
+                name=layout if i==0 else {'wide':'','light':'light-','native-home':'dark-'}[layout]+btn.get_attribute('data-file')
                 for target in ['.display img','.monitor img']:
                     img=page.locator(target)
-                    assert img.get_attribute('src')==f'assets/{name}.webp?v=2.2.6-dock'
-                    img.evaluate('img=>img.decode()')
+                    assert img.get_attribute('src')==f'assets/{name}.webp?v=2.2.7-day'
+                    check_theme(img,layout=="native-home")
+                    if layout!="native-home": check_clock(img,layout=="wide")
         page.click('.monitor')
         assert page.locator('dialog').is_visible()
         page.keyboard.press('Escape')
@@ -122,7 +149,7 @@ with sync_playwright() as pw:
             tab.click()
             assert tab.get_attribute('aria-pressed')=='true'
             assert page.locator('.obdHelp').inner_text()==tab.get_attribute('data-help')
-            page.locator('.obdScreen img').evaluate('img=>img.decode()')
+            check_theme(page.locator('.obdScreen img'))
             page.click('.obdScreen')
             assert tab.get_attribute('data-screen') in page.locator('dialog img').get_attribute('src')
             page.keyboard.press('Escape')
@@ -149,17 +176,17 @@ with sync_playwright() as pw:
     remote=base+revision+'/docs/screenshots/'
     page.route(base+'demo-media/demo.json',lambda route:route.fulfill(
         headers={'Access-Control-Allow-Origin':'*'},
-        json={'revision':revision,'files':{'native-home.png':'b'*64,'dark-paint-red.png':'c'*64}}))
-    page.route(remote+'native-home.png',lambda route:route.fulfill(path='docs/assets/light.webp',content_type='image/webp'))
-    page.route(remote+'dark-paint-red.png',lambda route:route.fulfill(status=404,body='missing'))
+        json={'revision':revision,'files':{'light.png':'b'*64,'light-paint-red.png':'c'*64}}))
+    page.route(remote+'light.png',lambda route:route.fulfill(path='docs/assets/native-home.webp',content_type='image/webp'))
+    page.route(remote+'light-paint-red.png',lambda route:route.fulfill(status=404,body='missing'))
     page.goto(f'http://127.0.0.1:{server.server_port}/docs/index.html')
-    page.wait_for_selector('.display img[src="'+remote+'native-home.png"]')
+    page.wait_for_selector('.display img[src="'+remote+'light.png"]')
     page.click('.display')
-    page.wait_for_selector('dialog img[src="'+remote+'native-home.png"]')
+    page.wait_for_selector('dialog img[src="'+remote+'light.png"]')
     page.keyboard.press('Escape')
-    with page.expect_response(remote+'dark-paint-red.png'):
+    with page.expect_response(remote+'light-paint-red.png'):
         page.locator('.swatch').nth(1).click()
     page.locator('.display img').evaluate('img=>img.decode()')
-    assert page.locator('.display img').get_attribute('src').startswith('assets/dark-paint-red.webp')
+    assert page.locator('.display img').get_attribute('src').startswith('assets/light-paint-red.webp')
     print('Upstream refresh and fallback passed')
     browser.close()

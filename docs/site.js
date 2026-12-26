@@ -66,7 +66,7 @@ function show(){
   })
   let file=layout
   if(paint!==$('.paint')){
-    file=layout==='wide'?paint.dataset.file:'dark-'+paint.dataset.file
+    file=(layout==='wide'?'':layout==='light'?'light-':'dark-')+paint.dataset.file
   }
   $('#current').textContent=paint.title
   choose('.swatch',all('.swatch').find(s=>s.dataset.file===paint.dataset.file))
@@ -77,14 +77,14 @@ function show(){
 }
 all('.paint').forEach(p=>p.onclick=()=>{
   choose('.paint',p)
-  if(!$('.tab[data-file=wide][aria-pressed=true]')) choose('.tab',$('.tab[data-file=native-home]'))
+  if(!['light','wide','native-home'].includes($('.tab[aria-pressed=true]').dataset.file)) choose('.tab',$('.tab[data-file=light]'))
   show()
 })
 all('.tab').forEach(t=>t.onclick=()=>{
   const stop=t.classList.contains('animation') && t.getAttribute('aria-pressed')==='true'
-  const selection=stop?$('.tab[data-file='+(t.dataset.file==='drive'?'native-home':'light')+']'):t
+  const selection=stop?$('.tab[data-file=light]'):t
   choose('.tab',selection)
-  if(!['native-home','wide'].includes(selection.dataset.file)) choose('.paint',$('.paint'))
+  if(!['light','native-home','wide'].includes(selection.dataset.file)) choose('.paint',$('.paint'))
   show()
 })
 const modal=$('dialog')
