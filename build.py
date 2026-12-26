@@ -27,6 +27,8 @@ def page(lang,t):
     paints=''.join(f'<button type="button" class="paint" data-file="{f}" style="--swatch:{v}" aria-label="{label}" title="{label}" aria-pressed="{str(i==0).lower()}"></button>' for i,(v,f,label) in enumerate(zip(colors,files,t['colours'])))
     tabs=''.join(f'<button class="tab" data-file="{k}" aria-pressed="{str(i==0).lower()}">{name}</button>' for i,(k,name) in enumerate(zip(['wide','native-home','light','gps-speed','controls'],t['layouts'])))
     motion=''.join(f'<button class="tab animation" data-file="{file}" aria-pressed="false" data-stop="{t["motion"][3]}"><span aria-hidden="true">▶︎</span> {title}</button>' for file,title in zip(['drive','orbit'],t['motion'][1:]))
+    obdLink,obdTag,obdTitle,obdBody,obdViews,obdHelp,obdNote=t['obd']
+    diagnostics=''.join(f'<button data-screen="{file}" data-help="{escape(helptext)}" aria-pressed="{str(i==0).lower()}">{label}</button>' for i,(file,label,helptext) in enumerate(zip(['readings','history','codes'],obdViews,obdHelp)))
     services=''.join(f"""<article><img src="assets/{picture}.webp" loading="lazy" alt="">
     <div><h3>{title}</h3><p>{body}</p><a class="offer" href="#contact" data-option="{i+1}">{cta}{icon('arrow')}</a></div></article>"""
     for i,((title,body,cta),picture) in enumerate(zip(t['services'],['c1','supplier'])))
@@ -72,12 +74,19 @@ def page(lang,t):
 <div class="strip"><div class="wrap benefits">{benefits}</div></div>
 <section class="wrap block demo" id="demo">
 <div class="desc"><div class="eyebrow">{t['demo']}</div><h2>{t['demoTitle']}</h2><p>{t['demoBody']}</p>
-<div class="clips" role="group" aria-label="{t['motion'][0]}">{motion}</div>
+<div class="clips" role="group" aria-label="{t['motion'][0]}">{motion}<a href="#diagnostics">{obdLink} ↓</a></div>
 <div class="label">{t['layout']}</div><div class="tabs" role="group" aria-label="{t['layout']}">{tabs}</div>
 <div class="label">{t['paint']} <span id="current" aria-live="polite">{t['colours'][0]}</span></div>
 <div class="paints" role="group" aria-label="{t['paint']}">{paints}</div></div>
 <figure><button class="monitor" aria-label="{t['full']}"><img class="shot" alt="C1Drive · Citroën C1" width="1024" height="600" src="assets/wide.webp"></button>
 <figcaption><span>{t['note']}</span><button class="zoom" aria-label="{t['full']}">{icon('expand')}</button></figcaption><p class="audit">{t['audit']} <a href="https://github.com/kallesi/c1drive">{t['sample']} ↗</a></p></figure></section>
+<section id="diagnostics" class="wrap block">
+<div class="obdCopy"><div class="eyebrow">{obdTag}</div><h2>{obdTitle}</h2><p>{obdBody}</p>
+<div class="obdTabs" role="group" aria-label="{obdTag}">{diagnostics}</div>
+<p class="obdHelp" aria-live="polite">{obdHelp[0]}</p></div>
+<figure><button class="obdScreen" aria-label="{t['full']}"><img width="1024" height="600" src="assets/readings.webp" loading="lazy" alt="{obdViews[0]}"></button>
+<figcaption>{obdNote}<button class="obdZoom" aria-label="{t['full']}">{icon('expand')}</button></figcaption></figure>
+</section>
 <section class="process" id="process"><div class="wrap block">
 <div class="eyebrow">{t['process']}</div><h2>{t['stepsTitle']}</h2><div class="services">{services}</div>
 <div class="compat"><div>{icon('screen')}<h3>{t['keep']}</h3></div><p>{t['keepBody']}</p></div>

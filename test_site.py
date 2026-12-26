@@ -15,6 +15,12 @@ with sync_playwright() as pw:
         for w in [1440,1024,840,768,390,320]:
             page.set_viewport_size(dict(width=w,height=900))
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(lang,w)
+            if w in [390,1440]:
+                section=page.locator('#diagnostics')
+                section.scroll_into_view_if_needed()
+                page.locator('.obdScreen img').evaluate('img=>img.decode()')
+                section.screenshot(path=f'/tmp/obd-{lang}-{w}.jpg')
+                page.evaluate('window.scrollTo(0,0)')
             page.screenshot(path=f'/tmp/web-{lang}-{w}.jpg',quality=84)
             if w in [390,1440]:
                 page.locator('.services img').last.scroll_into_view_if_needed()
@@ -64,6 +70,17 @@ with sync_playwright() as pw:
         for i,link in enumerate(page.locator('.offer').all()):
             link.click()
             assert page.locator('select').evaluate('el=>el.selectedIndex')==i+1
+        for tab in page.locator('.obdTabs button').all():
+            tab.click()
+            assert tab.get_attribute('aria-pressed')=='true'
+            assert page.locator('.obdHelp').inner_text()==tab.get_attribute('data-help')
+            page.locator('.obdScreen img').evaluate('img=>img.decode()')
+            page.click('.obdScreen')
+            assert tab.get_attribute('data-screen') in page.locator('dialog img').get_attribute('src')
+            page.keyboard.press('Escape')
+        page.click('.monitor')
+        assert page.locator('dialog img').get_attribute('src')==page.locator('.monitor img').get_attribute('src')
+        page.keyboard.press('Escape')
         page.click('.faq summary')
         assert page.locator('.faq p').first.is_visible()
         page.fill('input[name=field0]','Auto & Co')

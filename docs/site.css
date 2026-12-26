@@ -276,3 +276,23 @@ html[lang=nl] h1{font-size:clamp(30px,9vw,54px)}
 .animation span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--dark);color:var(--accent);font-size:10px}
 .animation[aria-pressed=true] span{background:var(--accent);color:var(--dark)}
 @media(max-width:800px){.demo .clips{order:1;margin-top:0}.clips .animation{padding-inline:12px}}
+.clips a{display:inline-flex;align-items:center;font-size:14px;min-height:42px;padding:0 6px;font-weight:750}
+.clips a:hover{text-decoration:underline}
+#diagnostics{border-top:1px solid var(--line);display:grid;grid-template-columns:52% 42%;gap:6%;align-items:center}
+.obdCopy{grid-column:2;grid-row:1}
+.obdCopy p{font-size:16px;line-height:1.55}
+.obdCopy h2{overflow-wrap:anywhere;hyphens:auto}
+.obdTabs{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 16px}
+.obdTabs button{background:var(--fog);padding:10px 13px;border-radius:12px;min-height:44px;font-size:14px;font-weight:700}
+.obdTabs [aria-pressed=true]{background:var(--dark);color:var(--accent)}
+.obdHelp{padding-left:16px;border-left:3px solid #a7d945;min-height:7.75em}
+.obdScreen{display:block;width:100%;border:8px solid #101519;box-shadow:0 20px 46px -23px #18263280;border-radius:20px;overflow:hidden;cursor:zoom-in}
+.obdZoom{min-width:42px;min-height:42px}
+@media(max-width:850px){
+#diagnostics{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+.obdCopy{display:contents}
+.obdCopy .eyebrow,.obdCopy h2,.obdTabs{margin:0}
+.obdHelp{order:2;min-height:0}
+.obdTabs button{padding:9px;font-size:13px}
+}
+.shot[src$="wide.webp"],.shot[src*="paint-"]{filter:saturate(.73)}

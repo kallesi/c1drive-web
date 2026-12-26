@@ -49,7 +49,21 @@ all('.tab').forEach(t=>t.onclick=()=>{
   show()
 })
 const modal=$('dialog')
-all('.display,.monitor,.zoom').forEach(b=>b.onclick=()=>modal.showModal())
+function expandPreview(source){
+  const img=modal.querySelector('img')
+  img.src=source.getAttribute('src')
+  img.alt=source.alt
+  modal.showModal()
+}
+all('.display,.monitor,.zoom').forEach(b=>b.onclick=()=>expandPreview($('.monitor img')))
+all('.obdScreen,.obdZoom').forEach(b=>b.onclick=()=>expandPreview($('.obdScreen img')))
+all('.obdTabs button').forEach(b=>b.onclick=()=>{
+  choose('.obdTabs button',b)
+  const screen=$('.obdScreen img')
+  screen.src='assets/'+b.dataset.screen+'.webp'
+  screen.alt=b.textContent
+  $('.obdHelp').textContent=b.dataset.help
+})
 modal.onclick=e=>{ if(e.target===modal || e.target.closest('button')) modal.close() }
 const form=$('form')
 form.onsubmit=e=>{

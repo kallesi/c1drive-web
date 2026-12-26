@@ -1,4 +1,6 @@
-en = {'motion': ['In motion', 'Drive', 'Rotate car', 'Stop'],
+en = {
+ 'obd': ('Explore OBD2', 'Optional OBD2 integration', 'Car diagnostics on the same screen.', 'We offer full OBD2 integration for supported engine diagnostics. Connect a compatible ELM327 adapter over Bluetooth, BLE or USB. Your dealership decides whether to enable diagnostics. Available readings depend on the car.', ['Live readings', 'Live graphs', 'Fault codes'], ['Check engine speed, coolant temperature, battery voltage and fuel trims at a glance.', 'Follow engine speed over a test drive. Switch readings to spot changes in temperature or load.', 'Read stored engine codes with plain-language descriptions. Here P0217 indicates overheating. Clearing a code requires confirmation and does not repair the fault.'], 'Simulator demo · No vehicle connected'),
+ 'motion': ['In motion', 'Drive', 'Rotate car', 'Stop'],
  'title': 'Custom dashboard software for used car dealers',
  'nav': ['Demo', 'Services', 'Pricing', 'Margin calculator', 'FAQ'],
  'contact': 'Get in touch',
@@ -138,7 +140,9 @@ en = {'motion': ['In motion', 'Drive', 'Rotate car', 'Stop'],
           'audit. Selling it or including it with a vehicle or head unit for sale without written '
           'permission violates the licence.',
  'sample': 'Review sample software'}
-fi = {'motion': ['Liikkeessä', 'Ajo', 'Pyöritä autoa', 'Pysäytä'],
+fi = {
+ 'obd': ('Tutustu OBD2-toimintoihin', 'Valinnainen OBD2-integraatio', 'Auton diagnostiikka samalla näytöllä.', 'Tarjoamme täyden OBD2-integraation auton tukemiin moottorin diagnostiikkatoimintoihin. Liitä yhteensopiva ELM327-sovitin Bluetooth-, BLE- tai USB-yhteydellä. Autoliikkeesi päättää, otetaanko diagnostiikka käyttöön. Saatavilla olevat tiedot riippuvat autosta.', ['Reaaliaikaiset arvot', 'Kuvaajat', 'Vikakoodit'], ['Näet yhdellä silmäyksellä kierrosluvun, jäähdytysnesteen lämpötilan, akun jännitteen ja polttoainekorjaukset.', 'Seuraa kierroslukua koeajon aikana. Vaihda mittausta nähdäksesi lämpötilan tai moottorin kuormituksen muutokset.', 'Lue tallennetut vikakoodit ja niiden selitykset. Esimerkin P0217 kertoo ylikuumenemisesta. Koodin poisto edellyttää vahvistusta eikä korjaa vikaa.'], 'Simulaatio · Autoa ei ole yhdistetty'),
+ 'motion': ['Liikkeessä', 'Ajo', 'Pyöritä autoa', 'Pysäytä'],
  'title': 'Räätälöity ohjelmisto kiinalaisiin CarPlay-soittimiin',
  'nav': ['Demo', 'Palvelut', 'Hinnasto', 'Katelaskuri', 'Kysymyksiä'],
  'contact': 'Ota yhteyttä',
@@ -289,7 +293,9 @@ fi = {'motion': ['Liikkeessä', 'Ajo', 'Pyöritä autoa', 'Pysäytä'],
           'arviointiin. Sen myynti erikseen tai auton tai soittimen mukana ilman kirjallista lupaa '
           'rikkoo lisenssiehtoja.',
  'sample': 'Tutustu esimerkkiohjelmistoon'}
-nl = {'motion': ['In beweging', 'Rijden', 'Auto draaien', 'Stop'],
+nl = {
+ 'obd': ('Bekijk OBD2', 'Optionele OBD2-integratie', 'Autodiagnose op hetzelfde scherm.', 'We bieden volledige OBD2-integratie voor de motordiagnose die de auto ondersteunt. Sluit een geschikte ELM327-adapter aan via Bluetooth, BLE of USB. Je autobedrijf bepaalt of de functie aanstaat. Welke gegevens beschikbaar zijn, verschilt per auto.', ['Live waarden', 'Grafieken', 'Foutcodes'], ['Bekijk het toerental, de koelvloeistoftemperatuur, de accuspanning en de brandstofcorrecties in één oogopslag.', 'Volg het toerental tijdens een proefrit. Wissel van meetwaarde om veranderingen in temperatuur of motorbelasting te zien.', 'Lees opgeslagen motorcodes met uitleg. In dit voorbeeld wijst P0217 op oververhitting. Wissen vereist bevestiging en verhelpt de storing niet.'], 'Simulatie · Geen auto verbonden'),
+ 'motion': ['In beweging', 'Rijden', 'Auto draaien', 'Stop'],
  'title': 'Dashboardsoftware op maat voor occasionbedrijven',
  'nav': ['Demo', 'Diensten', 'Prijzen', 'Marge berekenen', 'Veelgestelde vragen'],
  'contact': 'Neem contact op',
