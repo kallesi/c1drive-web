@@ -18,7 +18,7 @@ def icon(k):
     return f'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="{icons[k]}"/></svg>'
 def page(lang,t):
     assert set(t)==set(en)
-    nav=''.join(f'<a href="#{key}">{text}</a>' for key,text in zip(['demo','process','story','faq'],t['nav']))
+    nav=''.join(f'<a href="#{key}">{text}</a>' for key,text in zip(['demo','process','margin','faq'],t['nav']))
     def href(code):return 'index.html' if code=='en' else code+'.html'
     alternatives=''.join(f'<link rel="alternate" hreflang="{k}" href="{href(k)}">' for k in languages)
     links=''.join(f'<a lang="{k}" hreflang="{k}" href="{href(k)}" {"aria-current=page" if lang==k else ""}>{v[0]}</a>' for k,v in languages.items())
@@ -26,7 +26,20 @@ def page(lang,t):
     benefits=''.join(f'<article>{icon(k)}<div><h3>{a}</h3><span>{b}</span></div></article>' for (a,b),k in zip(t['benefits'],['car','screen','offline']))
     paints=''.join(f'<button type="button" class="paint" data-file="{f}" style="--swatch:{v}" aria-label="{label}" title="{label}" aria-pressed="{str(i==0).lower()}"></button>' for i,(v,f,label) in enumerate(zip(colors,files,t['colours'])))
     tabs=''.join(f'<button class="tab" data-file="{k}" aria-pressed="{str(i==0).lower()}">{name}</button>' for i,(k,name) in enumerate(zip(['wide','native-home','light','gps-speed','controls'],t['layouts'])))
-    steps=''.join(f'<article><b>0{i+1}</b><h3>{a}</h3><p>{b}</p></article>' for i,(a,b) in enumerate(t['steps']))
+    services=''.join(f"""<article><img src="assets/{picture}.webp" loading="lazy" alt="">
+    <div><h3>{title}</h3><p>{body}</p><a class="offer" href="#contact" data-option="{i+1}">{cta}{icon('arrow')}</a></div></article>"""
+    for i,((title,body,cta),picture) in enumerate(zip(t['services'],['c1','supplier'])))
+    # Eurostat road_eqs_carage (2025), NR, Y10-20 divided by TOTAL
+    market=''
+    for country,(count,total) in zip(t['countries'],[(1247286,3792918),(3656146,9415540)]):
+        pct=round(count/total*100,1)
+        display=str(pct) if lang=='en' else str(pct).replace('.',',')
+        market+=f'<div class="country"><strong>{country}</strong><b>{display}%</b></div><div class="track"><div style="width:{pct}%"></div></div>'
+    inputs=''.join(f'<label>{label}<input type="number" step="1" inputmode="numeric" min="0" max="{maximum}" value="{default}" required></label>'
+                   for label,maximum,default in zip(t['inputs'],[10000,100000,100000],[10,250,150]))
+    bars=''.join(f'<div class="country"><span>{name}</span><b></b></div><div class="track"><div></div></div>' for name in t['money'][1:3])
+    options=''.join(f'<option>{o}</option>' for o in t['options'])
+    line1,line2=t['headline'].split('<br>')
     faq=''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in t['questions'])
     fields=''.join(f'<label>{label}<input name="field{i}" maxlength="80" {"required" if i<2 else ""} autocomplete="{"organization" if i==0 else "off"}"></label>' for i,label in enumerate(t['fields'][:3]))
     return f'''<!doctype html>
@@ -44,9 +57,10 @@ def page(lang,t):
 <main>
 <section class="hero">
 <div class="cabin"><img fetchpriority="high" src="assets/cabin.webp" width="1774" height="887" alt="">
-<button class="display" aria-label="{t['expand']}"><img class="shot" fetchpriority="high" alt="C1Drive · Citroën C1" src="assets/wide.webp"></button></div>
+<button class="display" aria-label="{t['expand']}"><img class="shot" fetchpriority="high" alt="C1Drive · Citroën C1" src="assets/wide.webp"></button>
+<div class="quick" role="group" aria-label="{t['paint']}"><span>{t['paint']}</span>{paints.replace('class="paint"', 'class="swatch"')}</div></div>
 <div class="wrap intro"><div class="pitch">
-<div class="eyebrow">{t['tag']}</div><h1>{t['headline']}</h1>
+<div class="eyebrow">{t['tag']}</div><h1>{line1}<br><em>{line2}</em></h1>
 <p>{t['body']}</p><div class="actions"><a href="#demo" class="btn">{t['tryit']}{icon('arrow')}</a><a href="#contact" class="btn outline">{t['quote']}</a></div>
 </div></div></section>
 <div class="strip"><div class="wrap benefits">{benefits}</div></div>
@@ -57,12 +71,22 @@ def page(lang,t):
 <div class="paints" role="group" aria-label="{t['paint']}">{paints}</div></div>
 <figure><button class="monitor" aria-label="{t['full']}"><img class="shot" alt="C1Drive · Citroën C1" width="1024" height="600" src="assets/wide.webp"></button>
 <figcaption><span>{t['note']}</span><button class="zoom" aria-label="{t['full']}">{icon('expand')}</button></figcaption></figure></section>
-<section class="process" id="process"><div class="wrap block"><div class="eyebrow">{t['process']}</div><h2>{t['stepsTitle']}</h2><div class="steps">{steps}</div><aside><div><h3>{t['listTitle']}</h3><p>{t['listBody']}</p></div><div><span class="eyebrow">{t['sample']}</span><blockquote>{t['listing']}</blockquote></div></aside></div></section>
-<section id="story" class="wrap block story"><img loading="lazy" src="assets/c1.webp" width="1448" height="1086" alt="{t['photo']}">
-<div><div class="eyebrow">{t['story']}</div><h2>{t['origin']}</h2><blockquote>{t['first']}</blockquote><strong>{t['founder']}</strong><p>{t['second']}</p></div></section>
-<section id="faq" class="wrap block faq"><h2>{t['faq']}</h2><div>{faq}</div></section>
-<section id="contact"><div class="wrap block contact"><div><div class="eyebrow">{t['contact']}</div><h2>{t['cta']}</h2><p>{t['ctaBody']}</p><div class="address"><a href="mailto:{email}" id="mail">{email}</a><button type="button" id="copy" aria-label="{t['copy']}" data-done="{t['copied']}">{icon('copy')}</button></div></div>
-<form data-subject="{t['subject']}" action="mailto:{email}" method="post" enctype="text/plain">{fields}
+<section class="process" id="process"><div class="wrap block">
+<div class="eyebrow">{t['process']}</div><h2>{t['stepsTitle']}</h2><div class="services">{services}</div>
+<div class="compat"><div>{icon('screen')}<h3>{t['keep']}</h3></div><p>{t['keepBody']}</p></div>
+</div></section>
+<section class="wrap block market"><div><div class="eyebrow">{t['market']}</div><h2>{t['marketTitle']}</h2><p>{t['marketBody']}</p></div>
+<figure><h3>{t['share']} · 2025</h3>{market}
+<figcaption><span>{t['study']}<br>{t['source']} · <a href="https://doi.org/10.2908/ROAD_EQS_CARAGE">Eurostat</a> · <a href="https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/road_eqs_carage?lang=en&amp;geo=FI&amp;geo=NL&amp;time=2025">{t['data']}</a></span></figcaption></figure></section>
+<section id="margin"><div class="wrap block calculator">
+<div><div class="eyebrow">{t['calc']}</div><h2>{t['calcTitle']}</h2><p>{t['calcBody']}</p>
+<div class="inputs">{inputs}</div><button id="reset">{t['reset']} ↺</button></div>
+<div class="summary"><h3>{t['money'][0]}</h3><output aria-live="polite"></output><div class="each">{t['money'][3]} <strong></strong></div>
+<div class="bars">{bars}</div><p>{t['disclaimer']}</p><a class="btn" href="#contact">{t['quote']}{icon('up')}</a></div>
+</div></section>
+<section id="faq" class="wrap block faq"><h2>{t['faq']}</h2><div>{faq}<p class="refs">{t['ref']} · <a href="https://developer.android.com/reference/android/content/Intent#CATEGORY_HOME">Android Home</a> · <a href="https://www.apple.com/ios/carplay/">Apple CarPlay</a> · <a href="https://www.android.com/auto/">Android Auto</a></p></div></section>
+<section id="contact"><div class="wrap block contact"><div><div class="eyebrow">{t['contact']}</div><h2>{t['cta']}</h2><p>{t['ctaBody']}</p><p class="team">{t['team']}</p><div class="address"><a href="mailto:{email}" id="mail">{email}</a><button type="button" id="copy" aria-label="{t['copy']}" data-done="{t['copied']}">{icon('copy')}</button></div></div>
+<form data-subject="{t['subject']}" action="mailto:{email}" method="post" enctype="text/plain"><label><span>{t['choice']}</span><select name="service">{options}</select></label>{fields}
 <label>{t['fields'][3]}<textarea name="details" maxlength="400" rows="3"></textarea></label>
 <small>{t['hint']}</small><button class="btn">{t['send']}{icon('up')}</button><small>{t['privacy']}</small></form>
 </div></section></main>

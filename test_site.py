@@ -16,9 +16,18 @@ with sync_playwright() as pw:
             page.set_viewport_size(dict(width=w,height=900))
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(lang,w)
             page.screenshot(path=f'/tmp/web-{lang}-{w}.jpg',quality=84)
+            if w in [390,1440]:
+                page.locator('.services img').last.scroll_into_view_if_needed()
+                for img in page.locator('.services img').all(): img.evaluate('el=>el.decode()')
+                page.screenshot(full_page=True,path=f'/tmp/long-{lang}-{w}.jpg',quality=84)
+                page.evaluate('window.scrollTo(0,0)')
+        page.locator('.swatch').nth(1).click()
+        assert 'paint-red' in page.locator('.display img').get_attribute('src')
         page.click('#menu')
         page.click('nav a')
         assert page.url.endswith('#demo')
+        assert 'paint-red' in page.locator('.monitor img').get_attribute('src')
+        page.locator('.paint').first.click()
         for tab in page.locator('.tab').all():
             tab.click()
             assert tab.get_attribute('data-file') in page.locator('.monitor img').get_attribute('src')
@@ -29,8 +38,20 @@ with sync_playwright() as pw:
         page.click('.monitor')
         assert page.locator('dialog').is_visible()
         page.keyboard.press('Escape')
-        page.locator('#story img').scroll_into_view_if_needed()
-        page.locator('#story img').evaluate('img=>img.decode()')
+        page.locator('.services img').last.scroll_into_view_if_needed()
+        page.locator('.services img').last.evaluate('img=>img.decode()')
+        inputs=page.locator('.inputs input')
+        for n,price,cost in [(10,250,150),(2,40,90),(0,10,10),(8,200,200)]:
+            for i,val in enumerate([n,price,cost]): inputs.nth(i).fill(str(val))
+            expected=page.evaluate("amount=>currency.format(amount)",n*(price-cost))
+            assert page.locator('output').inner_text()==expected
+        inputs.first.fill('-1')
+        assert page.locator('output').inner_text()=='—'
+        page.click('#reset')
+        assert inputs.first.input_value()=='10'
+        for i,link in enumerate(page.locator('.offer').all()):
+            link.click()
+            assert page.locator('select').evaluate('el=>el.selectedIndex')==i+1
         page.click('.faq summary')
         assert page.locator('.faq p').first.is_visible()
         page.fill('input[name=field0]','Auto & Co')

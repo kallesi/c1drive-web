@@ -25,7 +25,7 @@ function show(){
   const wide=tab.dataset.file==='wide'
   const file=wide?paint.dataset.file:tab.dataset.file
   $('#current').textContent=wide?paint.title:$('.paint').title
-  all('.paint').forEach(p=>p.classList.toggle('inactive',!wide))
+  choose('.swatch',all('.swatch').find(s=>s.dataset.file===paint.dataset.file))
   all('.shot').forEach(img=>{
     img.src='assets/'+file+'.webp'
     img.alt='Citroën C1 · '+tab.textContent+' · '+$('#current').textContent
@@ -47,7 +47,7 @@ modal.onclick=e=>{ if(e.target===modal || e.target.closest('button')) modal.clos
 const form=$('form')
 form.onsubmit=e=>{
   e.preventDefault()
-  const body=all('form label').map(label=>[label.textContent,label.querySelector('input,textarea').value.trim()])
+  const body=all('form label').map(label=>[label.firstChild.textContent,label.querySelector('input,textarea,select').value.trim()])
     .filter(([,v])=>v).map(([k,v])=>k+' — '+v).join('\r\n')
   location.href=$('#mail').href+'?subject='+encodeURIComponent(form.dataset.subject)+'&body='+encodeURIComponent(body)
 }
@@ -65,3 +65,34 @@ $('#copy').onclick=async function(){
     getSelection().addRange(r)
   }
 }
+
+all('.swatch').forEach((el,i)=>el.onclick=()=>all('.paint')[i].click())
+all('.offer').forEach(link=>link.onclick=()=>{
+  form.elements.service.selectedIndex=Number(link.dataset.option)
+})
+
+const numbers=all('.inputs input')
+const currency=new Intl.NumberFormat({en:'en-IE',fi:'fi-FI',nl:'nl-NL'}[document.documentElement.lang],{
+  style:'currency',currency:'EUR',maximumFractionDigits:0
+})
+function calculate(){
+  const valid=numbers.every(el=>el.validity.valid)
+  const [cars,price,cost]=numbers.map(el=>el.valueAsNumber)
+  const delta=price-cost
+  const euros=n=>valid?currency.format(n):'—'
+  $('output').textContent=euros(cars*delta)
+  $('.each strong').textContent=euros(delta)
+  $('.summary').classList.toggle('loss',valid && delta<0 && cars>0)
+  const values=[cars*price,cars*cost]
+  const scale=Math.max(...values,1)
+  all('.bars .track div').forEach((bar,i)=>{
+    bar.style.width=valid?(100*values[i]/scale)+'%':'0%'
+    all('.bars b')[i].textContent=euros(values[i])
+  })
+}
+numbers.forEach(input=>input.oninput=calculate)
+$('#reset').onclick=()=>{
+  numbers.forEach(n=>n.value=n.defaultValue)
+  calculate()
+}
+calculate()
