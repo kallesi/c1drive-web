@@ -10,13 +10,22 @@ with sync_playwright() as pw:
         page=browser.new_page(reduced_motion='reduce')
         errors=[]
         page.on('pageerror',lambda e: errors.append(str(e)))
+        page.route('**/demo-media/demo.json',lambda route:route.abort())
         page.goto(f'http://127.0.0.1:{server.server_port}/docs/'+('index' if lang=='en' else lang)+'.html')
         page.evaluate('document.fonts.ready')
+        assert page.locator('.tab[aria-pressed=true]').get_attribute('data-file')=='native-home'
+        for img in page.locator('.shot').all():
+            assert 'native-home.webp' in img.get_attribute('src')
+            img.evaluate('el=>el.decode()')
+        page.click('.display')
+        assert 'native-home.webp' in page.locator('dialog img').get_attribute('src')
+        page.keyboard.press('Escape')
         for w in [1440,1024,840,768,390,320]:
             page.set_viewport_size(dict(width=w,height=900))
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(lang,w)
             if w in [390,1440]:
                 page.locator('.bundle').screenshot(path=f'/tmp/bundle-{lang}-{w}.jpg')
+                page.locator('#demo').screenshot(path=f'/tmp/studio-{lang}-{w}.jpg')
                 section=page.locator('#diagnostics')
                 section.scroll_into_view_if_needed()
                 page.locator('.obdScreen img').evaluate('img=>img.decode()')
@@ -30,11 +39,11 @@ with sync_playwright() as pw:
                 page.screenshot(full_page=True,path=f'/tmp/long-{lang}-{w}.jpg',quality=84)
                 page.evaluate('window.scrollTo(0,0)')
         page.locator('.swatch').nth(1).click()
-        assert 'paint-red' in page.locator('.display img').get_attribute('src')
+        assert 'dark-paint-red' in page.locator('.display img').get_attribute('src')
         page.click('#menu')
         page.click('nav a')
         assert page.url.endswith('#demo')
-        assert 'paint-red' in page.locator('.monitor img').get_attribute('src')
+        assert 'dark-paint-red' in page.locator('.monitor img').get_attribute('src')
         page.locator('.paint').first.click()
         for tab in page.locator('.tab').all():
             tab.click()
@@ -49,10 +58,15 @@ with sync_playwright() as pw:
                 tab.click()
                 assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.2.3')
                 tab.click()
-        for btn in page.locator('.paint').all():
-            btn.click()
-            assert btn.get_attribute('data-file') in page.locator('.monitor img').get_attribute('src')
-            page.locator('.monitor img').evaluate('img=>img.decode()')
+        for layout in ['wide','native-home']:
+            page.click(f'.tab[data-file="{layout}"]')
+            for i,btn in enumerate(page.locator('.paint').all()):
+                btn.click()
+                name=layout if i==0 else ('dark-' if layout=='native-home' else '')+btn.get_attribute('data-file')
+                for target in ['.display img','.monitor img']:
+                    img=page.locator(target)
+                    assert img.get_attribute('src')==f'assets/{name}.webp?v=2.2.3'
+                    img.evaluate('img=>img.decode()')
         page.click('.monitor')
         assert page.locator('dialog').is_visible()
         page.keyboard.press('Escape')
@@ -108,4 +122,25 @@ with sync_playwright() as pw:
         assert not errors,errors
         print(lang,'passed')
         page.close()
+    # A new upstream image replaces the local one. A broken image leaves
+    # the current local screenshot intact, including in the enlarged view.
+    page=browser.new_page(reduced_motion='reduce')
+    base='https://raw.githubusercontent.com/kallesi/c1drive/'
+    revision='a'*40
+    remote=base+revision+'/docs/screenshots/'
+    page.route(base+'demo-media/demo.json',lambda route:route.fulfill(
+        headers={'Access-Control-Allow-Origin':'*'},
+        json={'revision':revision,'files':{'native-home.png':'b'*64,'dark-paint-red.png':'c'*64}}))
+    page.route(remote+'native-home.png',lambda route:route.fulfill(path='docs/assets/light.webp',content_type='image/webp'))
+    page.route(remote+'dark-paint-red.png',lambda route:route.fulfill(status=404,body='missing'))
+    page.goto(f'http://127.0.0.1:{server.server_port}/docs/index.html')
+    page.wait_for_selector('.display img[src="'+remote+'native-home.png"]')
+    page.click('.display')
+    page.wait_for_selector('dialog img[src="'+remote+'native-home.png"]')
+    page.keyboard.press('Escape')
+    with page.expect_response(remote+'dark-paint-red.png'):
+        page.locator('.swatch').nth(1).click()
+    page.locator('.display img').evaluate('img=>img.decode()')
+    assert page.locator('.display img').get_attribute('src').startswith('assets/dark-paint-red.webp')
+    print('Upstream refresh and fallback passed')
     browser.close()

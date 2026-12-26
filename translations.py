@@ -25,7 +25,7 @@ en = {
  'demoBody': 'Picture a ten-year-old hatchback on Nettiauto or AutoScout24. A photo of its matching '
              'dashboard shows buyers what the upgrade adds. Try the Citroën C1 colours and layouts '
              'below.',
- 'layouts': ['Wide', 'Dark', 'Light', 'Trip', 'Controls'],
+ 'layouts': ['Dark', 'Wide', 'Light', 'Trip', 'Controls'],
  'layout': 'Screen view',
  'note': 'Real app screenshots in an illustrated cabin. The demo unit uses English. Trip data is '
          'simulated.',
@@ -175,7 +175,7 @@ fi = {
  'demoTitle': 'Näytä ero jo ennen koeajoa.',
  'demoBody': 'Kun myyt kymmenvuotiasta autoa Nettiautossa, kuva autoon sopivasta näytöstä kertoo '
              'enemmän kuin sana ”CarPlay-soitin”. Kokeile Citroën C1:n eri värejä ja näkymiä.',
- 'layouts': ['Laaja', 'Tumma', 'Vaalea', 'Matka', 'Säädöt'],
+ 'layouts': ['Tumma', 'Laaja', 'Vaalea', 'Matka', 'Säädöt'],
  'layout': 'Näkymä',
  'note': 'Oikeita kuvakaappauksia havainnekuvassa. Demolaitteen kieli on englanti. Matkatiedot on '
          'simuloitu.',
@@ -330,7 +330,7 @@ nl = {
  'demoBody': 'Verkoop je een tien jaar oude auto op Marktplaats of AutoScout24? Laat met een '
              'interieurfoto zien wat de koper erbij krijgt. Probeer de kleuren en indelingen van de '
              'Citroën C1.',
- 'layouts': ['Breed', 'Donker', 'Licht', 'Rit', 'Bediening'],
+ 'layouts': ['Donker', 'Breed', 'Licht', 'Rit', 'Bediening'],
  'layout': 'Weergave',
  'note': 'Echte schermafbeeldingen in een illustratief interieur. De demo gebruikt Engels en '
          'gesimuleerde ritgegevens.',

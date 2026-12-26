@@ -21,39 +21,77 @@ function choose(group, selected){
 }
 const previewURL=(file,animated=false)=>
   'assets/'+file+(animated?'.gif':'.webp')+'?v='+document.documentElement.dataset.release
+// Draw the bundled preview immediately. Only replace it after the newer
+// GitHub image decodes, and only if the visitor still has this view open.
+const snapshot=JSON.parse($('#media').textContent)
+const repository='https://raw.githubusercontent.com/kallesi/c1drive/'
+const previews=all('.shot,.obdScreen img')
+const updates=new Map()
+function present(img,local){
+  img.dataset.local=local
+  img.src=local
+  const next=updates.get(local.split('?')[0].split('/').pop())
+  if(!next)return
+  const probe=new Image()
+  probe.src=next
+  probe.decode().then(()=>{
+    if(img.dataset.local===local)img.src=next
+  }).catch(()=>{})
+}
+async function refreshMedia(){
+  try{
+    const response=await fetch(repository+'demo-media/demo.json',{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer'})
+    if(!response.ok)return
+    const {revision,files}=await response.json()
+    if(!/^[a-f0-9]{40}$/.test(revision)||!files)return
+    for(const [local,[file,hash]] of Object.entries(snapshot)){
+      if(/^[a-f0-9]{64}$/.test(files[file]) && files[file]!==hash)
+        updates.set(local,repository+revision+'/docs/screenshots/'+file)
+    }
+    if(updates.size)previews.forEach(img=>present(img,img.dataset.local||img.getAttribute('src')))
+  }catch{ /* Local previews remain available offline. */ }
+}
+previews.forEach(img=>img.addEventListener('error',()=>{
+  if(img.dataset.local && img.getAttribute('src')!==img.dataset.local)img.src=img.dataset.local
+}))
+refreshMedia()
 function show(){
   const tab=$('.tab[aria-pressed=true]')
   const paint=$('.paint[aria-pressed=true]')
-  const wide=tab.dataset.file==='wide'
+  const layout=tab.dataset.file
+  $('.stage').style.setProperty('--finish',paint.style.getPropertyValue('--swatch'))
   const animated=tab.classList.contains('animation')
   all('.animation').forEach(button=>{
     button.querySelector('span').textContent=button===tab?'■':'▶︎'
     button.setAttribute('aria-label',button===tab?button.dataset.stop:button.lastChild.textContent.trim())
   })
-  const file=wide?paint.dataset.file:tab.dataset.file
-  $('#current').textContent=wide?paint.title:$('.paint').title
+  let file=layout
+  if(paint!==$('.paint')){
+    file=layout==='wide'?paint.dataset.file:'dark-'+paint.dataset.file
+  }
+  $('#current').textContent=paint.title
   choose('.swatch',all('.swatch').find(s=>s.dataset.file===paint.dataset.file))
   all('.shot').forEach(img=>{
-    img.src=previewURL(file,animated)
+    present(img,previewURL(file,animated))
     img.alt='Citroën C1 · '+tab.textContent+' · '+$('#current').textContent
   })
 }
 all('.paint').forEach(p=>p.onclick=()=>{
   choose('.paint',p)
-  choose('.tab',$('.tab[data-file=wide]'))
+  if(!$('.tab[data-file=wide][aria-pressed=true]')) choose('.tab',$('.tab[data-file=native-home]'))
   show()
 })
 all('.tab').forEach(t=>t.onclick=()=>{
   const stop=t.classList.contains('animation') && t.getAttribute('aria-pressed')==='true'
   const selection=stop?$('.tab[data-file='+(t.dataset.file==='drive'?'native-home':'light')+']'):t
   choose('.tab',selection)
-  if(t.dataset.file!=='wide') choose('.paint',$('.paint'))
+  if(!['native-home','wide'].includes(selection.dataset.file)) choose('.paint',$('.paint'))
   show()
 })
 const modal=$('dialog')
 function expandPreview(source){
   const img=modal.querySelector('img')
-  img.src=source.getAttribute('src')
+  present(img,source.dataset.local||source.getAttribute('src'))
   img.alt=source.alt
   modal.showModal()
 }
@@ -62,7 +100,7 @@ all('.obdScreen,.obdZoom').forEach(b=>b.onclick=()=>expandPreview($('.obdScreen 
 all('.obdTabs button').forEach(b=>b.onclick=()=>{
   choose('.obdTabs button',b)
   const screen=$('.obdScreen img')
-  screen.src=previewURL(b.dataset.screen)
+  present(screen,previewURL(b.dataset.screen))
   screen.alt=b.textContent
   $('.obdHelp').textContent=b.dataset.help
 })
