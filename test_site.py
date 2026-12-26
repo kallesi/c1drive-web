@@ -32,6 +32,14 @@ with sync_playwright() as pw:
         for tab in page.locator('.tab').all():
             tab.click()
             assert tab.get_attribute('data-file') in page.locator('.monitor img').get_attribute('src')
+            if tab.get_attribute('data-file') in ('drive','orbit'):
+                assert page.locator('.monitor img').get_attribute('src').endswith('.gif')
+                page.locator('.monitor img').evaluate('img=>img.decode()')
+                tab.click()
+                assert page.locator('.monitor img').get_attribute('src').endswith('.webp')
+                tab.click()
+                assert page.locator('.monitor img').get_attribute('src').endswith('.gif')
+                tab.click()
         for btn in page.locator('.paint').all():
             btn.click()
             assert btn.get_attribute('data-file') in page.locator('.monitor img').get_attribute('src')

@@ -1,4 +1,5 @@
-en = {'title': 'Custom dashboard software for used car dealers',
+en = {'motion': ['In motion', 'Drive', 'Rotate car', 'Stop'],
+ 'title': 'Custom dashboard software for used car dealers',
  'nav': ['Demo', 'Services', 'Pricing', 'Margin calculator', 'FAQ'],
  'contact': 'Get in touch',
  'menu': 'Menu',
@@ -137,7 +138,8 @@ en = {'title': 'Custom dashboard software for used car dealers',
           'audit. Selling it or including it with a vehicle or head unit for sale without written '
           'permission violates the licence.',
  'sample': 'Review sample software'}
-fi = {'title': 'Räätälöity ohjelmisto kiinalaisiin CarPlay-soittimiin',
+fi = {'motion': ['Liikkeessä', 'Ajo', 'Pyöritä autoa', 'Pysäytä'],
+ 'title': 'Räätälöity ohjelmisto kiinalaisiin CarPlay-soittimiin',
  'nav': ['Demo', 'Palvelut', 'Hinnasto', 'Katelaskuri', 'Kysymyksiä'],
  'contact': 'Ota yhteyttä',
  'menu': 'Valikko',
@@ -287,7 +289,8 @@ fi = {'title': 'Räätälöity ohjelmisto kiinalaisiin CarPlay-soittimiin',
           'arviointiin. Sen myynti erikseen tai auton tai soittimen mukana ilman kirjallista lupaa '
           'rikkoo lisenssiehtoja.',
  'sample': 'Tutustu esimerkkiohjelmistoon'}
-nl = {'title': 'Dashboardsoftware op maat voor occasionbedrijven',
+nl = {'motion': ['In beweging', 'Rijden', 'Auto draaien', 'Stop'],
+ 'title': 'Dashboardsoftware op maat voor occasionbedrijven',
  'nav': ['Demo', 'Diensten', 'Prijzen', 'Marge berekenen', 'Veelgestelde vragen'],
  'contact': 'Neem contact op',
  'menu': 'Menu',

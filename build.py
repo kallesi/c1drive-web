@@ -26,6 +26,7 @@ def page(lang,t):
     benefits=''.join(f'<article>{icon(k)}<div><h3>{a}</h3><span>{b}</span></div></article>' for (a,b),k in zip(t['benefits'],['car','screen','offline']))
     paints=''.join(f'<button type="button" class="paint" data-file="{f}" style="--swatch:{v}" aria-label="{label}" title="{label}" aria-pressed="{str(i==0).lower()}"></button>' for i,(v,f,label) in enumerate(zip(colors,files,t['colours'])))
     tabs=''.join(f'<button class="tab" data-file="{k}" aria-pressed="{str(i==0).lower()}">{name}</button>' for i,(k,name) in enumerate(zip(['wide','native-home','light','gps-speed','controls'],t['layouts'])))
+    motion=''.join(f'<button class="tab animation" data-file="{file}" aria-pressed="false" data-stop="{t["motion"][3]}"><span aria-hidden="true">▶︎</span> {title}</button>' for file,title in zip(['drive','orbit'],t['motion'][1:]))
     services=''.join(f"""<article><img src="assets/{picture}.webp" loading="lazy" alt="">
     <div><h3>{title}</h3><p>{body}</p><a class="offer" href="#contact" data-option="{i+1}">{cta}{icon('arrow')}</a></div></article>"""
     for i,((title,body,cta),picture) in enumerate(zip(t['services'],['c1','supplier'])))
@@ -71,6 +72,7 @@ def page(lang,t):
 <div class="strip"><div class="wrap benefits">{benefits}</div></div>
 <section class="wrap block demo" id="demo">
 <div class="desc"><div class="eyebrow">{t['demo']}</div><h2>{t['demoTitle']}</h2><p>{t['demoBody']}</p>
+<div class="clips" role="group" aria-label="{t['motion'][0]}">{motion}</div>
 <div class="label">{t['layout']}</div><div class="tabs" role="group" aria-label="{t['layout']}">{tabs}</div>
 <div class="label">{t['paint']} <span id="current" aria-live="polite">{t['colours'][0]}</span></div>
 <div class="paints" role="group" aria-label="{t['paint']}">{paints}</div></div>

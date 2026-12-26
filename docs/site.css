@@ -271,3 +271,8 @@ html[lang=nl] h1{font-size:clamp(30px,9vw,54px)}
 #pricing+.market{padding-top:clamp(56px,6vw,90px)}
 @media(max-width:1100px){nav{font-size:13px;gap:12px}}
 @media(max-width:950px){.plans{grid-template-columns:1fr}.plans article{padding:26px}.plans strong{font-size:36px}}
+.clips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.animation{display:flex;gap:9px;align-items:center;background:#e6f4ce;border-radius:22px;padding-inline:16px}
+.animation span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--dark);color:var(--accent);font-size:10px}
+.animation[aria-pressed=true] span{background:var(--accent);color:var(--dark)}
+@media(max-width:800px){.demo .clips{order:1;margin-top:0}.clips .animation{padding-inline:12px}}

@@ -23,21 +23,28 @@ function show(){
   const tab=$('.tab[aria-pressed=true]')
   const paint=$('.paint[aria-pressed=true]')
   const wide=tab.dataset.file==='wide'
+  const animated=tab.classList.contains('animation')
+  all('.animation').forEach(button=>{
+    button.querySelector('span').textContent=button===tab?'■':'▶︎'
+    button.setAttribute('aria-label',button===tab?button.dataset.stop:button.lastChild.textContent.trim())
+  })
   const file=wide?paint.dataset.file:tab.dataset.file
   $('#current').textContent=wide?paint.title:$('.paint').title
   choose('.swatch',all('.swatch').find(s=>s.dataset.file===paint.dataset.file))
   all('.shot').forEach(img=>{
-    img.src='assets/'+file+'.webp'
+    img.src='assets/'+file+(animated?'.gif':'.webp')
     img.alt='Citroën C1 · '+tab.textContent+' · '+$('#current').textContent
   })
 }
 all('.paint').forEach(p=>p.onclick=()=>{
   choose('.paint',p)
-  choose('.tab',$('.tab'))
+  choose('.tab',$('.tab[data-file=wide]'))
   show()
 })
 all('.tab').forEach(t=>t.onclick=()=>{
-  choose('.tab',t)
+  const stop=t.classList.contains('animation') && t.getAttribute('aria-pressed')==='true'
+  const selection=stop?$('.tab[data-file='+(t.dataset.file==='drive'?'native-home':'light')+']'):t
+  choose('.tab',selection)
   if(t.dataset.file!=='wide') choose('.paint',$('.paint'))
   show()
 })
