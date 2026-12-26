@@ -66,10 +66,14 @@ all('.obdTabs button').forEach(b=>b.onclick=()=>{
 })
 modal.onclick=e=>{ if(e.target===modal || e.target.closest('button')) modal.close() }
 const form=$('form')
+$('.bundleLink').onclick=()=>{ $('#website').checked=true }
+function enquiryBody(){
+  return all('form label').filter(label=>!label.querySelector('input[type=checkbox]:not(:checked)')).map(label=>[label.firstChild.textContent,label.querySelector('input,textarea,select').value.trim()])
+    .filter(([,v])=>v).map(([k,v])=>k+' — '+v).join('\r\n')
+}
 form.onsubmit=e=>{
   e.preventDefault()
-  const body=all('form label').map(label=>[label.firstChild.textContent,label.querySelector('input,textarea,select').value.trim()])
-    .filter(([,v])=>v).map(([k,v])=>k+' — '+v).join('\r\n')
+  const body=enquiryBody()
   location.href=$('#mail').href+'?subject='+encodeURIComponent(form.dataset.subject)+'&body='+encodeURIComponent(body)
 }
 $('#copy').onclick=async function(){

@@ -16,6 +16,7 @@ with sync_playwright() as pw:
             page.set_viewport_size(dict(width=w,height=900))
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(lang,w)
             if w in [390,1440]:
+                page.locator('.bundle').screenshot(path=f'/tmp/bundle-{lang}-{w}.jpg')
                 section=page.locator('#diagnostics')
                 section.scroll_into_view_if_needed()
                 page.locator('.obdScreen img').evaluate('img=>img.decode()')
@@ -70,6 +71,16 @@ with sync_playwright() as pw:
         for i,link in enumerate(page.locator('.offer').all()):
             link.click()
             assert page.locator('select').evaluate('el=>el.selectedIndex')==i+1
+        assert '✓' not in page.evaluate('enquiryBody()')
+        page.click('.bundleLink')
+        assert page.is_checked('#website')
+        for i in [3,4,5]:
+            page.locator('.offer').nth(i-1).click()
+            assert page.locator('select').evaluate('el=>el.selectedIndex')==i
+            assert page.locator('.bundleField span').inner_text() in page.evaluate('enquiryBody()')
+        page.uncheck('#website')
+        assert '✓' not in page.evaluate('enquiryBody()')
+        assert page.locator('.obdTabs button').count()==6
         for tab in page.locator('.obdTabs button').all():
             tab.click()
             assert tab.get_attribute('aria-pressed')=='true'

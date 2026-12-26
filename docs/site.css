@@ -296,3 +296,17 @@ html[lang=nl] h1{font-size:clamp(30px,9vw,54px)}
 .obdTabs button{padding:9px;font-size:13px}
 }
 .shot[src$="wide.webp"],.shot[src*="paint-"]{filter:saturate(.73)}
+.bundle{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:6%;padding:clamp(24px,4vw,60px);background:#152126;color:white;border-radius:24px;margin-top:26px}
+.bundle .eyebrow,.bundleLink{color:var(--accent)}
+.bundle h3{font-size:clamp(25px,2.4vw,38px);letter-spacing:-.04em;line-height:1.14;margin:12px 0}
+.bundle p{color:#d4dedf}
+.bundleLink{display:inline-flex;align-items:center;gap:10px;font-weight:750;margin-top:22px}
+.bundleLink:hover{text-decoration:underline}
+.sampleSite{border-radius:14px;overflow:hidden;background:white;color:var(--dark);box-shadow:0 12px 40px #0005}
+.sampleSite>div:first-child{padding:10px 14px;font-size:10px;background:#eef0ef;color:#97a2a3}
+.sampleSite img{aspect-ratio:2.2;object-fit:cover}
+.sampleFoot{display:flex;align-items:center;justify-content:space-between;padding:4%;gap:8px;font-size:clamp(13px,1.3vw,20px)}
+.sampleFoot span{font-size:.77em;font-weight:800;border-radius:20px;padding:8px 12px;background:var(--accent)}
+form .bundleField{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:44px;flex-direction:row}
+#website{order:-1;width:22px;height:22px;flex:none;margin:0;padding:0;accent-color:#537a06;appearance:auto}
+@media(max-width:760px){.bundle{grid-template-columns:1fr;gap:24px;overflow-wrap:anywhere;hyphens:auto}}

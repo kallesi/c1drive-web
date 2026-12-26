@@ -28,7 +28,7 @@ def page(lang,t):
     tabs=''.join(f'<button class="tab" data-file="{k}" aria-pressed="{str(i==0).lower()}">{name}</button>' for i,(k,name) in enumerate(zip(['wide','native-home','light','gps-speed','controls'],t['layouts'])))
     motion=''.join(f'<button class="tab animation" data-file="{file}" aria-pressed="false" data-stop="{t["motion"][3]}"><span aria-hidden="true">▶︎</span> {title}</button>' for file,title in zip(['drive','orbit'],t['motion'][1:]))
     obdLink,obdTag,obdTitle,obdBody,obdViews,obdHelp,obdNote=t['obd']
-    diagnostics=''.join(f'<button data-screen="{file}" data-help="{escape(helptext)}" aria-pressed="{str(i==0).lower()}">{label}</button>' for i,(file,label,helptext) in enumerate(zip(['readings','history','codes'],obdViews,obdHelp)))
+    diagnostics=''.join(f'<button data-screen="{file}" data-help="{escape(helptext)}" aria-pressed="{str(i==0).lower()}">{label}</button>' for i,(file,label,helptext) in enumerate(zip(['readings','history','codes','handbook','upshift','downshift'],obdViews,obdHelp)))
     services=''.join(f"""<article><img src="assets/{picture}.webp" loading="lazy" alt="">
     <div><h3>{title}</h3><p>{body}</p><a class="offer" href="#contact" data-option="{i+1}">{cta}{icon('arrow')}</a></div></article>"""
     for i,((title,body,cta),picture) in enumerate(zip(t['services'],['c1','supplier'])))
@@ -89,10 +89,15 @@ def page(lang,t):
 </section>
 <section class="process" id="process"><div class="wrap block">
 <div class="eyebrow">{t['process']}</div><h2>{t['stepsTitle']}</h2><div class="services">{services}</div>
+<article class="bundle" id="website-bundle">
+<div><div class="eyebrow">{t['bundle'][0]}</div><h3>{t['bundle'][1]}</h3><p>{t['bundle'][2]}</p>
+<a class="bundleLink" href="#contact">{t['bundle'][3]}{icon('arrow')}</a></div>
+<div class="sampleSite" aria-hidden="true"><div>● ● ●</div><img loading="lazy" src="assets/c1.webp" alt=""><div class="sampleFoot"><strong>Citroën C1</strong><span>{t['bundle'][6]}</span></div></div>
+</article>
 <div class="compat"><div>{icon('screen')}<h3>{t['keep']}</h3></div><p>{t['keepBody']}</p></div>
 </div></section>
 <section id="pricing" class="wrap block"><div class="eyebrow">{t['pricing']}</div>
-<h2>{t['plansTitle']}</h2><p>{t['included']}</p><div class="plans">{plans}</div>
+<h2>{t['plansTitle']}</h2><p>{t['included']} {t['bundle'][4]}</p><div class="plans">{plans}</div>
 <a class="offer commission" href="#contact" data-option="6">{t['commission']}{icon('arrow')}</a></section>
 <section class="wrap block market"><div><div class="eyebrow">{t['market']}</div><h2>{t['marketTitle']}</h2><p>{t['marketBody']}</p></div>
 <figure><h3>{t['share']} · 2025</h3>{market}
@@ -107,6 +112,7 @@ def page(lang,t):
 <section id="contact"><div class="wrap block contact"><div><div class="eyebrow">{t['contact']}</div><h2>{t['cta']}</h2><p>{t['ctaBody']}</p><p class="team">{t['team']}</p><div class="address"><a href="mailto:{email}" id="mail">{email}</a><button type="button" id="copy" aria-label="{t['copy']}" data-done="{t['copied']}">{icon('copy')}</button></div></div>
 <form data-subject="{t['subject']}" action="mailto:{email}" method="post" enctype="text/plain"><label><span>{t['choice']}</span><select name="service">{options}</select></label>{fields}
 <label>{t['fields'][3]}<textarea name="details" maxlength="400" rows="3"></textarea></label>
+<label class="bundleField"><span>{t['bundle'][5]}</span><input id="website" type="checkbox" name="website" value="✓"></label>
 <small>{t['hint']}</small><button class="btn">{t['send']}{icon('up')}</button><small>{t['privacy']}</small></form>
 </div></section></main>
 <footer><div class="wrap">{logo}<span>© 2026 C1Drive · {t['legal']}</span><a href="#top">{t['top']} ↑</a></div></footer>
