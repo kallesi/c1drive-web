@@ -482,8 +482,6 @@ h2{font-weight:750}
 }
 @media(min-width:801px) and (max-width:1100px){
  .quick{padding:5px;gap:5px}
- #heroDrive{padding:0 12px}
- #heroDrive span{display:none}
  .swatch{width:clamp(28px,3vw,34px)}
  .swatch:before{width:18px;height:18px}
  .benefits svg{width:43px;height:43px;padding:9px}
@@ -518,7 +516,11 @@ h2{font-weight:750}
  #demo .paint:before{width:19px}
  #demo .clips .animation{font-size:13px;padding:6px 3px}
 }
-@media(max-width:425px){#heroDrive span{display:none}.trust{font-size:10.5px}}
+@media(max-width:425px),(min-width:801px) and (max-width:1100px){
+ #heroDrive span{display:none}
+ #heroDrive{flex:none;width:40px;height:40px;padding:0;border-radius:50%}
+}
+@media(max-width:425px){.trust{font-size:10.5px}}
 @media(prefers-reduced-motion:no-preference){
  .pitch{animation:arrival .55s ease-out}
  @keyframes arrival{from{transform:translateY(12px);opacity:.4}to{transform:none;opacity:1}}

@@ -94,6 +94,12 @@ with sync_playwright() as pw:
         assert '2 MB' in page.locator('.downloadSize').inner_text()
         for w in [1440,1024,840,768,390,320]:
             page.set_viewport_size(dict(width=w,height=900))
+            if page.locator('#heroDrive span').is_hidden():
+                button=page.locator('#heroDrive')
+                for _ in range(2):
+                    size=button.bounding_box()
+                    assert size['width']==size['height']==40,(lang,w,size)
+                    button.click()
             for dock in ['.sceneTools','.quick']:
                 box=page.locator(dock).bounding_box()
                 assert box['x']>=0 and box['x']+box['width']<=w,(lang,w,dock)
