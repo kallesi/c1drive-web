@@ -40,7 +40,7 @@ en = {
  'body': 'We tailor the software on your Chinese CarPlay radios to each car you sell. You choose the look and features.',
  'gallery': ['Brand logo', '3D dashboard', 'Previous view', 'Next view', 'Compare options'],
  'compare': ['Stock', 'Illustrative stock radio interface', 'Compare dashboards'],
- 'captions': ['See how the car’s own colour and badge look on a bright screen.', 'A wider layout keeps the main controls within reach.', 'A dimmer dashboard for evening drives.', 'Check distance, driving time and average speed at a glance.', 'Adjust the settings without leaving the dashboard.', 'Put the car centre stage for your listing photos.', 'Watch the road move with simulated speed.', 'Walk around the car on screen before the test drive.'],
+ 'captions': ['See how the car’s own colour and badge look on a bright screen.', 'A wider layout keeps the main controls within reach.', 'A dimmer dashboard for evening drives.', 'Check distance, driving time and average speed at a glance.', 'Adjust the settings without leaving the dashboard.', 'Put the car centre stage for your listing photos.', 'Switch between light and dark or let the display follow daylight.', 'Choose the body style and match the paint to the car on your lot.', 'Watch the road move with simulated speed.', 'Walk around the car on screen before the test drive.'],
  'pitch': ['What to show before the test drive', 'Hand the buyer the keys. When they turn on the radio, the screen shows the same badge and model they just saw outside.', 'Match the paint to the car on your lot. Let the buyer rotate it on the screen before they pull away.', 'Invite the buyer to tap the coolant temperature and see the advice from this car’s handbook.', 'Let the buyer rotate the car in 3D. Then tap a live reading to show how the car’s own handbook explains it.', 'Which car should we check?', 'Free compatibility check · No obligation to buy'],
  'tryit': 'Free demo',
  'quote': 'Get a quote',
@@ -57,7 +57,7 @@ en = {
  'demoTitle': 'Give buyers a reason to look twice.',
  'demoBody': ('Pick the colour of a car on your lot. Picture this screen in the first interior photo of your listing. '
      'Then show the buyer the same car in 3D on the test drive. Basic + 3D costs €39 with an existing model.'),
- 'layouts': ['Light', 'Wide', 'Dark', 'Trip', 'Controls', 'Showroom'],
+ 'layouts': ['Light', 'Wide', 'Dark', 'Trip', 'Controls', 'Showroom', 'Display', 'My car'],
  'layout': 'Screen view',
  'note': 'Design previews in an illustrated cabin. The demo uses English and simulated trip data.',
  'full': 'View full screen',
@@ -231,7 +231,7 @@ fi = {
  'body': 'Räätälöimme kiinalaisen CarPlay-soittimen ohjelmiston jokaiseen vaihtoautoosi. Sinä valitset ilmeen ja toiminnot.',
  'gallery': ['Merkin logo', '3D-näkymä', 'Edellinen näkymä', 'Seuraava näkymä', 'Vertaa vaihtoehtoja'],
  'compare': ['Vakio', 'Esimerkki soittimen vakionäkymästä', 'Vertaa näkymiä'],
- 'captions': ['Katso, miltä auton oma väri ja merkki näyttävät vaalealla näytöllä.', 'Leveässä näkymässä tärkeimmät painikkeet ovat helposti ulottuvilla.', 'Tummempi näkymä ilta-ajoa varten.', 'Näet ajomatkan, ajoajan ja keskinopeuden yhdellä silmäyksellä.', 'Muuta asetuksia suoraan auton näytöltä.', 'Nosta auto pääosaan myynti-ilmoituksen kuvissa.', 'Tien liike seuraa simuloitua ajonopeutta.', 'Katso autoa eri kulmista ennen koeajoa.'],
+ 'captions': ['Katso, miltä auton oma väri ja merkki näyttävät vaalealla näytöllä.', 'Leveässä näkymässä tärkeimmät painikkeet ovat helposti ulottuvilla.', 'Tummempi näkymä ilta-ajoa varten.', 'Näet ajomatkan, ajoajan ja keskinopeuden yhdellä silmäyksellä.', 'Muuta asetuksia suoraan auton näytöltä.', 'Nosta auto pääosaan myynti-ilmoituksen kuvissa.', 'Valitse vaalea tai tumma tila tai anna näytön vaihtua päivänvalon mukaan.', 'Valitse korimalli ja myynnissä olevan auton väri.', 'Tien liike seuraa simuloitua ajonopeutta.', 'Katso autoa eri kulmista ennen koeajoa.'],
  'pitch': ['Näytä tämä ennen koeajoa', 'Anna ostajan käynnistää soitin. Näytöllä näkyvät heti auton oma merkki ja mallinimi.', 'Valitse auton väri ja anna ostajan pyörittää tuttua autoa näytöllä ennen koeajoa.', 'Anna ostajan napauttaa jäähdytysnesteen lämpötilaa. Näytölle avautuvat auton omat käyttöohjeet.', 'Anna ostajan pyörittää auton 3D-mallia. Näytä sitten, miten mittausarvosta pääsee suoraan auton käyttöohjeisiin.', 'Minkä auton sopivuuden tarkistamme?', 'Maksuton tarkistus · Ei ostopakkoa'],
  'tryit': 'Ilmainen demo',
  'quote': 'Pyydä tarjous',
@@ -257,7 +257,7 @@ fi = {
  'demoBody': ('Valitse myynnissä olevan auton väri. Kuvittele näyttö ilmoituksen ensimmäiseen sisäkuvaan. Koeajolla '
      'voit näyttää ostajalle saman auton näytöllä kolmiulotteisena. Perusnäkymä valmiilla 3D-mallilla maksaa '
      '39 €.'),
- 'layouts': ['Vaalea', 'Laaja', 'Tumma', 'Matka', 'Säädöt', 'Esittely'],
+ 'layouts': ['Vaalea', 'Laaja', 'Tumma', 'Matka', 'Säädöt', 'Esittely', 'Näyttö', 'Auto'],
  'layout': 'Näkymä',
  'note': 'Havainnekuvia kojelaudasta ja näytön ulkoasusta. Demo on englanninkielinen ja matkatiedot on simuloitu.',
  'full': 'Avaa koko näytölle',
@@ -433,7 +433,7 @@ nl = {
  'body': 'Wij maken software op maat voor de Chinese CarPlay-radio in elke occasion. Jij kiest het ontwerp en de functies.',
  'gallery': ['Merklogo', '3D-dashboard', 'Vorige weergave', 'Volgende weergave', 'Vergelijk opties'],
  'compare': ['Standaard', 'Voorbeeld van een standaardradio', 'Vergelijk dashboards'],
- 'captions': ['Bekijk de kleur en het merklogo van de auto op een licht scherm.', 'De brede indeling houdt de belangrijkste knoppen binnen handbereik.', 'Een rustiger scherm voor ritten in het donker.', 'Bekijk afstand, rijtijd en gemiddelde snelheid in één oogopslag.', 'Pas de instellingen direct op het dashboard aan.', 'Zet de auto centraal op de foto’s van je advertentie.', 'Zie hoe de weg meebeweegt met de gesimuleerde snelheid.', 'Bekijk de auto voor de proefrit van alle kanten.'],
+ 'captions': ['Bekijk de kleur en het merklogo van de auto op een licht scherm.', 'De brede indeling houdt de belangrijkste knoppen binnen handbereik.', 'Een rustiger scherm voor ritten in het donker.', 'Bekijk afstand, rijtijd en gemiddelde snelheid in één oogopslag.', 'Pas de instellingen direct op het dashboard aan.', 'Zet de auto centraal op de foto’s van je advertentie.', 'Kies licht of donker of laat het scherm het daglicht volgen.', 'Kies de carrosserie en de kleur van de auto die je verkoopt.', 'Zie hoe de weg meebeweegt met de gesimuleerde snelheid.', 'Bekijk de auto voor de proefrit van alle kanten.'],
  'pitch': ['Wat laat je zien bij de proefrit?', 'Laat de koper zelf de radio aanzetten. Het merklogo en de modelnaam passen meteen bij de auto.', 'Zet de auto in de juiste kleur op het scherm. Laat de koper het 3D-model draaien voordat je wegrijdt.', 'Laat de koper op de koelvloeistoftemperatuur tikken om het advies uit het instructieboekje te lezen.', 'Laat de koper eerst de auto in 3D draaien. Tik daarna op een meetwaarde om te laten zien wat het instructieboekje adviseert.', 'Welke auto wil je laten controleren?', 'Gratis controle · Geen aankoopverplichting'],
  'tryit': 'Gratis demo',
  'quote': 'Offerte aanvragen',
@@ -459,7 +459,7 @@ nl = {
  'demoBody': ('Kies de kleur van een auto uit je voorraad. Stel je dit scherm voor op de eerste interieurfoto in je '
      'advertentie. Laat de koper bij de proefrit dezelfde auto in 3D zien. Het basisdashboard met een bestaand '
      '3D-model kost €39.'),
- 'layouts': ['Licht', 'Breed', 'Donker', 'Rit', 'Bediening', 'Showroom'],
+ 'layouts': ['Licht', 'Breed', 'Donker', 'Rit', 'Bediening', 'Showroom', 'Scherm', 'Mijn auto'],
  'layout': 'Weergave',
  'note': 'Ontwerpvoorbeelden in een geïllustreerd interieur. De demo is Engelstalig en gebruikt gesimuleerde ritgegevens.',
  'full': 'Volledig scherm',

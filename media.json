@@ -5,7 +5,7 @@
   ],
   "controls.webp": [
     "dealer-controls.png",
-    "dfe3640150845f54559ee81eef0249dc2e56b8e483aa524e5183ec4fd30e7109"
+    "6376a9c2bfd18438f9fe0e29beac8cb0be786d10bb99dee4b9cf2a0acccd7e78"
   ],
   "dark-paint-black.webp": [
     "dark-paint-black.png",
@@ -151,6 +151,10 @@
     "dealer-paint-white.png",
     "fcc361a3bac76466893e549157426f73e4d078d55c12e6870cdf1a9874a2bc3b"
   ],
+  "preferences.webp": [
+    "preferences-light.png",
+    "9ec4862186fa362e7a3746a74c3b3d41eca50a7d17833fe02919d39a24223127"
+  ],
   "readings.webp": [
     "dealer-simulator.png",
     "3b9448d9676367e8e99ad29ba39d21b49860571da07963ec7d424501fc063fd9"
@@ -162,6 +166,10 @@
   "upshift.webp": [
     "dealer-upshift.png",
     "41cec1e85f3a1e6df688f908b0132cc4b44e8b72c10e20885f35c0c4ebbc6766"
+  ],
+  "vehicle-settings.webp": [
+    "paint-settings.png",
+    "fab355b338de184d26a3dab45eee4ae5917b141a11a82c0eb4c4d94e0bee9566"
   ],
   "wide.webp": [
     "dealer-wide.png",

@@ -309,7 +309,7 @@ form .bundleField{display:flex;align-items:center;gap:12px;cursor:pointer;min-he
 .configuration{grid-column:2;grid-row:4;align-self:center;min-width:0}
 .vehicleName{display:flex;align-items:baseline;justify-content:space-between;font-size:clamp(25px,2.2vw,34px);font-weight:750;letter-spacing:-.04em}
 .vehicleName span{font-size:14px;letter-spacing:0;font-weight:550;color:var(--mute)}
-#demo .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:4px;background:#eff1f4;border-radius:13px}
+#demo .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:4px;background:#eff1f4;border-radius:13px}
 #demo .tabs .tab{flex:1 0 auto;background:transparent;padding:8px 7px;font-size:13px;min-height:40px;color:#444c56}
 #demo .tabs .tab[aria-pressed=true]{background:white;color:#101419;box-shadow:0 1px 5px #17243423}
 #demo .tabs .tab:hover{color:#000;background:#ffffffa8}
@@ -653,4 +653,9 @@ dialog img{touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;box-shadow
  .sceneTools .lighting button{width:32px}
  .sceneTools div{padding:3px}
  #enlargeCabin{width:39px;height:39px}
+}
+
+#demo .tabs .tab{padding-inline:2px;font-size:12px}
+@media(min-width:961px) and (max-width:1180px),(max-width:400px){
+ #demo .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

@@ -70,7 +70,7 @@ with sync_playwright() as pw:
         page.click('[data-scene=native-home]')
         check_theme(page.locator('.display .shot'),True)
         page.click('#enlargeCabin')
-        assert page.locator('.ticks i').count()==8
+        assert page.locator('.ticks i').count()==10
         page.keyboard.press('ArrowRight')
         assert 'gps-speed' in page.locator('dialog img').get_attribute('src')
         assert page.locator('#viewerCaption').inner_text()
@@ -148,7 +148,7 @@ with sync_playwright() as pw:
         assert page.url.endswith('#demo')
         assert 'light-paint-red' in page.locator('.monitor img').get_attribute('src')
         page.locator('.paint').first.click()
-        assert page.locator('.tabs .tab').count()==6
+        assert page.locator('.tabs .tab').count()==8
         assert page.locator('.tab[data-file=showroom]').is_visible()
         for tab in page.locator('.tab').all():
             tab.click()
@@ -158,13 +158,13 @@ with sync_playwright() as pw:
             check_theme(page.locator('.monitor img'),tab.get_attribute('data-file')=='native-home')
             if tab.get_attribute('data-file') in ('drive','orbit'):
                 check_icon(tab, True)
-                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.5.0')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.7.0')
                 page.locator('.monitor img').evaluate('img=>img.decode()')
                 tab.click()
-                assert page.locator('.monitor img').get_attribute('src').endswith('.webp?v=2.5.0')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.webp?v=2.7.0')
                 tab.click()
                 check_icon(tab, True)
-                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.5.0')
+                assert page.locator('.monitor img').get_attribute('src').endswith('.gif?v=2.7.0')
                 tab.click()
         for layout in ['wide','native-home','light']:
             page.click(f'.tab[data-file="{layout}"]')
@@ -173,7 +173,7 @@ with sync_playwright() as pw:
                 name=layout if i==0 else {'wide':'','light':'light-','native-home':'dark-'}[layout]+btn.get_attribute('data-file')
                 for target in ['.display .shot','.monitor img']:
                     img=page.locator(target)
-                    assert img.get_attribute('src')==f'assets/{name}.webp?v=2.5.0'
+                    assert img.get_attribute('src')==f'assets/{name}.webp?v=2.7.0'
                     check_theme(img,layout=="native-home")
                     if layout!="native-home": check_clock(img,layout=="wide")
         page.click('.monitor')
