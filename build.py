@@ -47,11 +47,11 @@ def page(lang,t):
         display=str(pct) if lang=='en' else str(pct).replace('.',',')
         market+=f'<div class="country"><strong>{country}</strong><b>{display}%</b></div><div class="track"><div style="width:{pct}%"></div></div>'
     inputs=''.join(f'<label>{label}<input type="number" step="1" inputmode="numeric" min="0" max="{maximum}" value="{default}" required></label>'
-                   for label,maximum,default in zip(t['inputs'],[10000,100000,100000,100000],[1,169,50,20]))
+                   for label,maximum,default in zip(t['inputs'],[10000,100000,100000,100000],[1,199,50,20]))
     inputs=inputs.replace('min="0"','min="1"',1)
     extras=''.join(f'<label><input type="checkbox" value="{fee}"><span>{label}</span><b>+€{fee}</b></label>' for label,fee in zip(t['money'][6:8],[20,30]))
     bars=''.join(f'<div class="country"><span>{name}</span><b></b></div><div class="track"><div></div></div>' for name in t['money'][1:3])
-    options=''.join(f'<option>{o}</option>' for o in t['options']+[t['money'][10]])
+    options=''.join(f'<option>{o}</option>' for o in t['options']+[t['money'][8]])
     line1,line2=t['headline'].split('<br>')
     faq=''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in t['questions'])
     fields=''.join(f'<label>{label}<input name="field{i}" maxlength="80" {"required" if i==1 else ""} autocomplete="{"organization" if i==0 else "off"}"></label>' for i,label in enumerate(t['fields'][:3]))
@@ -61,7 +61,7 @@ def page(lang,t):
 <title>C1Drive — {t['title']}</title><meta name="description" content="{escape(t['body'])}">
 <meta name="theme-color" content="#0b0e11"><link rel="icon" href="assets/mark.svg">{alternatives}
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=dealer7"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-dealer7"></script></head>
+<link rel="stylesheet" href="site.css?v=dealer8"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-dealer8"></script></head>
 <body id="top">
 <header><div class="wrap bar">{logo}<nav id="nav">{nav}</nav>
 <div class="tools"><details id="lang"><summary aria-label="{t['language']}">{icon('globe')}{lang.upper()}{icon('down')}</summary><div>{links}</div></details>
@@ -99,7 +99,6 @@ def page(lang,t):
 <div class="baseLine"><div><b>{basic[0]}</b><span>{ui[2]}</span></div><strong id="baseFee">{basic[1]}</strong></div>
 <p class="baseInfo">{basic[3][0]}. {basic[3][1]}. {basic[3][2]}</p>
 <div class="features">{addons}</div>
-<small class="setupNotice">{diagnosticsPlan[3][-1]}</small>
 </div>
 <div class="proposal">
 <button class="packageImage" aria-label="{t['expand']}"><img width="1024" height="600" src="assets/package-basic.webp?v={release}" alt="{basic[0]}">{icon('expand')}</button>
@@ -137,15 +136,19 @@ def page(lang,t):
 <figcaption><span>{t['study']}<br>{t['source']} · <a href="https://doi.org/10.2908/ROAD_EQS_CARAGE">Eurostat</a> · <a href="https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/road_eqs_carage?lang=en&amp;geo=FI&amp;geo=NL&amp;time=2025">{t['data']}</a></span></figcaption></figure></section>
 <section id="margin"><div class="wrap block calculator">
 <div><div class="eyebrow">{t['calc']}</div><h2>{t['calcTitle']}</h2><p>{t['calcBody']}</p>
+<div class="scenarios" role="group" aria-labelledby="scenarioTitle">
+<span id="scenarioTitle">{t['scenarios'][0]}</span>
+<button data-uplift="169" aria-pressed="false">{t['scenarios'][1]} · {('169 €' if lang=='fi' else '€169')}</button>
+<button data-uplift="199" aria-pressed="true">{t['scenarios'][2]} · {('199 €' if lang=='fi' else '€199')}</button>
+</div>
 <div class="inputs">{inputs}
 <div class="extras">{extras}</div>
-<label>{t['money'][8]}<input id="setup" type="number" step="1" inputmode="numeric" min="0" max="1000000" value="0" required></label>
-<small>{t['money'][9]}</small></div><button id="reset">{t['reset']} ↺</button></div>
+</div><button id="reset">{t['reset']} ↺</button></div>
 <div class="summary"><h3>{t['money'][0]}</h3><output aria-live="polite"></output><div class="each">{t['money'][3]} <strong></strong></div>
 <div class="bars">{bars}</div>
 <div class="costLine">{t['money'][4]}<strong id="licenceCost"></strong></div>
 <div class="costLine">{t['money'][5]}<strong id="breakEven"></strong></div>
-<p>{t['disclaimer']}</p><a class="btn" id="checkOrder" href="#contact">{t['money'][11]}{icon('up')}</a></div>
+<p>{t['disclaimer']}</p><a class="btn" id="checkOrder" href="#contact">{t['money'][9]}{icon('up')}</a></div>
 </div></section>
 <section id="faq" class="wrap block faq"><h2>{t['faq']}</h2><div>{faq}</div></section>
 <section id="contact"><div class="wrap block contact"><div><div class="eyebrow">{t['contact']}</div><h2>{t['cta']}</h2><p>{t['ctaBody']}</p><p class="team">{t['team']}</p><div class="address"><a href="mailto:{email}" id="mail">{email}</a><button type="button" id="copy" aria-label="{t['copy']}" data-done="{t['copied']}">{icon('copy')}</button></div></div>

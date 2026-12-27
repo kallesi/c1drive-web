@@ -143,10 +143,16 @@ const perCar=new Intl.NumberFormat({en:'en-IE',fi:'fi-FI',nl:'nl-NL'}[document.d
 const currency=new Intl.NumberFormat({en:'en-IE',fi:'fi-FI',nl:'nl-NL'}[document.documentElement.lang],{
   style:'currency',currency:'EUR',maximumFractionDigits:0
 })
+const scenarios=all('[data-uplift]')
+scenarios.forEach(button=>button.onclick=()=>{
+  numbers[1].value=button.dataset.uplift
+  calculate()
+})
 function calculate(){
+  scenarios.forEach(button=>button.setAttribute('aria-pressed',numbers[1].value===button.dataset.uplift))
   const valid=numbers.every(el=>el.validity.valid)
-  const [cars,price,radio,fitting,setup]=numbers.map(el=>el.valueAsNumber)
-  const software=quote(cars,selectedIndex(extras)).total+setup
+  const [cars,price,radio,fitting]=numbers.map(el=>el.valueAsNumber)
+  const software=quote(cars,selectedIndex(extras)).total
   const cost=cars*(radio+fitting)+software
   const contribution=cars*price-cost
   const euros=n=>valid?currency.format(n):'—'

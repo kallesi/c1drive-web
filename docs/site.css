@@ -374,8 +374,8 @@ form .bundleField{display:flex;align-items:center;gap:12px;cursor:pointer;min-he
 .feature input{appearance:auto;width:22px;height:22px;accent-color:#273d11;flex-shrink:0;margin:1px 0 0;padding:0}
 .feature span{flex:1}
 .feature b,.feature strong{font-size:16px}
-.feature small,.setupNotice{display:block;margin-top:6px;color:var(--mute);font-size:14px;font-weight:450;line-height:1.55}
-.setupNotice{margin:14px 4px}
+.feature small{display:block;margin-top:6px;color:var(--mute);font-size:14px;font-weight:450;line-height:1.55}
+
 .proposal{padding:clamp(18px,2.4vw,36px);background:#101820;border-radius:26px;color:white}
 .packageImage{display:block;position:relative;width:100%;border-radius:14px;overflow:hidden;border:5px solid #070a0d;cursor:zoom-in}
 .packageImage img{width:100%;height:auto;display:block}
@@ -399,3 +399,7 @@ form .bundleField{display:flex;align-items:center;gap:12px;cursor:pointer;min-he
  .proposal{border-radius:20px}
  .builder .btn{font-size:14px;text-align:center;padding:10px 14px;gap:10px}
 }
+.scenarios{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px}
+.scenarios span{grid-column:1/-1;color:#c8cfd5}
+.scenarios button{border:1px solid #ffffff36;border-radius:12px;padding:12px 4px;min-height:46px;color:white;font-weight:650}
+.scenarios button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#101920}

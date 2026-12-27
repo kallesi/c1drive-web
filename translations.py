@@ -1,5 +1,5 @@
 en = {
- 'builder': ['Build my package', 'Choose what buyers see.', 'Included', 'Show the car in 3D', 'Explain faults and warnings', 'Your package', 'Software total', 'per car', 'Save', 'vs single licences', 'Request a free fit check', 'Existing models and integrations only. We quote new artwork or handbook work separately before you commit.', 'One car', 'Five cars', 'Order size', 'Your selection', 'Dashboard preview · simulated data', 'Use this in the margin calculator', 'Check compatibility'],
+ 'builder': ['Build my package', 'Choose what buyers see.', 'Included', 'Show the car in 3D', 'Explain faults and warnings', 'Your package', 'Software total', 'per car', 'Save', 'vs single licences', 'Request a free fit check', 'We quote new 3D artwork separately if your car isn’t in our library.', 'One car', 'Five cars', 'Order size', 'Your selection', 'Dashboard preview · simulated data', 'Use this in the margin calculator', 'Check compatibility'],
  'trust': 'One car to start · No subscription · One year of support',
  'quantity': 'Number of cars',
  'pack': ('Five Basic licences',
@@ -69,13 +69,9 @@ en = {
       'We develop for a wide range of Chinese CarPlay head units across brands, screen sizes and software '
       'versions. Send us a photo of the radio or its model number and we’ll check compatibility for you.'),
      ('Which models can you customise?',
-      'Send us a mixed list of makes, models and years. We’ll identify the cars covered at standard prices. If '
-      'a car needs new 3D artwork, manual integration or engineering, we quote that work separately for '
-      'approval.'),
-     ('When do I pay for development?',
-      'Existing 3D designs and completed handbook integrations only carry the per-car add-on price. If we need '
-      'to create artwork or map readings to a new manual, we send a separate quote first. For example, five '
-      'matching cars with diagnostics cost €230 in licences plus a single development quote if needed.'),
+      'Send us the makes, models and years of the cars in stock. We’ll confirm which features each car supports.'),
+     ('What do diagnostics and handbook guidance cost?',
+      'The €30 add-on per car includes both. With Basic, that’s €49 for one car or €230 for five.'),
      ('Can you integrate the owner’s manual for each car?',
       'Yes. We match the manual to the model, year and engine. For example, a buyer can tap a high coolant '
       'reading to see the manufacturer’s instructions and the relevant handbook page. We check which readings '
@@ -143,12 +139,11 @@ en = {
      'Break-even per car',
      '3D car per vehicle',
      'Diagnostics and manual per vehicle',
-     'One-time development quote (€)',
-     'Use 0 for existing integrations. Enter the total quoted for new models or handbook work.',
      'Basic + 3D + diagnostics and manual',
      'Check these cars'],
  'disclaimer': ('Example only, excluding VAT, overhead and tax. We apply five-car packs first, then single licences. '
      'Custom work is separate. A higher selling price is never guaranteed.'),
+ 'scenarios': ['Example sale price increase per car', 'Lower', 'Higher'],
  'reset': 'Reset example',
  'choice': 'Service',
  'options': ['Free compatibility check',
@@ -181,15 +176,14 @@ en = {
       '+€30',
       'Optional per car · €49 with Basic',
       ['Supported OBD2 readings, graphs and fault codes',
-       'Offline guidance matched to the vehicle handbook',
-       'New integration from €190 once per model, year and engine combination. Reuse it on matching cars.'],
+       'Offline guidance matched to the vehicle handbook'],
       'Check integration')],
  'audit': 'The demo is free. Your dealership may use the sample software for an internal technical '
           'audit. Selling it or including it with a vehicle or head unit for sale without written '
           'permission violates the licence.',
  'sample': 'Review sample software'}
 fi = {
- 'builder': ['Valitse paketti', 'Mitä ostaja näkee?', 'Sisältyy', 'Näytä auto 3D-mallina', 'Selitä viat ja varoitukset', 'Pakettisi', 'Ohjelmistot yhteensä', 'autolta', 'Säästät', 'yksittäisiin lisensseihin verrattuna', 'Pyydä maksuton tarkistus', 'Hinta koskee valmiita malleja ja integrointeja. Saat uudesta mallinnuksesta tai ohjekirjatyöstä erillisen tarjouksen ennen tilausta.', 'Yksi auto', 'Viisi autoa', 'Erän koko', 'Valintasi', 'Esikatselu · simuloidut tiedot', 'Laske tällä paketilla', 'Tarkista sopivuus'],
+ 'builder': ['Valitse paketti', 'Mitä ostaja näkee?', 'Sisältyy', 'Näytä auto 3D-mallina', 'Selitä viat ja varoitukset', 'Pakettisi', 'Ohjelmistot yhteensä', 'autolta', 'Säästät', 'yksittäisiin lisensseihin verrattuna', 'Pyydä maksuton tarkistus', 'Jos autoa ei löydy 3D-valikoimastamme, saat uuden mallin tekemisestä erillisen tarjouksen.', 'Yksi auto', 'Viisi autoa', 'Erän koko', 'Valintasi', 'Esikatselu · simuloidut tiedot', 'Laske tällä paketilla', 'Tarkista sopivuus'],
  'trust': 'Yksi auto riittää · Ei kuukausimaksua · Vuoden tuki',
  'quantity': 'Autojen määrä',
  'pack': ('Viisi peruslisenssiä',
@@ -272,13 +266,9 @@ fi = {
       'Kehitämme ohjelmistoja monenmerkkisille kiinalaisille CarPlay-soittimille. Huomioimme eri näyttökoot ja '
       'ohjelmistoversiot. Lähetä soittimen kuva tai mallinumero, niin tarkistamme yhteensopivuuden.'),
      ('Mihin automalleihin näkymän voi räätälöidä?',
-      'Lähetä lista merkeistä, malleista ja vuosimalleista. Kerromme, mitkä autot kuuluvat perushintaan. Jos '
-      'tarvitset uuden 3D-mallin, käyttöohjekirjan integroinnin tai ohjelmistokehitystä, saat työstä erillisen '
-      'tarjouksen hyväksyttäväksi.'),
-     ('Milloin kehitystyöstä veloitetaan?',
-      'Valmiista 3D-malleista ja ohjekirjaintegroinneista maksat vain autokohtaisen lisähinnan. Uudesta työstä '
-      'saat ensin tarjouksen. Viiden samanlaisen auton lisenssit diagnostiikalla maksavat yhteensä 230 €. '
-      'Mahdollinen kehitystyö laskutetaan kerran.'),
+      'Lähetä autojen merkit, mallit ja vuosimallit. Tarkistamme, mitä ominaisuuksia kukin auto tukee.'),
+     ('Mitä diagnostiikka ja ohjekirjan ohjeet maksavat?',
+      'Molemmat sisältyvät 30 euron autokohtaiseen lisähintaan. Perusnäkymän kanssa hinta on 49 € yhdelle autolle tai 230 € viidelle autolle.'),
      ('Voiko auton käyttöohjekirjan liittää näyttöön?',
       'Kyllä. Valitsemme käyttöohjekirjan mallin, vuosimallin ja moottorin mukaan. Esimerkiksi '
       'jäähdytysnesteen lämpötilaa napauttamalla ostaja näkee valmistajan toimintaohjeet ja viittauksen '
@@ -348,12 +338,11 @@ fi = {
      'Kulut kattava lisähinta / auto',
      '3D-auto jokaiseen autoon',
      'Diagnostiikka ja ohjekirja jokaiseen autoon',
-     'Kertaluonteinen kehitystyö (€)',
-     'Jos toteutus on valmis, jätä arvoksi 0. Syötä uusien mallien ja ohjekirjatyön tarjousten yhteissumma.',
      'Perusnäkymä, 3D, diagnostiikka ja ohjekirja',
      'Tarkista nämä autot'],
  'disclaimer': ('Esimerkkilaskelma ilman arvonlisäveroa, yleiskuluja ja veroja. Laskemme ensin viiden auton paketit ja '
      'loput yksittäin. Räätälöinti hinnoitellaan erikseen. Myyntihinnan nousua ei taata.'),
+ 'scenarios': ['Esimerkki myyntihinnan noususta autoa kohti', 'Pienempi', 'Suurempi'],
  'reset': 'Palauta esimerkki',
  'choice': 'Palvelu',
  'options': ['Maksuton yhteensopivuustarkistus',
@@ -386,16 +375,14 @@ fi = {
       '+30 €',
       'Lisävalinta autolta · yhteensä 49 €',
       ['Tuetut OBD2-lukemat, kuvaajat ja vikakoodit',
-       'Auton ohjekirjaan perustuvat ohjeet ilman verkkoyhteyttä',
-       'Uusi integrointi alkaen 190 € mallin, vuosimallin ja moottorin yhdistelmää kohti. Maksat siitä vain '
-       'kerran.'],
+       'Auton ohjekirjaan perustuvat ohjeet ilman verkkoyhteyttä'],
       'Tarkista integrointi')],
  'audit': 'Demo on ilmainen. Autoliikkeesi saa käyttää esimerkkiohjelmistoa sisäiseen tekniseen '
           'arviointiin. Sen myynti erikseen tai auton tai soittimen mukana ilman kirjallista lupaa '
           'rikkoo lisenssiehtoja.',
  'sample': 'Tutustu esimerkkiohjelmistoon'}
 nl = {
- 'builder': ['Stel samen', 'Wat ziet je koper?', 'Inbegrepen', 'Toon de auto in 3D', 'Leg storingen en meldingen uit', 'Je pakket', 'Totaal software', 'per auto', 'Bespaar', 'vergeleken met losse licenties', 'Vraag de gratis check aan', 'Voor bestaande modellen en integraties. Voor nieuw ontwerp of integratie van een handboek ontvang je vooraf een aparte offerte.', 'Eén auto', 'Vijf auto’s', 'Aantal', 'Je keuze', 'Voorbeeld · gesimuleerde gegevens', 'Bereken de marge voor dit pakket', 'Controleer de compatibiliteit'],
+ 'builder': ['Stel samen', 'Wat ziet je koper?', 'Inbegrepen', 'Toon de auto in 3D', 'Leg storingen en meldingen uit', 'Je pakket', 'Totaal software', 'per auto', 'Bespaar', 'vergeleken met losse licenties', 'Vraag de gratis check aan', 'Staat je auto niet in onze 3D-collectie? Dan krijg je vooraf een aparte offerte voor een nieuw 3D-model.', 'Eén auto', 'Vijf auto’s', 'Aantal', 'Je keuze', 'Voorbeeld · gesimuleerde gegevens', 'Bereken de marge voor dit pakket', 'Controleer de compatibiliteit'],
  'trust': 'Vanaf één auto · Geen abonnement · Eén jaar ondersteuning',
  'quantity': 'Aantal auto’s',
  'pack': ('Vijf basislicenties',
@@ -480,13 +467,9 @@ nl = {
       'schermformaten en softwareversies. Stuur ons een foto of het modelnummer van de radio en we controleren '
       'het voor je.'),
      ('Voor welke modellen is maatwerk mogelijk?',
-      'Stuur ons een lijst met merken, modellen en bouwjaren. We geven aan welke auto’s onder de '
-      'standaardprijzen vallen. Voor een nieuw 3D-model, integratie van de handleiding of extra ontwikkelwerk '
-      'krijg je vooraf een aparte offerte.'),
-     ('Wanneer betaal ik ontwikkelkosten?',
-      'Voor bestaande 3D-modellen en geïntegreerde handboeken betaal je alleen de toeslag per auto. Nieuw werk '
-      'offreren we vooraf. Voor vijf identieke auto’s met diagnose betaal je €230 aan licenties plus eventueel '
-      'eenmalige ontwikkelkosten.'),
+      'Stuur ons de merken, modellen en bouwjaren van je voorraad. We controleren welke functies elke auto ondersteunt.'),
+     ('Wat kosten diagnose en uitleg uit het instructieboekje?',
+      'Voor €30 extra per auto krijg je beide. Inclusief het basispakket betaal je €49 voor één auto of €230 voor vijf.'),
      ('Kunnen jullie het instructieboekje van elke auto verwerken?',
       'Ja. We kiezen het juiste boekje voor het model, het bouwjaar en de motor. Bij een hoge '
       'koelvloeistoftemperatuur kan de koper op de waarde tikken voor het advies van de fabrikant en het '
@@ -557,13 +540,11 @@ nl = {
      'Kostendekkende meerprijs per auto',
      'Auto in 3D per voertuig',
      'Diagnose en handboek per voertuig',
-     'Eenmalige ontwikkelkosten (€)',
-     'Vul 0 in voor bestaande integraties. Vul voor nieuwe modellen of handboeken het totaalbedrag van de '
-     'offerte in.',
      'Basis met 3D, diagnose en handboek',
      'Controleer deze auto’s'],
  'disclaimer': ('Rekenvoorbeeld exclusief btw, vaste lasten en belasting. We rekenen eerst met pakketten van vijf en '
      'daarna met losse licenties. Maatwerk valt hierbuiten. Een hogere verkoopprijs is niet gegarandeerd.'),
+ 'scenarios': ['Voorbeeld van meerprijs per auto', 'Lager', 'Hoger'],
  'reset': 'Herstel voorbeeld',
  'choice': 'Dienst',
  'options': ['Gratis compatibiliteitscheck',
@@ -596,9 +577,7 @@ nl = {
       '+€30',
       'Optioneel per auto · €49 inclusief basis',
       ['Ondersteunde OBD2-waarden, grafieken en foutcodes',
-       'Offline uitleg uit het instructieboekje van de auto',
-       'Nieuwe integratie vanaf €190 per combinatie van model, bouwjaar en motor. Je betaalt dit maar één '
-       'keer.'],
+       'Offline uitleg uit het instructieboekje van de auto'],
       'Controleer de integratie')],
  'audit': 'De demo is gratis. Je autobedrijf mag de voorbeeldsoftware gebruiken voor een interne '
           'technische audit. Verkoop zonder schriftelijke toestemming is in strijd met de licentie, ook '

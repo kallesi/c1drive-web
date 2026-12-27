@@ -130,8 +130,13 @@ with sync_playwright() as pw:
         page.locator('.services img').last.evaluate('img=>img.decode()')
         inputs=page.locator('.inputs input[type=number]')
         extras=page.locator('.extras input')
+        assert inputs.count()==4 and '190 €' not in page.inner_text('body') and '€190' not in page.inner_text('body')
         assert inputs.nth(2).input_value()=='50'
-        assert page.locator('output').inner_text()==page.evaluate('currency.format(80)')
+        for amount in (199,169,199):
+            if inputs.nth(1).input_value()!=str(amount):
+                page.click(f'[data-uplift="{amount}"]')
+            assert page.locator('[data-uplift][aria-pressed=true]').get_attribute('data-uplift')==str(amount)
+            assert page.locator('output').inner_text()==page.evaluate('v=>currency.format(v)',amount-89)
         assert page.locator('#breakEven').inner_text()==page.evaluate('perCar.format(89)')
         features=page.locator('.feature input')
         assert features.count()==2
@@ -147,7 +152,7 @@ with sync_playwright() as pw:
                 assert 'package-'+filename+'.webp' in img.get_attribute('src')
                 img.evaluate('el=>el.decode()')
                 assert page.locator('#packagePrice').inner_text()==price
-                margin=n*(169-50-20-fee)-base
+                margin=n*(199-50-20-fee)-base
                 assert margin>0 and page.locator("output").inner_text()==page.evaluate("amount=>currency.format(amount)",margin)
                 assert page.locator('#licenceCost').inner_text()==price
                 page.click('.packageImage')
@@ -164,16 +169,17 @@ with sync_playwright() as pw:
         for n,base in [(1,19),(4,76),(5,80),(6,99),(10,160),(13,217)]:
             inputs.first.fill(str(n))
             assert page.locator('#licenceCost').inner_text()==page.evaluate("amount=>currency.format(amount)",base)
-        for n,price,radio,fitting,setup,licenses in [(5,95,50,20,190,80),(2,40,90,10,0,38),(1,19,0,0,0,19),(6,200,0,0,0,99)]:
-            for i,val in enumerate([n,price,radio,fitting,setup]): inputs.nth(i).fill(str(val))
-            expected=n*(price-radio-fitting)-setup-licenses
+        for n,price,radio,fitting,licenses in [(5,95,50,20,80),(2,40,90,10,38),(1,19,0,0,19),(6,200,0,0,99)]:
+            for i,val in enumerate([n,price,radio,fitting]): inputs.nth(i).fill(str(val))
+            assert page.locator('[data-uplift][aria-pressed=true]').count()==0
+            expected=n*(price-radio-fitting)-licenses
             assert page.locator('output').inner_text()==page.evaluate("amount=>currency.format(amount)",expected)
             assert page.locator('.summary.loss').count()==int(expected<0)
         for val in ['-1','0','1.5','']:
             inputs.first.fill(val)
             assert page.locator('output').inner_text()=='—'
         page.click('#reset')
-        assert inputs.first.input_value()=='1' and inputs.last.input_value()=='0'
+        assert inputs.first.input_value()=='1' and inputs.last.input_value()=='20'
         for a,b,choice,total in [(False,False,3,19),(True,False,4,39),(False,True,5,49),(True,True,7,69)]:
             extras.nth(0).set_checked(a)
             extras.nth(1).set_checked(b)
@@ -181,8 +187,7 @@ with sync_playwright() as pw:
             page.click('#checkOrder')
             assert page.locator('select').evaluate('el=>el.selectedIndex')==choice
         inputs.first.fill('5')
-        inputs.last.fill('190')
-        assert page.locator('#licenceCost').inner_text()==page.evaluate('currency.format(520)')
+        assert page.locator('#licenceCost').inner_text()==page.evaluate('currency.format(330)')
         page.click('#reset')
         assert not extras.first.is_checked() and not extras.last.is_checked()
         for link in page.locator('.offer').all():
