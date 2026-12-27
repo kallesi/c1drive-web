@@ -72,7 +72,7 @@ def page(lang,t):
 <title>C1Drive — {t['title']}</title><meta name="description" content="{escape(t['body'])}">
 <meta name="theme-color" content="#0b0e11"><link rel="icon" href="assets/mark.svg">{alternatives}
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=studio13"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-studio12"></script></head>
+<link rel="stylesheet" href="site.css?v=studio14"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-studio14"></script></head>
 <body id="top">
 <header><div class="wrap bar">{logo}<nav id="nav">{nav}</nav>
 <div class="tools"><details id="lang"><summary aria-label="{t['language']}">{icon('globe')}{lang.upper()}{icon('down')}</summary><div>{links}</div></details>

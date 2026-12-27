@@ -590,6 +590,8 @@ header{background:#080e17;border-color:#ffffff12}
 /* Full-screen inspection */
 dialog{width:min(94vw,calc((100dvh - 156px)*1.7066),1200px);color:white;overflow:visible;max-height:none}
 dialog::backdrop{background:radial-gradient(ellipse at 50% 35%,#283e54e8,#030812fa);backdrop-filter:blur(22px)}
+dialog button{touch-action:manipulation}
+dialog button svg{pointer-events:none}
 dialog button{position:static;display:grid;place-items:center;flex:none;border-radius:50%;background:#ffffff12;border:1px solid #ffffff2e}
 dialog button:hover{background:#ffffff27}
 dialog img{touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;box-shadow:0 16px 70px #0008,0 0 0 1px #ffffff42;aspect-ratio:1024/600;object-fit:contain;background:#090e18}

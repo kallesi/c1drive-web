@@ -113,7 +113,7 @@ const modal=$('dialog')
 const viewer=$('dialog img')
 const caption=$('#viewerCaption')
 const descriptions=JSON.parse(caption.dataset.captions)
-let slides=[],position=0
+let slides=[],position=0,swipeDirection=-1
 function slide(step){
   position=(position+step+slides.length)%slides.length
   const {name,url,description}=slides[position]
@@ -127,6 +127,7 @@ function slide(step){
 function expandPreview(source){
   // The gallery is independent so exploring never changes the dealer's configuration.
   const dashboard=source.matches('.shot')
+  swipeDirection=dashboard?1:-1
   const controls=dashboard?all('.tab'):source.closest('.obdScreen')?all('.obdTabs button'):[]
   const paint=$('.paint[aria-pressed=true]')
   slides=controls.map((button,index)=>{
@@ -150,7 +151,16 @@ function expandPreview(source){
 }
 $('#prev').onclick=()=>slide(-1)
 $('#next').onclick=()=>slide(1)
-$('#dismiss').onclick=()=>modal.close()
+const dismiss=$('#dismiss')
+dismiss.onclick=()=>modal.close()
+// Some touch browsers suppress the click immediately after a horizontal swipe.
+dismiss.addEventListener('touchend',event=>{
+  if(event.touches.length || event.changedTouches.length!==1)return
+  const {clientX,clientY}=event.changedTouches[0]
+  if(document.elementFromPoint(clientX,clientY)!==dismiss)return
+  event.preventDefault()
+  modal.close()
+},{passive:false})
 modal.onkeydown=e=>{
   if(slides.length>1 && ['ArrowLeft','ArrowRight'].includes(e.key)){
     e.preventDefault()
@@ -168,7 +178,7 @@ viewer.onpointerup=e=>{
   if(!origin || slides.length<2)return
   const dx=e.clientX-origin[0],dy=e.clientY-origin[1]
   origin=null
-  if(Math.abs(dx)>Math.max(36,Math.abs(dy)*1.5))slide(dx<0?1:-1)
+  if(Math.abs(dx)>Math.max(36,Math.abs(dy)*1.5))slide(Math.sign(dx)*swipeDirection)
 }
 all('.display,#enlargeCabin').forEach(b=>b.onclick=()=>expandPreview(factory.hidden?$('.monitor img'):factory))
 all('.monitor,.zoom').forEach(b=>b.onclick=()=>expandPreview($('.monitor img')))
