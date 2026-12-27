@@ -23,9 +23,7 @@ en = {
  'demo': 'Interactive preview',
  'performance': ('Built for smooth operation on older radios.', 'C1Drive is designed for older CarPlay radios with as little as 2 GB of RAM. Our lightweight native software draws the car once and reuses that image while the wheels and road move. That leaves more processing power for the radio’s other functions.', 'Demo download'),
  'demoTitle': 'Show the difference before the test drive.',
- 'demoBody': 'Picture a ten-year-old hatchback on Nettiauto or AutoScout24. A photo of its matching '
-             'dashboard shows buyers what the upgrade adds. Try the paint colours and layouts '
-             'below.',
+ 'demoBody': 'Selling a ten-year-old hatchback on Nettiauto or AutoScout24? Match the paint below, then compare the light and dark dashboards. A photo of the screen in the car gives buyers a reason to look twice.',
  'layouts': ['Light', 'Wide', 'Dark', 'Trip', 'Controls', 'Showroom'],
  'layout': 'Screen view',
  'note': 'Design previews in an illustrated cabin. The demo uses English and simulated trip data.',
@@ -166,8 +164,7 @@ fi = {
  'demo': 'Kokeile itse',
  'performance': ('Suunniteltu toimimaan sujuvasti myös vanhemmissa soittimissa.', 'C1Drive on suunniteltu myös vanhemmille CarPlay-soittimille, joissa on vain 2 Gt keskusmuistia. Kevyt natiivisovellus piirtää auton kerran ja käyttää samaa kuvaa pyörien ja tien liikkuessa. Näin soittimen muille toiminnoille jää enemmän tehoa.', 'Demon latauskoko'),
  'demoTitle': 'Näytä ero jo ennen koeajoa.',
- 'demoBody': 'Kun myyt kymmenvuotiasta autoa Nettiautossa, kuva autoon sopivasta näytöstä kertoo '
-             'enemmän kuin sana ”CarPlay-soitin”. Kokeile eri värejä ja näkymiä.',
+ 'demoBody': 'Myytkö kymmenvuotiasta autoa Nettiautossa? Valitse auton väri ja vertaa vaaleaa ja tummaa näkymää. Näytä jo myyntikuvassa, miten hyvin uusi näyttö sopii autoon.',
  'layouts': ['Vaalea', 'Laaja', 'Tumma', 'Matka', 'Säädöt', 'Esittely'],
  'layout': 'Näkymä',
  'note': 'Havainnekuvia kojelaudasta ja näytön ulkoasusta. Demo on englanninkielinen ja matkatiedot on simuloitu.',
@@ -313,8 +310,7 @@ nl = {
  'demo': 'Interactieve demo',
  'performance': ('Ontworpen voor soepel gebruik op oudere radio’s.', 'C1Drive is ook ontwikkeld voor oudere CarPlay-radio’s met slechts 2 GB werkgeheugen. Onze lichte, native software tekent de auto één keer en hergebruikt dat beeld terwijl de wielen en de weg bewegen. Zo blijft er meer rekenkracht over voor de andere functies van de radio.', 'Downloadgrootte demo'),
  'demoTitle': 'Laat het verschil al vóór de proefrit zien.',
- 'demoBody': 'Verkoop je een tien jaar oude auto op Marktplaats of AutoScout24? Laat met een '
-             'interieurfoto zien wat de koper erbij krijgt. Probeer verschillende kleuren en indelingen.',
+ 'demoBody': 'Verkoop je een tien jaar oude auto op Marktplaats of AutoScout24? Kies de lakkleur en vergelijk de lichte en donkere weergave. Laat op de interieurfoto zien hoe goed het scherm bij de auto past.',
  'layouts': ['Licht', 'Breed', 'Donker', 'Rit', 'Bediening', 'Showroom'],
  'layout': 'Weergave',
  'note': 'Ontwerpvoorbeelden in een geïllustreerd interieur. De demo is Engelstalig en gebruikt gesimuleerde ritgegevens.',
