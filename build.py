@@ -47,7 +47,7 @@ def page(lang,t):
         display=str(pct) if lang=='en' else str(pct).replace('.',',')
         market+=f'<div class="country"><strong>{country}</strong><b>{display}%</b></div><div class="track"><div style="width:{pct}%"></div></div>'
     inputs=''.join(f'<label>{label}<input type="number" step="1" inputmode="numeric" min="0" max="{maximum}" value="{default}" required></label>'
-                   for label,maximum,default in zip(t['inputs'],[10000,100000,100000,100000],[1,95,50,20]))
+                   for label,maximum,default in zip(t['inputs'],[10000,100000,100000,100000],[1,169,50,20]))
     inputs=inputs.replace('min="0"','min="1"',1)
     extras=''.join(f'<label><input type="checkbox" value="{fee}"><span>{label}</span><b>+€{fee}</b></label>' for label,fee in zip(t['money'][6:8],[20,30]))
     bars=''.join(f'<div class="country"><span>{name}</span><b></b></div><div class="track"><div></div></div>' for name in t['money'][1:3])

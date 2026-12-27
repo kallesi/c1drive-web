@@ -131,7 +131,7 @@ with sync_playwright() as pw:
         inputs=page.locator('.inputs input[type=number]')
         extras=page.locator('.extras input')
         assert inputs.nth(2).input_value()=='50'
-        assert page.locator('output').inner_text()==page.evaluate('currency.format(6)')
+        assert page.locator('output').inner_text()==page.evaluate('currency.format(80)')
         assert page.locator('#breakEven').inner_text()==page.evaluate('perCar.format(89)')
         features=page.locator('.feature input')
         assert features.count()==2
@@ -147,6 +147,8 @@ with sync_playwright() as pw:
                 assert 'package-'+filename+'.webp' in img.get_attribute('src')
                 img.evaluate('el=>el.decode()')
                 assert page.locator('#packagePrice').inner_text()==price
+                margin=n*(169-50-20-fee)-base
+                assert margin>0 and page.locator("output").inner_text()==page.evaluate("amount=>currency.format(amount)",margin)
                 assert page.locator('#licenceCost').inner_text()==price
                 page.click('.packageImage')
                 assert page.locator('dialog img').get_attribute('src')==img.get_attribute('src')
