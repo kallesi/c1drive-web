@@ -3,7 +3,7 @@ import json
 from html import escape
 from translations import en,fi,nl
 
-release='2.4.3'
+release='2.5.0'
 media=json.dumps(json.loads(Path('media.json').read_text()),separators=(',',':'))
 email='kalle.t.sipila@outlook.com'
 languages={'en':('English',en),'fi':('Suomi',fi),'nl':('Nederlands',nl)}
