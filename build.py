@@ -72,7 +72,7 @@ def page(lang,t):
 <title>C1Drive — {t['title']}</title><meta name="description" content="{escape(t['body'])}">
 <meta name="theme-color" content="#0b0e11"><link rel="icon" href="assets/mark.svg">{alternatives}
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=studio11"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-studio11"></script></head>
+<link rel="stylesheet" href="site.css?v=studio12"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-studio12"></script></head>
 <body id="top">
 <header><div class="wrap bar">{logo}<nav id="nav">{nav}</nav>
 <div class="tools"><details id="lang"><summary aria-label="{t['language']}">{icon('globe')}{lang.upper()}{icon('down')}</summary><div>{links}</div></details>
@@ -89,8 +89,9 @@ def page(lang,t):
 <path stroke-width="12" opacity=".23" style="filter:blur(8px)" d="M-10 42C310 166 410 -10 1020 87"/>
 </g></svg>
 <div class="cabin"><img fetchpriority="high" src="assets/cabin.webp" width="1774" height="887" alt="">
-<div class="sceneTools"><div role="group" aria-label="{t['layout']}"><button data-scene="light" aria-pressed="true">{icon('sun')}{t['layouts'][0]}</button><button data-scene="native-home" aria-pressed="false">{icon('moon')}{t['layouts'][2]}</button></div><button id="enlargeCabin" aria-label="{t['expand']}">{icon('expand')}</button></div>
-<button class="display" aria-label="{t['expand']}"><img class="shot" fetchpriority="high" alt="C1Drive · {t['vehicle'][0]}" src="assets/light.webp?v={release}"></button>
+<div class="sceneTools"><div class="compare" role="group" aria-label="{t['compare'][2]}"><button id="stock" aria-pressed="false">{t['compare'][0]}</button><button id="custom" aria-pressed="true">C1Drive</button></div><div class="lighting" role="group" aria-label="{t['layout']}"><button data-scene="light" aria-label="{t['layouts'][0]}" aria-pressed="true">{icon('sun')}<span>{t['layouts'][0]}</span></button><button data-scene="native-home" aria-label="{t['layouts'][2]}" aria-pressed="false">{icon('moon')}<span>{t['layouts'][2]}</span></button></div><button id="enlargeCabin" aria-label="{t['expand']}">{icon('expand')}</button></div>
+<button class="display" aria-label="{t['expand']}"><img class="factory" src="assets/stock-radio.svg" alt="{t['compare'][1]}" hidden><img class="shot" fetchpriority="high" alt="C1Drive · {t['vehicle'][0]}" src="assets/light.webp?v={release}"></button>
+<div class="stockNote" hidden>{t['compare'][1]}</div>
 <div class="quick"><button id="heroDrive" aria-label="{t['motion'][1]}" aria-pressed="false" data-start="{t['motion'][1]}" data-stop="{t['motion'][3]}">{icon('play')}<span>{t['motion'][1]}</span></button><div class="palette" role="group" aria-label="{t['paint']}">{paints.replace('class="paint"', 'class="swatch"')}</div></div></div>
 <div class="wrap intro"><div class="pitch">
 <div class="eyebrow">{t['tag']}</div><h1>{line1}<br><em>{line2}</em></h1>

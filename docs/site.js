@@ -55,10 +55,22 @@ previews.forEach(img=>img.addEventListener('error',()=>{
   if(img.dataset.local && img.getAttribute('src')!==img.dataset.local)img.src=img.dataset.local
 }))
 refreshMedia()
+const factory=$('.factory')
+function compare(stock){
+  factory.hidden=!stock
+  document.querySelector(".lighting").hidden=stock
+  $('.display .shot').hidden=stock
+  $('.quick').hidden=stock
+  $('.stockNote').hidden=!stock
+  choose('.compare button',stock?$('#stock'):$('#custom'))
+}
+$('#stock').onclick=()=>compare(true)
+$('#custom').onclick=()=>compare(false)
 const heroDrive=$('#heroDrive')
 heroDrive.onclick=()=>$('.animation[data-file="drive"]').click()
 all('[data-scene]').forEach(button=>button.onclick=()=>$('.tab[data-file="'+button.dataset.scene+'"]').click())
 function show(){
+  compare(false)
   const tab=$('.tab[aria-pressed=true]')
   const paint=$('.paint[aria-pressed=true]')
   const layout=tab.dataset.file
@@ -125,6 +137,10 @@ function expandPreview(source){
       ({light:'light-','native-home':'dark-',wide:''}[file]+paint.dataset.file):file
     return {name,description:dashboard?descriptions[index]:button.dataset.help,url:previewURL(asset,button.classList.contains('animation'))}
   })
+  if(source===factory){
+    const custom=$('.monitor .shot')
+    slides=[{name:factory.alt,url:factory.getAttribute('src')},{name:custom.alt,url:custom.dataset.local||custom.getAttribute('src')}]
+  }
   position=Math.max(0,controls.findIndex(el=>el.getAttribute('aria-pressed')==='true'))
   if(!slides.length)slides=[{name:source.alt,url:source.dataset.local||source.getAttribute('src')}]
   $('.viewerNav').hidden=slides.length<2
@@ -154,7 +170,8 @@ viewer.onpointerup=e=>{
   origin=null
   if(Math.abs(dx)>Math.max(36,Math.abs(dy)*1.5))slide(dx<0?1:-1)
 }
-all('.display,.monitor,.zoom,#enlargeCabin').forEach(b=>b.onclick=()=>expandPreview($('.monitor img')))
+all('.display,#enlargeCabin').forEach(b=>b.onclick=()=>expandPreview(factory.hidden?$('.monitor img'):factory))
+all('.monitor,.zoom').forEach(b=>b.onclick=()=>expandPreview($('.monitor img')))
 all('.obdScreen,.obdZoom').forEach(b=>b.onclick=()=>expandPreview($('.obdScreen img')))
 all('.obdTabs button').forEach(b=>b.onclick=()=>{
   choose('.obdTabs button',b)

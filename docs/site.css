@@ -629,3 +629,24 @@ dialog img{touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;box-shadow
  #viewerCaption:not([hidden]){display:block;color:#e1e9f1;text-align:center;max-width:48ch;margin:20px auto 0;padding-inline:12px;font-size:clamp(14px,2vw,17px);line-height:1.55;min-height:3.1em}
  dialog:has(#viewerCaption:not([hidden])){width:min(94vw,calc((100dvh - 300px)*1.7066),1200px)}
 }
+
+/* Compare both interfaces in the same radio aperture. */
+.cabin [hidden]{display:none}
+.sceneTools{gap:7px}
+.sceneTools .lighting{margin-left:auto}
+.sceneTools .compare [aria-pressed=true]{background:var(--accent)}
+.sceneTools #stock[aria-pressed=true]{background:#e5e9f1}
+.sceneTools button{padding-inline:12px}
+.stockNote{position:absolute;z-index:2;top:78%;left:70.45%;transform:translateX(-50%);white-space:nowrap;border-radius:32px;padding:12px 18px;font-size:clamp(12px,1vw,15px);font-weight:600;background:#080e17ed;border:1px solid #ffffff3d}
+@media(min-width:801px) and (max-width:1220px),(max-width:570px){
+ .sceneTools .lighting span{display:none}
+ .lighting button{width:37px;padding:0}
+ .sceneTools button{font-size:12px}
+}
+@media(max-width:390px),(min-width:801px) and (max-width:870px){
+ .sceneTools{gap:4px}
+ .sceneTools .compare button{padding-inline:8px}
+ .sceneTools .lighting button{width:32px}
+ .sceneTools div{padding:3px}
+ #enlargeCabin{width:39px;height:39px}
+}

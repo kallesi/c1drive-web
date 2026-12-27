@@ -55,8 +55,20 @@ with sync_playwright() as pw:
         page.click('.display')
         assert 'light.webp' in page.locator('dialog img').get_attribute('src')
         page.keyboard.press('Escape')
+        page.click('#stock')
+        page.locator('.factory').evaluate('img=>img.decode()')
+        assert page.locator('.factory').is_visible() and page.locator('.quick').is_hidden()
+        assert page.locator('.stockNote').is_visible()
+        assert page.locator(".lighting").is_hidden()
+        page.click('.display')
+        assert 'stock-radio.svg' in page.locator('dialog img').get_attribute('src')
+        page.click('#next')
+        assert 'light.webp' in page.locator('dialog img').get_attribute('src')
+        page.click('#dismiss')
+        page.click('#custom')
+        assert page.locator('.factory').is_hidden() and page.locator('.quick').is_visible()
         page.click('[data-scene=native-home]')
-        check_theme(page.locator('.display img'),True)
+        check_theme(page.locator('.display .shot'),True)
         page.click('#enlargeCabin')
         assert page.locator('.ticks i').count()==8
         page.keyboard.press('ArrowRight')
@@ -72,7 +84,7 @@ with sync_playwright() as pw:
         page.mouse.up()
         assert 'gps-speed' in page.locator('dialog img').get_attribute('src')
         page.click('#dismiss')
-        assert 'native-home' in page.locator('.display img').get_attribute('src')
+        assert 'native-home' in page.locator('.display .shot').get_attribute('src')
         page.click('[data-scene=light]')
         for variant,asset in [(1,'car'),(0,'basic')]:
             page.click(f'[data-variant="{variant}"]')
@@ -86,7 +98,7 @@ with sync_playwright() as pw:
                 box=page.locator(dock).bounding_box()
                 assert box['x']>=0 and box['x']+box['width']<=w,(lang,w,dock)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(lang,w)
-            for selector in ('.display img','.monitor img','.obdScreen img','.packageImage img'):
+            for selector in ('.display .shot','.monitor img','.obdScreen img','.packageImage img'):
                 box=page.locator(selector).bounding_box()
                 assert abs(box['width']/box['height']-1024/600)<.01,(lang,w,selector,box)
             for button in page.locator('.animation').all():
@@ -102,7 +114,7 @@ with sync_playwright() as pw:
                 section.screenshot(path=f'/tmp/obd-{lang}-{w}.jpg')
                 page.evaluate('window.scrollTo(0,0)')
             page.screenshot(path=f'/tmp/web-{lang}-{w}.jpg',quality=84)
-            for selector in ('.display img','.monitor img','.obdScreen img','.packageImage img'):
+            for selector in ('.display .shot','.monitor img','.obdScreen img','.packageImage img'):
                 box=page.locator(selector).bounding_box()
                 assert abs(box['width']/box['height']-1024/600)<.01,(lang,w,selector,box)
             for button in page.locator('.animation').all():
@@ -115,12 +127,12 @@ with sync_playwright() as pw:
                 page.screenshot(full_page=True,path=f'/tmp/long-{lang}-{w}.jpg',quality=84)
                 page.evaluate('window.scrollTo(0,0)')
         page.click('#heroDrive')
-        assert page.locator('.display img').get_attribute('src').startswith('assets/drive.gif')
+        assert page.locator('.display .shot').get_attribute('src').startswith('assets/drive.gif')
         assert page.locator('#heroDrive').get_attribute('aria-pressed')=='true'
         page.click('#heroDrive')
         assert page.locator('#heroDrive').get_attribute('aria-pressed')=='false'
         page.locator('.swatch').nth(1).click()
-        assert 'light-paint-red' in page.locator('.display img').get_attribute('src')
+        assert 'light-paint-red' in page.locator('.display .shot').get_attribute('src')
         page.click('#menu')
         page.click('nav a')
         assert page.url.endswith('#demo')
@@ -149,7 +161,7 @@ with sync_playwright() as pw:
             for i,btn in enumerate(page.locator('.paint').all()):
                 btn.click()
                 name=layout if i==0 else {'wide':'','light':'light-','native-home':'dark-'}[layout]+btn.get_attribute('data-file')
-                for target in ['.display img','.monitor img']:
+                for target in ['.display .shot','.monitor img']:
                     img=page.locator(target)
                     assert img.get_attribute('src')==f'assets/{name}.webp?v=2.5.0'
                     check_theme(img,layout=="native-home")
@@ -277,13 +289,13 @@ with sync_playwright() as pw:
     page.route(remote+'light.png',lambda route:route.fulfill(path='docs/assets/native-home.webp',content_type='image/webp'))
     page.route(remote+'light-paint-red.png',lambda route:route.fulfill(status=404,body='missing'))
     page.goto(f'http://127.0.0.1:{server.server_port}/docs/index.html')
-    page.wait_for_selector('.display img[src="'+remote+'light.png"]')
+    page.wait_for_selector('.display .shot[src="'+remote+'light.png"]')
     page.click('.display')
     page.wait_for_selector('dialog img[src="'+remote+'light.png"]')
     page.keyboard.press('Escape')
     with page.expect_response(remote+'light-paint-red.png'):
         page.locator('.swatch').nth(1).click()
-    page.locator('.display img').evaluate('img=>img.decode()')
-    assert page.locator('.display img').get_attribute('src').startswith('assets/light-paint-red.webp')
+    page.locator('.display .shot').evaluate('img=>img.decode()')
+    assert page.locator('.display .shot').get_attribute('src').startswith('assets/light-paint-red.webp')
     print('Upstream refresh and fallback passed')
     browser.close()
