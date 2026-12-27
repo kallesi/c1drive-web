@@ -262,9 +262,9 @@ html[lang=nl] h1{font-size:clamp(30px,9vw,54px)}
 .plans li{padding-left:24px;position:relative;margin-bottom:12px}
 .plans li:before{content:'✓';position:absolute;left:0;color:#507800;font-weight:800}
 .plans li,.plans p{font-size:16px;line-height:1.55}
-.plans article:nth-child(2){background:var(--dark);color:white}
-.plans article:nth-child(2) :is(strong,li:before){color:var(--accent)}
-.plans article:nth-child(2) p{color:#dae0e4}
+.plans article:first-child{background:var(--dark);color:white}
+.plans article:first-child :is(strong,li:before){color:var(--accent)}
+.plans article:first-child p{color:#dae0e4}
 .plans .offer{justify-content:space-between}
 .offer svg{color:var(--dark)}
 .commission{width:fit-content;line-height:1.5}
@@ -358,3 +358,16 @@ form .bundleField{display:flex;align-items:center;gap:12px;cursor:pointer;min-he
 .downloadSize{display:grid;gap:4px;padding-inline:clamp(24px,4vw,60px);border-left:1px solid var(--line);font-size:14px;color:var(--mute)}
 .downloadSize strong{font-size:clamp(28px,3vw,42px);letter-spacing:-.04em;color:var(--dark)}
 @media(max-width:960px){#performance{grid-row:7;grid-template-columns:1fr;gap:18px}.downloadSize{display:flex;align-items:center;gap:14px;padding:12px 0 0;border:0;border-top:1px solid var(--line)}}
+
+#pricing .estimate{width:fit-content;background:var(--fog);border:1px solid var(--line);color:var(--dark);margin-bottom:20px}
+#pricing .commission{font-size:15px;color:var(--mute)}
+.plans strong{font-variant-numeric:tabular-nums}
+.plans .offer{min-height:44px}
+.inputs .extras label{cursor:pointer;justify-content:flex-start}
+.inputs .extras b{margin-left:auto;color:var(--accent)}
+.inputs .extras input{width:22px;height:22px;accent-color:var(--accent);padding:0;appearance:auto}
+.inputs small{display:block;color:#bbc6cf;line-height:1.55;margin-top:12px}
+.costLine{display:flex;justify-content:space-between;gap:12px;align-items:baseline;color:#dae0e5;font-size:15px;padding:10px 0;border-top:1px solid #ffffff26}
+.costLine strong{color:white;white-space:nowrap;font-variant-numeric:tabular-nums}
+.costLine+p{margin-top:16px}
+#checkOrder{max-width:100%;white-space:normal}

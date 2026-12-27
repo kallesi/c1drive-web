@@ -1,29 +1,49 @@
 en = {
  'bundle': ['Dealer website', 'From the first listing to the test drive.', 'Give buyers a modern, mobile-friendly place to browse your cars, view photos and request a test drive. We design your website and dashboard together, using your colours and logo.', 'Add a website to my quote', 'A custom dealership website can be bundled with any package. We quote it together with your software.', 'Include a custom dealership website in my quote', 'Book a test drive'],
- 'obd': ('Explore OBD2', 'Optional OBD2 integration', 'Car diagnostics on the same screen.', 'We use the owner’s manual for each model and year to connect supported OBD2 readings with the manufacturer’s advice. Tap a warning to see what it means, what to do next and where to find it in the manual. Guidance works offline. Your dealership chooses whether to include diagnostics.', ['Live readings', 'Live graphs', 'Fault codes', 'Handbook', 'Shift up', 'Shift down'], ['Check engine speed, coolant temperature, battery voltage and fuel trims at a glance.', 'Follow engine speed over a test drive. Switch readings to spot changes in temperature or load.', 'Read stored engine codes with plain-language descriptions. Here P0217 indicates overheating. Clearing a code requires confirmation and does not repair the fault.', 'Tap a reading for offline guidance. At 108 °C the coolant card explains how to stop safely and shows advice from the vehicle handbook.', 'With live OBD2 speed and RPM, an optional arrow appears inside the speedometer. GPS alone suggests a cruising gear without showing the current gear. In third at 2,631 rpm, it suggests shifting up.', 'In OBD2 mode at 1,250 rpm in fourth, the display suggests shifting down. The driver decides based on traffic, load and road conditions.'], 'Simulator demo · No vehicle connected'),
+ 'obd': ('Explore OBD2',
+     'Optional OBD2 integration',
+     'Car diagnostics on the same screen.',
+     'The €30 add-on requires a compatible adapter. We check the model, engine and year before quoting new '
+     'work. We use the owner’s manual for each model and year to connect supported OBD2 readings with the '
+     'manufacturer’s advice. Tap a warning to see what it means, what to do next and where to find it in the '
+     'manual. Guidance works offline. Your dealership chooses whether to include diagnostics.',
+     ['Live readings', 'Live graphs', 'Fault codes', 'Handbook', 'Shift up', 'Shift down'],
+     ['Check engine speed, coolant temperature, battery voltage and fuel trims at a glance.',
+      'Follow engine speed over a test drive. Switch readings to spot changes in temperature or load.',
+      'Read stored engine codes with plain-language descriptions. Here P0217 indicates overheating. Clearing a '
+      'code requires confirmation and does not repair the fault.',
+      'Tap a reading for offline guidance. At 108 °C the coolant card explains how to stop safely and shows '
+      'advice from the vehicle handbook.',
+      'With live OBD2 speed and RPM, an optional arrow appears inside the speedometer. GPS alone suggests a '
+      'cruising gear without showing the current gear. In third at 2,631 rpm, it suggests shifting up.',
+      'In OBD2 mode at 1,250 rpm in fourth, the display suggests shifting down. The driver decides based on '
+      'traffic, load and road conditions.'],
+     'Simulator demo · No vehicle connected'),
  'motion': ['In motion', 'Drive', 'Rotate car', 'Stop'],
  'title': 'Custom dashboard software for used car dealers',
  'nav': ['Demo', 'Services', 'Pricing', 'Margin calculator', 'FAQ'],
- 'contact': 'Get in touch',
+ 'contact': 'Check a car',
  'menu': 'Menu',
  'language': 'Language',
  'tag': 'For Chinese CarPlay radios',
  'headline': 'Custom software<br>for car dealers',
- 'body': 'We design and develop dashboard software for the used cars you sell. You decide what we build, from a factory-style screen with your logo and a 3D model of each car to a completely new interface.',
+ 'body': ('We develop custom dashboard software for used cars. Start with one car for €19. Mix makes and models as '
+     'you grow, and choose how much of the design and functionality we build to order.'),
  'tryit': 'Free demo',
  'quote': 'Get a quote',
  'paint': 'Car colour',
  'expand': 'Enlarge preview',
  'close': 'Close',
  'colours': ['Blue', 'Red', 'Pearl silver', 'Black', 'Green', 'Orange', 'Teal', 'Violet', 'Slate'],
- 'benefits': [('Made for each car', 'Matching model and paint'),
-              ('Broad compatibility', 'Across Chinese CarPlay head units'),
-              ('Ready for installation', 'Supplier preinstallation in China')],
+ 'benefits': [('One car to start', 'Add other makes as stock changes'),
+     ('Broad compatibility', 'Across Chinese CarPlay head units'),
+     ('Ready for installation', 'Supplier preinstallation in China')],
  'vehicle': ('Your dashboard', 'City car'),
  'demo': 'Example project',
  'performance': ('Built for smooth operation on older radios.', 'C1Drive is designed for older CarPlay radios with as little as 2 GB of RAM. Our lightweight native software draws the car once and reuses that image while the wheels and road move. That leaves more processing power for the radio’s other functions.', 'Demo download'),
  'demoTitle': 'See what we could build for your cars.',
- 'demoBody': 'Take a ten-year-old hatchback you sell regularly. Pick its paint colour and compare the day and night views. A dashboard that looks made for the car can help justify a higher asking price, starting with the photos in your listing.',
+ 'demoBody': ('This example includes the optional 3D car. Try the paint colours and compare day and night views. The '
+     'basic dashboard uses the car’s logo and model name.'),
  'layouts': ['Light', 'Wide', 'Dark', 'Trip', 'Controls', 'Showroom'],
  'layout': 'Screen view',
  'note': 'Design previews in an illustrated cabin. The demo uses English and simulated trip data.',
@@ -32,24 +52,38 @@ en = {
  'stepsTitle': 'From your first car to a full batch.',
  'faq': 'Dealer questions',
  'questions': [('What exactly am I buying?',
-                'Custom dashboard software for your dealership. We agree on the design, '
-                'supported hardware, number of installations, licence and support in a written quote. '
-                'You arrange the hardware and fitting. We can coordinate software installation with '
-                'your supplier in China.'),
-               ('Will C1Drive work with the radios we already fit?', 'We develop for a wide range of Chinese CarPlay head units across brands, screen sizes and software versions. Send us a photo of the radio or its model number and we’ll check compatibility for you.'),
-               ('Which models can you customise?', 'Send us the makes, models and years you sell most often. We’ll show you how the dashboard could look across your stock and quote for the models you choose.'),
-               ('Can you integrate the owner’s manual for each car?', 'Yes. We match the manual to the model, year and engine. For example, a buyer can tap a high coolant reading to see the manufacturer’s instructions and the relevant handbook page. We check which readings the car can share through a compatible adapter before installation.'),
-               ('Will buyers need an internet connection?', 'No. The dashboard works without internet, GPS or a diagnostic adapter. In the showroom, you can show the car parked or animate the road beneath it without displaying simulated readings.'),
-               ('Can I sell the demo with a car?',
-                'The demo is free. Your dealership may use the sample software for an internal '
-                'technical audit. Selling it or including it with a vehicle or head unit for sale '
-                'without written permission violates the licence.')],
- 'cta': 'Tell us about your first car.',
- 'ctaBody': 'Which model do you sell most often? Tell us which radio you fit and what you want buyers to see when they switch it on. We’ll send you a written proposal with the scope and price.',
+      'The one-car and five-car offers license existing software for resale installed in the agreed vehicles. '
+      'You get a year of support. For custom projects, you own the source code we deliver and get a year of '
+      'support. We can arrange preinstallation with your supplier in China.'),
+     ('Will C1Drive work with the radios we already fit?',
+      'We develop for a wide range of Chinese CarPlay head units across brands, screen sizes and software '
+      'versions. Send us a photo of the radio or its model number and we’ll check compatibility for you.'),
+     ('Which models can you customise?',
+      'Send us a mixed list of makes, models and years. We’ll identify the cars covered at standard prices. If '
+      'a car needs new 3D artwork, manual integration or engineering, we quote that work separately for '
+      'approval.'),
+     ('When do I pay for development?',
+      'Existing 3D designs and completed handbook integrations only carry the per-car add-on price. If we need '
+      'to create artwork or map readings to a new manual, we send a separate quote first. For example, five '
+      'matching cars with diagnostics cost €230 in licences plus a single development quote if needed.'),
+     ('Can you integrate the owner’s manual for each car?',
+      'Yes. We match the manual to the model, year and engine. For example, a buyer can tap a high coolant '
+      'reading to see the manufacturer’s instructions and the relevant handbook page. We check which readings '
+      'the car can share through a compatible adapter before installation.'),
+     ('Will buyers need an internet connection?',
+      'No. The dashboard works without internet, GPS or a diagnostic adapter. In the showroom, you can show '
+      'the car parked or animate the road beneath it without displaying simulated readings.'),
+     ('Can I sell the demo with a car?',
+      'The demo is free. Your dealership may use the sample software for an internal technical audit. Selling '
+      'it or including it with a vehicle or head unit for sale without written permission violates the '
+      'licence.')],
+ 'cta': 'Which car should we check?',
+ 'ctaBody': ('Send one car or a short stock list. We’ll confirm the available designs, compatible features and price '
+     'before you commit.'),
  'fields': ['Dealership',
-            'Vehicle or batch size',
-            'Head unit model or supplier',
-            'What would you like to customise?'],
+     'Make, model and year',
+     'Radio model or supplier, if known',
+     'Other cars or custom requests (optional)'],
  'hint': 'Add photos in your email app if you have them.',
  'send': 'Open email draft',
  'email': 'Send an email',
@@ -61,13 +95,13 @@ en = {
  'copy': 'Copy email',
  'copied': 'Copied',
  'services': [('Custom software development',
-               'Send us a dashboard photo and the model of the CarPlay radio you fit. Our designers model the car in 3D. Our engineers build the screens and features you choose, then check them on your radio before rollout.',
-               'Quote my software'),
-              ('Preinstalled in China',
-               'Ordering a batch? We work with Chinese suppliers to install your approved software '
-               'before shipping. Agree on a sample first, so your fitters can repeat the setup across '
-               'the batch.',
-               'Discuss a batch')],
+      'Choose your dealership branding, a new 3D car or features for your stock. We can also build a complete '
+      'interface from scratch. Send a dashboard photo and radio model for a written quote.',
+      'Quote my software'),
+     ('Preinstalled in China',
+      'Ordering a batch? We work with Chinese suppliers to install your approved software before shipping. '
+      'Agree on a sample first, so your fitters can repeat the setup across the batch.',
+      'Discuss a batch')],
  'team': 'We know the Chinese head unit ecosystem, from firmware differences to factory preinstallation. Our team in China brings software engineers together with professional 3D modellers who have '
          '20 years of combined modelling experience.',
  'keep': 'Built around the radios you already fit.',
@@ -84,63 +118,102 @@ en = {
  'data': 'View figures',
  'study': 'Vehicle stock, not sales or measured price increases.',
  'calc': 'Margin calculator',
- 'calcTitle': 'What could you earn per car?',
- 'calcBody': 'Enter your expected price increase and cost per car. Spread the package price across the '
-             'cars you expect to sell and include any extra installation costs.',
- 'inputs': ['Upgraded cars sold per month', 'Extra sale price per car (€)', 'Added cost per car (€)'],
- 'money': ['Monthly contribution', 'Extra revenue', 'Added costs', 'Per car'],
- 'disclaimer': 'Illustrative figures only. Use amounts excluding VAT. Contribution is before fixed '
-               'overheads and tax. Actual selling prices depend on your market.',
+ 'calcTitle': 'What does the upgrade need to earn?',
+ 'calcBody': ('Compare the extra sale price with your costs. If you already fit a radio, enter only the extra costs of '
+     'adding the software.'),
+ 'inputs': ['Cars in this order',
+     'Extra sale price per car (€)',
+     'Radio cost per car (€)',
+     'Fitting and other costs per car (€)'],
+ 'money': ['Estimated contribution for this order',
+     'Extra revenue',
+     'Total added costs',
+     'Per car',
+     'Software included in costs',
+     'Break-even per car',
+     '3D car per vehicle',
+     'Diagnostics and manual per vehicle',
+     'One-time development quote (€)',
+     'Use 0 for existing integrations. Enter the total quoted for new models or handbook work.',
+     'Basic + 3D + diagnostics and manual',
+     'Check these cars'],
+ 'disclaimer': ('Example only, excluding VAT, overhead and tax. We apply five-car packs first, then single licences. '
+     'Custom work is separate. A higher selling price is never guaranteed.'),
  'reset': 'Reset example',
  'choice': 'Service',
- 'options': ['Help me choose',
-             'Custom software',
-             'Supplier preinstallation',
-             'Dealer',
-             'Dealer Plus',
-             'Bespoke',
-             'Profit sharing'],
+ 'options': ['Free compatibility check',
+     'Custom software',
+     'Supplier preinstallation',
+     'Basic dashboard',
+     'Basic + 3D',
+     'Basic + diagnostics and manual',
+     'Profit sharing'],
  'pricing': 'Pricing',
- 'see': 'View pricing',
- 'plansTitle': 'What would you like us to build?',
- 'included': 'Every package includes ownership of the source code we deliver and one year of support.',
- 'plans': [('Dealer',
-            '€1,470',
-            'We adapt our existing software to the five models you sell most.',
-            ['Customised C1Drive dashboard',
-             'Five custom 3D car models of your choice',
-             'Your dealership name and logo'],
-            'Choose five models'),
-           ('Dealer Plus',
-            '€2,770',
-            'We tailor C1Drive to your full range and develop extra features on request.',
-            ['Unlimited custom car models',
-             'Your dealership name and logo',
-             'Request any feasible feature. We quote extra hours at cost for your approval before work '
-             'starts. A typical small feature costs tens of euros.'],
-            'Discuss features'),
-           ('Bespoke',
-            'On request',
-            'We build your head unit software from scratch around your requirements.',
-            ['You define the design, features and hardware',
-             'We agree on the scope, schedule and price with you'],
-            'Get a quote')],
+ 'see': 'Pricing from €19',
+ 'plansTitle': 'Start with one car.',
+ 'included': ('Send the model, year and radio for a free compatibility check. We confirm what works before you order. '
+     'Prices cover software only, excluding VAT, hardware and fitting. No subscription. Choose either add-on '
+     'or both.'),
+ 'plans': [('Basic dashboard',
+      '€19',
+      'Per car · one supported model',
+      ['Car brand logo and model name',
+       'Clock, media controls, shortcuts and light or dark mode',
+       'Five licences for €80. Mix supported makes and models at €16 per car.'],
+      'Check one car'),
+     ('3D car',
+      '+€20',
+      'Optional per car · €39 with Basic',
+      ['Matching interactive car from our existing 3D library',
+       'Choose the paint colour and rotate the car',
+       'Need a new 3D model? We quote the artwork separately.'],
+      'Check 3D availability'),
+     ('Diagnostics & manual',
+      '+€30',
+      'Optional per car · €49 with Basic',
+      ['Supported OBD2 readings, graphs and fault codes',
+       'Offline guidance matched to the vehicle handbook',
+       'New integration from €190 once per model, year and engine combination. Reuse it on matching cars.'],
+      'Check integration')],
  'audit': 'The demo is free. Your dealership may use the sample software for an internal technical '
           'audit. Selling it or including it with a vehicle or head unit for sale without written '
           'permission violates the licence.',
  'sample': 'Review sample software'}
 fi = {
  'bundle': ['Autoliikkeen verkkosivut', 'Autoilmoituksesta koeajolle.', 'Asiakas voi selata vaihtoautoja, katsoa kuvia ja varata koeajon suoraan puhelimella. Suunnittelemme modernit verkkosivut ja auton näytön käyttöliittymän samalla ilmeellä, liikkeesi väreillä ja logolla.', 'Lisää verkkosivut tarjouspyyntöön', 'Voit yhdistää autoliikkeesi omat verkkosivut mihin tahansa pakettiin. Saat niistä ja ohjelmistosta yhteisen tarjouksen.', 'Pyydän tarjouksen myös autoliikkeeni verkkosivuista', 'Varaa koeajo'],
- 'obd': ('Tutustu OBD2-toimintoihin', 'Valinnainen OBD2-integraatio', 'Auton diagnostiikka samalla näytöllä.', 'Yhdistämme auton tukemat OBD2-lukemat valmistajan ohjeisiin juuri kyseisen mallin ja vuosimallin käyttöohjekirjan avulla. Varoitusta napauttamalla näet, mitä se tarkoittaa, miten toimia ja mistä ohje löytyy kirjasta. Ohjeet toimivat myös ilman verkkoyhteyttä. Liikkeesi päättää, otetaanko diagnostiikka käyttöön.', ['Reaaliaikaiset arvot', 'Kuvaajat', 'Vikakoodit', 'Ohjekirja', 'Vaihda isommalle', 'Vaihda pienemmälle'], ['Näet yhdellä silmäyksellä kierrosluvun, jäähdytysnesteen lämpötilan, akun jännitteen ja polttoainekorjaukset.', 'Seuraa kierroslukua koeajon aikana. Vaihda mittausta nähdäksesi lämpötilan tai moottorin kuormituksen muutokset.', 'Lue tallennetut vikakoodit ja niiden selitykset. Esimerkin P0217 kertoo ylikuumenemisesta. Koodin poisto edellyttää vahvistusta eikä korjaa vikaa.', 'Napauta lukemaa, niin saat ohjeet myös ilman verkkoyhteyttä. Kun jäähdytysnesteen lämpötila on 108 °C, näet pysähtymisohjeet ja auton ohjekirjan neuvot.', 'Kun nopeus ja kierrosluku saadaan OBD2:n kautta, nopeusmittari voi näyttää vaihtonuolen. Pelkän GPS-nopeuden perusteella näytetään vaihdesuositus ilman tietoa nykyisestä vaihteesta. Kolmosella 2 631 r/min kohdalla se suosittelee isompaa vaihdetta.', 'Kun kierrosluku on OBD2-tilassa nelosella 1 250 r/min, näyttö ehdottaa pienempää vaihdetta. Kuljettaja päättää vaihdosta liikenteen, kuorman ja keliolosuhteiden mukaan.'], 'Simulaatio · Autoa ei ole yhdistetty'),
+ 'obd': ('Tutustu OBD2-toimintoihin',
+     'Valinnainen OBD2-integraatio',
+     'Auton diagnostiikka samalla näytöllä.',
+     '30 € lisätoiminto edellyttää yhteensopivaa sovitinta. Tarkistamme mallin, moottorin ja vuosimallin ennen '
+     'tarjousta. Yhdistämme auton tukemat OBD2-lukemat valmistajan ohjeisiin juuri kyseisen mallin ja '
+     'vuosimallin käyttöohjekirjan avulla. Varoitusta napauttamalla näet, mitä se tarkoittaa, miten toimia ja '
+     'mistä ohje löytyy kirjasta. Ohjeet toimivat myös ilman verkkoyhteyttä. Liikkeesi päättää, otetaanko '
+     'diagnostiikka käyttöön.',
+     ['Reaaliaikaiset arvot', 'Kuvaajat', 'Vikakoodit', 'Ohjekirja', 'Vaihda isommalle', 'Vaihda pienemmälle'],
+     ['Näet yhdellä silmäyksellä kierrosluvun, jäähdytysnesteen lämpötilan, akun jännitteen ja '
+      'polttoainekorjaukset.',
+      'Seuraa kierroslukua koeajon aikana. Vaihda mittausta nähdäksesi lämpötilan tai moottorin kuormituksen '
+      'muutokset.',
+      'Lue tallennetut vikakoodit ja niiden selitykset. Esimerkin P0217 kertoo ylikuumenemisesta. Koodin '
+      'poisto edellyttää vahvistusta eikä korjaa vikaa.',
+      'Napauta lukemaa, niin saat ohjeet myös ilman verkkoyhteyttä. Kun jäähdytysnesteen lämpötila on 108 °C, '
+      'näet pysähtymisohjeet ja auton ohjekirjan neuvot.',
+      'Kun nopeus ja kierrosluku saadaan OBD2:n kautta, nopeusmittari voi näyttää vaihtonuolen. Pelkän '
+      'GPS-nopeuden perusteella näytetään vaihdesuositus ilman tietoa nykyisestä vaihteesta. Kolmosella 2 631 '
+      'r/min kohdalla se suosittelee isompaa vaihdetta.',
+      'Kun kierrosluku on OBD2-tilassa nelosella 1 250 r/min, näyttö ehdottaa pienempää vaihdetta. Kuljettaja '
+      'päättää vaihdosta liikenteen, kuorman ja keliolosuhteiden mukaan.'],
+     'Simulaatio · Autoa ei ole yhdistetty'),
  'motion': ['Liikkeessä', 'Ajo', 'Pyöritä autoa', 'Pysäytä'],
  'title': 'Räätälöity ohjelmisto kiinalaisiin CarPlay-soittimiin',
  'nav': ['Demo', 'Palvelut', 'Hinnasto', 'Katelaskuri', 'Kysymyksiä'],
- 'contact': 'Ota yhteyttä',
+ 'contact': 'Tarkista auto',
  'menu': 'Valikko',
  'language': 'Kieli',
  'tag': 'Kiinalaisiin CarPlay-soittimiin',
  'headline': 'Ohjelmistoja<br>autoliikkeille',
- 'body': 'Suunnittelemme ja kehitämme ohjelmistoja vaihtoautojesi näyttöihin. Sinä päätät, mitä teemme. Voimme lisätä tehdasasenteisen näköiseen näkymään liikkeesi logon ja auton 3D-mallin tai rakentaa koko käyttöliittymän alusta asti.',
+ 'body': ('Kehitämme räätälöityjä ohjelmistoja vaihtoautojen näyttöihin. Aloita yhdestä autosta 19 eurolla. Voit '
+     'yhdistellä eri merkkejä ja malleja ja päättää itse, mitä näkymiä ja toimintoja teemme juuri sinulle.'),
  'tryit': 'Ilmainen demo',
  'quote': 'Pyydä tarjous',
  'paint': 'Auton väri',
@@ -155,14 +228,15 @@ fi = {
              'Turkoosi',
              'Violetti',
              'Harmaa'],
- 'benefits': [('Auton oma ilme', 'Malli ja väri auton mukaan'),
-              ('Laaja yhteensopivuus', 'Kiinalaisiin CarPlay-soittimiin'),
-              ('Valmiina asennukseen', 'Esiasennus Kiinassa')],
+ 'benefits': [('Aloita yhdestä autosta', 'Lisää merkkejä tarpeen mukaan'),
+     ('Laaja yhteensopivuus', 'Kiinalaisiin CarPlay-soittimiin'),
+     ('Valmiina asennukseen', 'Esiasennus Kiinassa')],
  'vehicle': ('Oma näkymä', 'Kaupunkiauto'),
  'demo': 'Esimerkkiprojekti',
  'performance': ('Suunniteltu toimimaan sujuvasti myös vanhemmissa soittimissa.', 'C1Drive on suunniteltu myös vanhemmille CarPlay-soittimille, joissa on vain 2 Gt keskusmuistia. Kevyt natiivisovellus piirtää auton kerran ja käyttää samaa kuvaa pyörien ja tien liikkuessa. Näin soittimen muille toiminnoille jää enemmän tehoa.', 'Demon latauskoko'),
  'demoTitle': 'Näin voimme räätälöidä näytön autoihisi.',
- 'demoBody': 'Ajattele kymmenvuotiasta vaihtoautoa, jota myyt usein. Valitse auton väri ja vertaile päivä- ja yönäkymää. Kun näyttö näyttää kuuluvan autoon, korkeampaa hintapyyntöä on helpompi perustella jo myyntikuvissa.',
+ 'demoBody': ('Esimerkissä on mukana valinnainen 3D-auto. Kokeile värejä ja vertaile päivä- ja yönäkymää. '
+     'Perusnäkymässä näkyvät automerkin logo ja mallinimi.'),
  'layouts': ['Vaalea', 'Laaja', 'Tumma', 'Matka', 'Säädöt', 'Esittely'],
  'layout': 'Näkymä',
  'note': 'Havainnekuvia kojelaudasta ja näytön ulkoasusta. Demo on englanninkielinen ja matkatiedot on simuloitu.',
@@ -171,24 +245,38 @@ fi = {
  'stepsTitle': 'Yhdestä autosta koko laite-erään.',
  'faq': 'Autoliikkeiden kysymyksiä',
  'questions': [('Mitä palveluun kuuluu?',
-                'Toimitamme autoliikkeellesi räätälöidyn ohjelmiston CarPlay-soittimiin. Sovimme '
-                'ulkoasusta, laitetuesta, asennusmääristä, käyttöoikeuksista ja tuesta kirjallisessa '
-                'tarjouksessa. Liikkeesi vastaa laitteista ja asennuksesta autoon. Voimme sopia '
-                'ohjelmiston esiasennuksesta kiinalaisen toimittajan kanssa.'),
-               ('Sopiiko C1Drive jo käyttämiimme soittimiin?', 'Kehitämme ohjelmistoja monenmerkkisille kiinalaisille CarPlay-soittimille. Huomioimme eri näyttökoot ja ohjelmistoversiot. Lähetä soittimen kuva tai mallinumero, niin tarkistamme yhteensopivuuden.'),
-               ('Mihin automalleihin näkymän voi räätälöidä?', 'Kerro, mitä merkkejä, malleja ja vuosimalleja myytte eniten. Näytämme, miltä kojelauta voisi näyttää eri autoissa, ja teemme tarjouksen valitsemistanne malleista.'),
-               ('Voiko auton käyttöohjekirjan liittää näyttöön?', 'Kyllä. Valitsemme käyttöohjekirjan mallin, vuosimallin ja moottorin mukaan. Esimerkiksi jäähdytysnesteen lämpötilaa napauttamalla ostaja näkee valmistajan toimintaohjeet ja viittauksen oikealle sivulle. Tarkistamme ennen asennusta, mitä tietoja autosta saadaan yhteensopivalla sovittimella.'),
-               ('Tarvitseeko ostaja verkkoyhteyden?', 'Ei. Ohjelmisto toimii ilman verkkoyhteyttä, GPS:ää tai diagnostiikkasovitinta. Myymälässä voit näyttää auton paikallaan tai valita liikkuvan tiemaiseman. Näytölle ei tule keksittyjä mittarilukemia.'),
-               ('Voinko myydä demon auton mukana?',
-                'Demo on ilmainen. Autoliikkeesi saa käyttää esimerkkiohjelmistoa sisäiseen tekniseen '
-                'arviointiin. Sen myynti erikseen tai auton tai soittimen mukana ilman kirjallista '
-                'lupaa rikkoo lisenssiehtoja.')],
- 'cta': 'Mistä autosta aloitetaan?',
- 'ctaBody': 'Mitä automallia myyt eniten? Kerro, minkä soittimen asennat ja mitä haluat asiakkaan näkevän, kun hän käynnistää sen. Saat kirjallisen tarjouksen, jossa kerromme työn sisällön ja hinnan.',
+      'Yhden ja viiden auton lisenssit oikeuttavat myymään valmiin ohjelmiston sovittuihin autoihin '
+      'asennettuna. Saat vuoden tuen. Räätälöidyissä projekteissa saat myös omistusoikeuden toimittamaamme '
+      'lähdekoodiin. Voimme sopia esiasennuksesta kiinalaisen toimittajan kanssa.'),
+     ('Sopiiko C1Drive jo käyttämiimme soittimiin?',
+      'Kehitämme ohjelmistoja monenmerkkisille kiinalaisille CarPlay-soittimille. Huomioimme eri näyttökoot ja '
+      'ohjelmistoversiot. Lähetä soittimen kuva tai mallinumero, niin tarkistamme yhteensopivuuden.'),
+     ('Mihin automalleihin näkymän voi räätälöidä?',
+      'Lähetä lista merkeistä, malleista ja vuosimalleista. Kerromme, mitkä autot kuuluvat perushintaan. Jos '
+      'tarvitset uuden 3D-mallin, käyttöohjekirjan integroinnin tai ohjelmistokehitystä, saat työstä erillisen '
+      'tarjouksen hyväksyttäväksi.'),
+     ('Milloin kehitystyöstä veloitetaan?',
+      'Valmiista 3D-malleista ja ohjekirjaintegroinneista maksat vain autokohtaisen lisähinnan. Uudesta työstä '
+      'saat ensin tarjouksen. Viiden samanlaisen auton lisenssit diagnostiikalla maksavat yhteensä 230 €. '
+      'Mahdollinen kehitystyö laskutetaan kerran.'),
+     ('Voiko auton käyttöohjekirjan liittää näyttöön?',
+      'Kyllä. Valitsemme käyttöohjekirjan mallin, vuosimallin ja moottorin mukaan. Esimerkiksi '
+      'jäähdytysnesteen lämpötilaa napauttamalla ostaja näkee valmistajan toimintaohjeet ja viittauksen '
+      'oikealle sivulle. Tarkistamme ennen asennusta, mitä tietoja autosta saadaan yhteensopivalla '
+      'sovittimella.'),
+     ('Tarvitseeko ostaja verkkoyhteyden?',
+      'Ei. Ohjelmisto toimii ilman verkkoyhteyttä, GPS:ää tai diagnostiikkasovitinta. Myymälässä voit näyttää '
+      'auton paikallaan tai valita liikkuvan tiemaiseman. Näytölle ei tule keksittyjä mittarilukemia.'),
+     ('Voinko myydä demon auton mukana?',
+      'Demo on ilmainen. Autoliikkeesi saa käyttää esimerkkiohjelmistoa sisäiseen tekniseen arviointiin. Sen '
+      'myynti erikseen tai auton tai soittimen mukana ilman kirjallista lupaa rikkoo lisenssiehtoja.')],
+ 'cta': 'Minkä auton tarkistamme?',
+ 'ctaBody': ('Lähetä yhden auton tiedot tai lyhyt lista autoista. Vahvistamme saatavilla olevat mallit, toiminnot ja '
+     'hinnan ennen tilausta.'),
  'fields': ['Autoliike',
-            'Auto tai erän koko',
-            'Laitteen malli tai toimittaja',
-            'Mitä haluaisit räätälöidä?'],
+     'Merkki, malli ja vuosimalli',
+     'Soittimen malli tai toimittaja, jos tiedossa',
+     'Muut autot tai erityistoiveet (valinnainen)'],
  'hint': 'Voit liittää kuvia sähköpostiin.',
  'send': 'Avaa sähköpostiluonnos',
  'email': 'Lähetä sähköpostia',
@@ -200,13 +288,15 @@ fi = {
  'copy': 'Kopioi osoite',
  'copied': 'Kopioitu',
  'services': [('Ohjelmistokehitys liikkeesi tarpeisiin',
-               'Lähetä meille kuva kojelaudasta ja käyttämäsi CarPlay-soittimen malli. Teemme autosta 3D-mallin ja kehitämme valitsemasi näkymät ja toiminnot. Testaamme ne soittimellasi ennen käyttöönottoa.',
-               'Pyydä ohjelmistotarjous'),
-              ('Esiasennus Kiinassa',
-               'Tilaatko useita laitteita? Sovimme kiinalaisten laitetoimittajien kanssa hyväksymäsi '
-               'ohjelmiston asennuksesta ennen toimitusta. Tarkista ensin mallikappale, niin asentajasi '
-               'saavat koko erän samoilla asetuksilla.',
-               'Kysy esiasennuksesta')],
+      'Valitse liikkeesi ilme, uusi 3D-malli tai autoihisi sopivat toiminnot. Voimme myös kehittää koko '
+      'käyttöliittymän alusta asti. Lähetä kuva kojelaudasta ja soittimen malli, niin saat kirjallisen '
+      'tarjouksen.',
+      'Pyydä ohjelmistotarjous'),
+     ('Esiasennus Kiinassa',
+      'Tilaatko useita laitteita? Sovimme kiinalaisten laitetoimittajien kanssa hyväksymäsi ohjelmiston '
+      'asennuksesta ennen toimitusta. Tarkista ensin mallikappale, niin asentajasi saavat koko erän samoilla '
+      'asetuksilla.',
+      'Kysy esiasennuksesta')],
  'team': 'Tunnemme kiinalaiset soittimet ohjelmistoversioista tehdasasennuksiin asti. Kiinan-tiimimme ohjelmistoinsinöörit työskentelevät yhdessä ammattimaisten 3D-mallintajien '
          'kanssa. Mallintajilla on yhteensä 20 vuoden kokemus.',
  'keep': 'Suunniteltu jo käyttämillesi soittimille.',
@@ -223,67 +313,104 @@ fi = {
  'data': 'Katso luvut',
  'study': 'Luvut kuvaavat autokantaa. Ne eivät mittaa myyntiä tai hinnannousua.',
  'calc': 'Katelaskuri',
- 'calcTitle': 'Paljonko lisäkatetta voisi jäädä?',
- 'calcBody': 'Arvioi lisähinta ja kustannus autoa kohden. Jaa paketin hinta arvioidulla myyntimäärällä '
-             'ja lisää mahdolliset asennuksen lisäkulut.',
- 'inputs': ['Varusteltuja autoja myyty kuukaudessa',
-            'Lisähinta autoa kohden (€)',
-            'Lisäkulu autoa kohden (€)'],
- 'money': ['Lisäkate kuukaudessa', 'Lisämyynti', 'Lisäkulut', 'Autoa kohden'],
- 'disclaimer': 'Luvut ovat esimerkkejä. Syötä summat ilman arvonlisäveroa. Katteesta ei ole vähennetty '
-               'kiinteitä kuluja tai veroja. Toteutuva hinta riippuu markkinasta.',
+ 'calcTitle': 'Millä lisähinnalla kulut katetaan?',
+ 'calcBody': ('Vertaa myyntihinnan nousua lisäkuluihin. Jos asennat soittimen joka tapauksessa, laske mukaan vain '
+     'ohjelmistosta aiheutuvat lisäkulut.'),
+ 'inputs': ['Autoja tilauksessa',
+     'Myyntihinnan nousu / auto (€)',
+     'Soitin / auto (€)',
+     'Asennus ja muut kulut / auto (€)'],
+ 'money': ['Tilauksen arvioitu lisäkate',
+     'Lisämyynti',
+     'Lisäkulut yhteensä',
+     'Autoa kohti',
+     'Ohjelmiston osuus kuluista',
+     'Kulut kattava lisähinta / auto',
+     '3D-auto jokaiseen autoon',
+     'Diagnostiikka ja ohjekirja jokaiseen autoon',
+     'Kertaluonteinen kehitystyö (€)',
+     'Jos toteutus on valmis, jätä arvoksi 0. Syötä uusien mallien ja ohjekirjatyön tarjousten yhteissumma.',
+     'Perusnäkymä, 3D, diagnostiikka ja ohjekirja',
+     'Tarkista nämä autot'],
+ 'disclaimer': ('Esimerkkilaskelma ilman arvonlisäveroa, yleiskuluja ja veroja. Laskemme ensin viiden auton paketit ja '
+     'loput yksittäin. Räätälöinti hinnoitellaan erikseen. Myyntihinnan nousua ei taata.'),
  'reset': 'Palauta esimerkki',
  'choice': 'Palvelu',
- 'options': ['Auta valinnassa',
-             'Räätälöity ohjelmisto',
-             'Esiasennus Kiinassa',
-             'Dealer',
-             'Dealer Plus',
-             'Täysin yksilöllinen',
-             'Provisiomalli'],
+ 'options': ['Maksuton yhteensopivuustarkistus',
+     'Räätälöity ohjelmisto',
+     'Esiasennus Kiinassa',
+     'Perusnäkymä',
+     'Perusnäkymä ja 3D',
+     'Perusnäkymä, diagnostiikka ja ohjekirja',
+     'Provisiomalli'],
  'pricing': 'Hinnasto',
- 'see': 'Katso hinnat',
- 'plansTitle': 'Mitä haluat meidän kehittävän?',
- 'included': 'Kaikkiin paketteihin sisältyy vuoden tuki. Saat omistusoikeuden toimittamaamme '
-             'lähdekoodiin.',
- 'plans': [('Dealer',
-            '1 470 €',
-            'Räätälöimme nykyisen ohjelmistomme viidelle valitsemallesi automallille.',
-            ['Liikkeellesi muokattu C1Drive-ohjelmisto',
-             'Viisi valitsemaasi automallia 3D-mallinnettuina',
-             'Autoliikkeesi nimi ja logo'],
-            'Valitse viisi mallia'),
-           ('Dealer Plus',
-            '2 770 €',
-            'Sovitamme C1Driven koko valikoimaasi ja kehitämme lisätoimintoja toiveidesi mukaan.',
-            ['Rajaton määrä yksilöllisiä automalleja',
-             'Autoliikkeesi nimi ja logo',
-             'Voit ehdottaa mitä tahansa toteuttamiskelpoista toimintoa. Laskutamme lisätyön '
-             'omakustannushintaan ja hyväksyt tarjouksen ennen työn alkua. Pieni lisätoiminto maksaa '
-             'yleensä kymmeniä euroja.'],
-            'Keskustele toiminnoista'),
-           ('Täysin yksilöllinen',
-            'Tarjouksella',
-            'Rakennamme soittimen ohjelmiston alusta asti tarpeidesi mukaan.',
-            ['Sinä valitset ulkoasun, toiminnot ja laitteet',
-             'Sovimme yhdessä työn laajuudesta, aikataulusta ja hinnasta'],
-            'Pyydä tarjous')],
+ 'see': 'Hinnat alk. 19 €',
+ 'plansTitle': 'Aloita yhdestä autosta.',
+ 'included': ('Kerro automalli, vuosimalli ja soitin. Tarkistamme yhteensopivuuden maksutta ennen tilausta. Hinnat '
+     'koskevat ohjelmistoa eivätkä sisällä arvonlisäveroa, laitteita tai asennusta. Ei kuukausimaksua. Voit '
+     'valita kumman tahansa lisätoiminnon tai molemmat.'),
+ 'plans': [('Perusnäkymä',
+      '19 €',
+      'Autolta · yksi tuettu automalli',
+      ['Automerkin logo ja mallinimi',
+       'Kello, mediasäätimet, pikavalinnat sekä vaalea ja tumma tila',
+       'Viisi lisenssiä 80 €. Yhdistele tuettuja merkkejä ja malleja hintaan 16 € autolta.'],
+      'Tarkista yksi auto'),
+     ('3D-auto',
+      '+20 €',
+      'Lisävalinta autolta · yhteensä 39 €',
+      ['Autoa vastaava 3D-malli valmiista valikoimastamme',
+       'Valitse maaliväri ja pyöritä autoa näytöllä',
+       'Jos tarvitaan uusi 3D-malli, saat mallinnuksesta erillisen tarjouksen.'],
+      'Tarkista 3D-malli'),
+     ('Diagnostiikka ja ohjekirja',
+      '+30 €',
+      'Lisävalinta autolta · yhteensä 49 €',
+      ['Tuetut OBD2-lukemat, kuvaajat ja vikakoodit',
+       'Auton ohjekirjaan perustuvat ohjeet ilman verkkoyhteyttä',
+       'Uusi integrointi alkaen 190 € mallin, vuosimallin ja moottorin yhdistelmää kohti. Maksat siitä vain '
+       'kerran.'],
+      'Tarkista integrointi')],
  'audit': 'Demo on ilmainen. Autoliikkeesi saa käyttää esimerkkiohjelmistoa sisäiseen tekniseen '
           'arviointiin. Sen myynti erikseen tai auton tai soittimen mukana ilman kirjallista lupaa '
           'rikkoo lisenssiehtoja.',
  'sample': 'Tutustu esimerkkiohjelmistoon'}
 nl = {
  'bundle': ['Website voor je autobedrijf', 'Van advertentie tot proefrit.', 'Laat kopers op hun telefoon je aanbod bekijken, door foto’s bladeren en een proefrit aanvragen. We ontwerpen een moderne website en het dashboard in dezelfde huisstijl, met je eigen kleuren en logo.', 'Voeg een website toe aan mijn aanvraag', 'Je kunt elk pakket combineren met een website op maat voor je autobedrijf. Je ontvangt één offerte voor de website en de software.', 'Neem een website op maat op in mijn offerte', 'Plan een proefrit'],
- 'obd': ('Bekijk OBD2', 'Optionele OBD2-integratie', 'Autodiagnose op hetzelfde scherm.', 'Met het instructieboekje van het juiste model en bouwjaar koppelen we ondersteunde OBD2-waarden aan het advies van de fabrikant. Tik op een waarschuwing om te zien wat die betekent, wat je moet doen en waar het in het boekje staat. De uitleg werkt ook offline. Je kiest zelf of je diagnosefuncties aanbiedt.', ['Live waarden', 'Grafieken', 'Foutcodes', 'Handboek', 'Opschakelen', 'Terugschakelen'], ['Bekijk het toerental, de koelvloeistoftemperatuur, de accuspanning en de brandstofcorrecties in één oogopslag.', 'Volg het toerental tijdens een proefrit. Wissel van meetwaarde om veranderingen in temperatuur of motorbelasting te zien.', 'Lees opgeslagen motorcodes met uitleg. In dit voorbeeld wijst P0217 op oververhitting. Wissen vereist bevestiging en verhelpt de storing niet.', 'Tik op een waarde voor offline uitleg. Bij 108 °C zie je hoe je veilig stopt en wat het instructieboekje adviseert.', 'Met snelheid en toerental via OBD2 kan de snelheidsmeter een schakelpijl tonen. Met alleen GPS zie je een aanbevolen versnelling zonder weergave van de huidige versnelling. In de derde versnelling bij 2.631 tpm adviseert het scherm om op te schakelen.', 'In de OBD2-modus bij 1.250 tpm in de vierde versnelling adviseert het scherm om terug te schakelen. De bestuurder beslist op basis van verkeer, belading en wegomstandigheden.'], 'Simulatie · Geen auto verbonden'),
+ 'obd': ('Bekijk OBD2',
+     'Optionele OBD2-integratie',
+     'Autodiagnose op hetzelfde scherm.',
+     'Voor deze optie van €30 is een geschikte adapter nodig. We controleren het model, de motor en het '
+     'bouwjaar voordat we nieuw werk offreren. Met het instructieboekje van het juiste model en bouwjaar '
+     'koppelen we ondersteunde OBD2-waarden aan het advies van de fabrikant. Tik op een waarschuwing om te '
+     'zien wat die betekent, wat je moet doen en waar het in het boekje staat. De uitleg werkt ook offline. Je '
+     'kiest zelf of je diagnosefuncties aanbiedt.',
+     ['Live waarden', 'Grafieken', 'Foutcodes', 'Handboek', 'Opschakelen', 'Terugschakelen'],
+     ['Bekijk het toerental, de koelvloeistoftemperatuur, de accuspanning en de brandstofcorrecties in één '
+      'oogopslag.',
+      'Volg het toerental tijdens een proefrit. Wissel van meetwaarde om veranderingen in temperatuur of '
+      'motorbelasting te zien.',
+      'Lees opgeslagen motorcodes met uitleg. In dit voorbeeld wijst P0217 op oververhitting. Wissen vereist '
+      'bevestiging en verhelpt de storing niet.',
+      'Tik op een waarde voor offline uitleg. Bij 108 °C zie je hoe je veilig stopt en wat het '
+      'instructieboekje adviseert.',
+      'Met snelheid en toerental via OBD2 kan de snelheidsmeter een schakelpijl tonen. Met alleen GPS zie je '
+      'een aanbevolen versnelling zonder weergave van de huidige versnelling. In de derde versnelling bij '
+      '2.631 tpm adviseert het scherm om op te schakelen.',
+      'In de OBD2-modus bij 1.250 tpm in de vierde versnelling adviseert het scherm om terug te schakelen. De '
+      'bestuurder beslist op basis van verkeer, belading en wegomstandigheden.'],
+     'Simulatie · Geen auto verbonden'),
  'motion': ['In beweging', 'Rijden', 'Auto draaien', 'Stop'],
  'title': 'Dashboardsoftware op maat voor occasionbedrijven',
  'nav': ['Demo', 'Diensten', 'Prijzen', 'Marge berekenen', 'Veelgestelde vragen'],
- 'contact': 'Neem contact op',
+ 'contact': 'Check een auto',
  'menu': 'Menu',
  'language': 'Taal',
  'tag': 'Voor Chinese CarPlay-radio’s',
  'headline': 'Software op maat<br>voor autodealers',
- 'body': 'Wij ontwerpen en ontwikkelen dashboardsoftware voor de occasions die je verkoopt. Jij bepaalt wat we bouwen, van een dashboard in fabrieksstijl met je logo en een 3D-model van de auto tot een volledig nieuwe interface.',
+ 'body': ('Wij ontwikkelen dashboardsoftware op maat voor occasions. Begin met één auto voor €19. Combineer '
+     'verschillende merken en modellen en bepaal zelf welke schermen en functies we speciaal voor jou '
+     'ontwikkelen.'),
  'tryit': 'Gratis demo',
  'quote': 'Offerte aanvragen',
  'paint': 'Autokleur',
@@ -298,14 +425,15 @@ nl = {
              'Turquoise',
              'Paars',
              'Leigrijs'],
- 'benefits': [('Op maat per auto', 'Bijpassend model en lakkleur'),
-              ('Breed inzetbaar', 'Op Chinese CarPlay-radio’s'),
-              ('Klaar voor inbouw', 'Voorinstallatie in China')],
+ 'benefits': [('Begin met één auto', 'Voeg andere merken toe wanneer je wilt'),
+     ('Breed inzetbaar', 'Op Chinese CarPlay-radio’s'),
+     ('Klaar voor inbouw', 'Voorinstallatie in China')],
  'vehicle': ('Jouw dashboard', 'Stadsauto'),
  'demo': 'Voorbeeldproject',
  'performance': ('Ontworpen voor soepel gebruik op oudere radio’s.', 'C1Drive is ook ontwikkeld voor oudere CarPlay-radio’s met slechts 2 GB werkgeheugen. Onze lichte, native software tekent de auto één keer en hergebruikt dat beeld terwijl de wielen en de weg bewegen. Zo blijft er meer rekenkracht over voor de andere functies van de radio.', 'Downloadgrootte demo'),
  'demoTitle': 'Zo kan het dashboard van jouw occasions eruitzien.',
- 'demoBody': 'Denk aan een hatchback van tien jaar oud die je vaak verkoopt. Kies de lakkleur en vergelijk de dag- en nachtweergave. Een scherm dat bij de auto past, kan een hogere vraagprijs helpen onderbouwen, al op de foto’s in je advertentie.',
+ 'demoBody': ('Dit voorbeeld toont de optionele auto in 3D. Probeer de lakkleuren en vergelijk de dag- en '
+     'nachtweergave. Het basisdashboard toont het merklogo en de modelnaam.'),
  'layouts': ['Licht', 'Breed', 'Donker', 'Rit', 'Bediening', 'Showroom'],
  'layout': 'Weergave',
  'note': 'Ontwerpvoorbeelden in een geïllustreerd interieur. De demo is Engelstalig en gebruikt gesimuleerde ritgegevens.',
@@ -314,24 +442,40 @@ nl = {
  'stepsTitle': 'Van de eerste auto tot een hele serie.',
  'faq': 'Vragen van autobedrijven',
  'questions': [('Wat koop ik precies?',
-                'Dashboardsoftware op maat voor je autobedrijf. We leggen het ontwerp, de '
-                'ondersteunde apparatuur, het aantal installaties, de licentie en de begeleiding vast '
-                'in een offerte. Je regelt de schermen en de inbouw. Wij kunnen de voorinstallatie met '
-                'de leverancier in China afstemmen.'),
-               ('Werkt C1Drive met de radio’s die we al inbouwen?', 'We ontwikkelen software voor Chinese CarPlay-radio’s van uiteenlopende merken, met verschillende schermformaten en softwareversies. Stuur ons een foto of het modelnummer van de radio en we controleren het voor je.'),
-               ('Voor welke modellen is maatwerk mogelijk?', 'Stuur ons de merken, modellen en bouwjaren die je het vaakst verkoopt. We laten zien hoe het dashboard er in die auto’s uit kan zien en maken een offerte voor de gekozen modellen.'),
-               ('Kunnen jullie het instructieboekje van elke auto verwerken?', 'Ja. We kiezen het juiste boekje voor het model, het bouwjaar en de motor. Bij een hoge koelvloeistoftemperatuur kan de koper op de waarde tikken voor het advies van de fabrikant en het juiste paginanummer. Voor de installatie controleren we welke gegevens de auto via een geschikte adapter kan doorgeven.'),
-               ('Heeft de koper internet nodig?', 'Nee. Het dashboard werkt zonder internet, gps of diagnoseadapter. In de showroom kun je de auto stilstaand tonen of de weg eronder laten bewegen, zonder fictieve meetwaarden te laten zien.'),
-               ('Mag ik de demo meeverkopen met een auto?',
-                'De demo is gratis. Je autobedrijf mag de voorbeeldsoftware gebruiken voor een interne '
-                'technische audit. Verkoop zonder schriftelijke toestemming is in strijd met de '
-                'licentie, ook als je de software meelevert met een auto of autoradio.')],
- 'cta': 'Met welke auto beginnen we?',
- 'ctaBody': 'Welk model verkoop je het vaakst? Vertel ons welke radio je inbouwt en wat je wilt dat de koper bij het aanzetten ziet. In onze offerte lees je wat we ontwikkelen en wat het kost.',
+      'Met de licenties voor één of vijf auto’s mag je de bestaande software in de afgesproken auto’s '
+      'meeverkopen. Je krijgt een jaar ondersteuning. Bij maatwerk word je ook eigenaar van de geleverde '
+      'broncode. We kunnen de voorinstallatie met je leverancier in China regelen.'),
+     ('Werkt C1Drive met de radio’s die we al inbouwen?',
+      'We ontwikkelen software voor Chinese CarPlay-radio’s van uiteenlopende merken, met verschillende '
+      'schermformaten en softwareversies. Stuur ons een foto of het modelnummer van de radio en we controleren '
+      'het voor je.'),
+     ('Voor welke modellen is maatwerk mogelijk?',
+      'Stuur ons een lijst met merken, modellen en bouwjaren. We geven aan welke auto’s onder de '
+      'standaardprijzen vallen. Voor een nieuw 3D-model, integratie van de handleiding of extra ontwikkelwerk '
+      'krijg je vooraf een aparte offerte.'),
+     ('Wanneer betaal ik ontwikkelkosten?',
+      'Voor bestaande 3D-modellen en geïntegreerde handboeken betaal je alleen de toeslag per auto. Nieuw werk '
+      'offreren we vooraf. Voor vijf identieke auto’s met diagnose betaal je €230 aan licenties plus eventueel '
+      'eenmalige ontwikkelkosten.'),
+     ('Kunnen jullie het instructieboekje van elke auto verwerken?',
+      'Ja. We kiezen het juiste boekje voor het model, het bouwjaar en de motor. Bij een hoge '
+      'koelvloeistoftemperatuur kan de koper op de waarde tikken voor het advies van de fabrikant en het '
+      'juiste paginanummer. Voor de installatie controleren we welke gegevens de auto via een geschikte '
+      'adapter kan doorgeven.'),
+     ('Heeft de koper internet nodig?',
+      'Nee. Het dashboard werkt zonder internet, gps of diagnoseadapter. In de showroom kun je de auto '
+      'stilstaand tonen of de weg eronder laten bewegen, zonder fictieve meetwaarden te laten zien.'),
+     ('Mag ik de demo meeverkopen met een auto?',
+      'De demo is gratis. Je autobedrijf mag de voorbeeldsoftware gebruiken voor een interne technische audit. '
+      'Verkoop zonder schriftelijke toestemming is in strijd met de licentie, ook als je de software meelevert '
+      'met een auto of autoradio.')],
+ 'cta': 'Welke auto mogen we controleren?',
+ 'ctaBody': ('Stuur de gegevens van één auto of een korte voorraadlijst. We bevestigen de beschikbare ontwerpen, '
+     'functies en prijs voordat je bestelt.'),
  'fields': ['Autobedrijf',
-            'Auto of aantal toestellen',
-            'Type autoradio of leverancier',
-            'Wat wil je laten aanpassen?'],
+     'Merk, model en bouwjaar',
+     'Type radio of leverancier, indien bekend',
+     'Andere auto’s of wensen (optioneel)'],
  'hint': 'Voeg eventueel foto’s toe in je mailapp.',
  'send': 'Open conceptmail',
  'email': 'Stuur een e-mail',
@@ -343,13 +487,15 @@ nl = {
  'copy': 'E-mailadres kopiëren',
  'copied': 'Gekopieerd',
  'services': [('Softwareontwikkeling op maat',
-               'Stuur ons een foto van het dashboard en het typenummer van de CarPlay-radio die je inbouwt. Onze ontwerpers maken een 3D-model van de auto. Onze ontwikkelaars bouwen de schermen en functies die je kiest en testen ze op je radio.',
-               'Offerte voor software'),
-              ('Voorinstallatie in China',
-               'Bestel je meerdere toestellen? We regelen met Chinese leveranciers dat je goedgekeurde '
-               'software er vóór verzending op staat. Keur eerst een proefmodel goed, zodat je monteurs '
-               'de hele partij met dezelfde instellingen ontvangen.',
-               'Bespreek je bestelling')],
+      'Kies je huisstijl, een nieuw 3D-model of functies die passen bij je voorraad. We kunnen ook een '
+      'volledig nieuw dashboard ontwikkelen. Stuur een foto van het dashboard en het type radio voor een '
+      'schriftelijke offerte.',
+      'Offerte voor software'),
+     ('Voorinstallatie in China',
+      'Bestel je meerdere toestellen? We regelen met Chinese leveranciers dat je goedgekeurde software er vóór '
+      'verzending op staat. Keur eerst een proefmodel goed, zodat je monteurs de hele partij met dezelfde '
+      'instellingen ontvangen.',
+      'Bespreek je bestelling')],
  'team': 'We kennen de Chinese autoradiomarkt, van firmwareverschillen tot installatie in de fabriek. Ons team in China bestaat uit softwareontwikkelaars en professionele 3D-modelleurs. De '
          'modelleurs hebben samen 20 jaar ervaring.',
  'keep': 'Ontwikkeld voor de radio’s die je al inbouwt.',
@@ -366,51 +512,65 @@ nl = {
  'data': 'Bekijk de cijfers',
  'study': 'De cijfers gaan over het wagenpark. Ze meten geen verkopen of prijsstijgingen.',
  'calc': 'Marge berekenen',
- 'calcTitle': 'Wat kan het per auto opleveren?',
- 'calcBody': 'Vul de verwachte meerprijs en kosten per auto in. Verdeel de pakketprijs over het '
-             'verwachte aantal verkopen en tel eventuele extra montagekosten erbij op.',
- 'inputs': ['Verkochte auto’s met upgrade per maand',
-            'Meerprijs per auto (€)',
-            'Extra kosten per auto (€)'],
- 'money': ['Extra marge per maand', 'Extra omzet', 'Extra kosten', 'Per auto'],
- 'disclaimer': 'Rekenvoorbeeld met bedragen exclusief btw. De marge is vóór vaste kosten en '
-               'belastingen. De werkelijke verkoopprijs hangt af van je markt.',
+ 'calcTitle': 'Wanneer verdien je de kosten terug?',
+ 'calcBody': ('Vergelijk de extra verkoopopbrengst met je kosten. Bouw je toch al een radio in? Vul dan alleen de extra '
+     'kosten voor de software in.'),
+ 'inputs': ['Auto’s in deze bestelling',
+     'Meerprijs per auto (€)',
+     'Radio per auto (€)',
+     'Inbouw en overige kosten per auto (€)'],
+ 'money': ['Geschatte extra marge op deze bestelling',
+     'Extra omzet',
+     'Totale extra kosten',
+     'Per auto',
+     'Software in de kosten',
+     'Kostendekkende meerprijs per auto',
+     'Auto in 3D per voertuig',
+     'Diagnose en handboek per voertuig',
+     'Eenmalige ontwikkelkosten (€)',
+     'Vul 0 in voor bestaande integraties. Vul voor nieuwe modellen of handboeken het totaalbedrag van de '
+     'offerte in.',
+     'Basis met 3D, diagnose en handboek',
+     'Controleer deze auto’s'],
+ 'disclaimer': ('Rekenvoorbeeld exclusief btw, vaste lasten en belasting. We rekenen eerst met pakketten van vijf en '
+     'daarna met losse licenties. Maatwerk valt hierbuiten. Een hogere verkoopprijs is niet gegarandeerd.'),
  'reset': 'Herstel voorbeeld',
  'choice': 'Dienst',
- 'options': ['Help me kiezen',
-             'Software op maat',
-             'Voorinstallatie bij leverancier',
-             'Dealer',
-             'Dealer Plus',
-             'Volledig op maat',
-             'Winstdeling'],
+ 'options': ['Gratis compatibiliteitscheck',
+     'Software op maat',
+     'Voorinstallatie bij leverancier',
+     'Basisdashboard',
+     'Basis met 3D',
+     'Basis met diagnose en handboek',
+     'Winstdeling'],
  'pricing': 'Prijzen',
- 'see': 'Bekijk prijzen',
- 'plansTitle': 'Wat wil je laten ontwikkelen?',
- 'included': 'Bij elk pakket word je eigenaar van de geleverde broncode en krijg je één jaar '
-             'ondersteuning.',
- 'plans': [('Dealer',
-            '€ 1.470',
-            'We passen onze bestaande software aan voor vijf automodellen naar keuze.',
-            ['C1Drive-dashboard op maat',
-             'Vijf automodellen naar keuze, op maat gemaakt in 3D',
-             'Je bedrijfsnaam en logo'],
-            'Kies vijf modellen'),
-           ('Dealer Plus',
-            '€ 2.770',
-            'We stemmen C1Drive af op je hele voorraad en ontwikkelen extra functies op aanvraag.',
-            ['Onbeperkt automodellen op maat',
-             'Je bedrijfsnaam en logo',
-             'Vraag elke technisch haalbare functie aan. We rekenen extra uren tegen kostprijs en '
-             'starten pas na je akkoord op de offerte. Een kleine functie kost meestal enkele '
-             'tientallen euro’s.'],
-            'Bespreek functies'),
-           ('Volledig op maat',
-            'Op aanvraag',
-            'We bouwen de software voor je autoradio vanaf de basis op.',
-            ['Jij bepaalt het ontwerp, de functies en de hardware',
-             'We spreken samen de omvang, planning en prijs af'],
-            'Offerte aanvragen')],
+ 'see': 'Prijzen vanaf €19',
+ 'plansTitle': 'Begin met één auto.',
+ 'included': ('Stuur het model, bouwjaar en type radio. We controleren gratis wat er werkt voordat je bestelt. De '
+     'prijzen gelden voor software, exclusief btw, apparatuur en inbouw. Geen abonnement. Kies één van de '
+     'extra functies of allebei.'),
+ 'plans': [('Basisdashboard',
+      '€19',
+      'Per auto · één ondersteund model',
+      ['Logo van het automerk en modelnaam',
+       'Klok, mediabediening, snelkoppelingen en lichte of donkere weergave',
+       'Vijf licenties voor €80. Combineer ondersteunde merken en modellen voor €16 per auto.'],
+      'Controleer één auto'),
+     ('Auto in 3D',
+      '+€20',
+      'Optioneel per auto · €39 inclusief basis',
+      ['Bijpassende auto uit onze bestaande 3D-collectie',
+       'Kies de lakkleur en draai de auto op het scherm',
+       'Nieuw 3D-model nodig? We offreren het ontwerp apart.'],
+      'Controleer het 3D-model'),
+     ('Diagnose en handboek',
+      '+€30',
+      'Optioneel per auto · €49 inclusief basis',
+      ['Ondersteunde OBD2-waarden, grafieken en foutcodes',
+       'Offline uitleg uit het instructieboekje van de auto',
+       'Nieuwe integratie vanaf €190 per combinatie van model, bouwjaar en motor. Je betaalt dit maar één '
+       'keer.'],
+      'Controleer de integratie')],
  'audit': 'De demo is gratis. Je autobedrijf mag de voorbeeldsoftware gebruiken voor een interne '
           'technische audit. Verkoop zonder schriftelijke toestemming is in strijd met de licentie, ook '
           'als je de software meelevert met een auto of autoradio.',

@@ -84,6 +84,7 @@ with sync_playwright() as pw:
             if w in [390,1440]:
                 page.locator('.services img').last.scroll_into_view_if_needed()
                 for img in page.locator('.services img').all(): img.evaluate('el=>el.decode()')
+                page.locator('#margin').screenshot(path=f'/tmp/margin-{lang}-{w}.jpg')
                 page.locator('#pricing').screenshot(path=f'/tmp/pricing-{lang}-{w}.jpg')
                 page.screenshot(full_page=True,path=f'/tmp/long-{lang}-{w}.jpg',quality=84)
                 page.evaluate('window.scrollTo(0,0)')
@@ -127,28 +128,46 @@ with sync_playwright() as pw:
         page.keyboard.press('Escape')
         page.locator('.services img').last.scroll_into_view_if_needed()
         page.locator('.services img').last.evaluate('img=>img.decode()')
-        inputs=page.locator('.inputs input')
-        assert inputs.last.input_value()=='50'
-        assert page.locator('output').inner_text()==page.evaluate('currency.format(2000)')
+        inputs=page.locator('.inputs input[type=number]')
+        extras=page.locator('.extras input')
+        assert inputs.nth(2).input_value()=='50'
+        assert page.locator('output').inner_text()==page.evaluate('currency.format(6)')
+        assert page.locator('#breakEven').inner_text()==page.evaluate('perCar.format(89)')
         assert page.locator('.plans article').count()==3
-        for n,price,cost in [(10,250,50),(2,40,90),(0,10,10),(8,200,200)]:
-            for i,val in enumerate([n,price,cost]): inputs.nth(i).fill(str(val))
-            expected=page.evaluate("amount=>currency.format(amount)",n*(price-cost))
-            assert page.locator('output').inner_text()==expected
-        inputs.first.fill('-1')
-        assert page.locator('output').inner_text()=='—'
+        for n,base in [(1,19),(4,76),(5,80),(6,99),(10,160),(13,217)]:
+            inputs.first.fill(str(n))
+            assert page.locator('#licenceCost').inner_text()==page.evaluate("amount=>currency.format(amount)",base)
+        for n,price,radio,fitting,setup,licenses in [(5,95,50,20,190,80),(2,40,90,10,0,38),(1,19,0,0,0,19),(6,200,0,0,0,99)]:
+            for i,val in enumerate([n,price,radio,fitting,setup]): inputs.nth(i).fill(str(val))
+            expected=n*(price-radio-fitting)-setup-licenses
+            assert page.locator('output').inner_text()==page.evaluate("amount=>currency.format(amount)",expected)
+            assert page.locator('.summary.loss').count()==int(expected<0)
+        for val in ['-1','0','1.5','']:
+            inputs.first.fill(val)
+            assert page.locator('output').inner_text()=='—'
         page.click('#reset')
-        assert inputs.first.input_value()=='10' and inputs.last.input_value()=='50'
+        assert inputs.first.input_value()=='1' and inputs.last.input_value()=='0'
         prices=page.locator('.plans article > strong').all_text_contents()
-        assert [''.join(filter(str.isdigit, price)) for price in prices]==['1470','2770',''],prices
-        for i,link in enumerate(page.locator('.offer').all()):
+        assert [''.join(filter(str.isdigit, price)) for price in prices]==['19','20','30'],prices
+        for a,b,choice,total in [(False,False,3,19),(True,False,4,39),(False,True,5,49),(True,True,7,69)]:
+            extras.nth(0).set_checked(a)
+            extras.nth(1).set_checked(b)
+            assert page.locator('#licenceCost').inner_text()==page.evaluate('amount=>currency.format(amount)',total)
+            page.click('#checkOrder')
+            assert page.locator('select').evaluate('el=>el.selectedIndex')==choice
+        inputs.first.fill('5')
+        inputs.last.fill('190')
+        assert page.locator('#licenceCost').inner_text()==page.evaluate('currency.format(520)')
+        page.click('#reset')
+        assert not extras.first.is_checked() and not extras.last.is_checked()
+        for link in page.locator('.offer').all():
             link.click()
-            assert page.locator('select').evaluate('el=>el.selectedIndex')==i+1
+            assert page.locator('select').evaluate('el=>el.selectedIndex')==int(link.get_attribute('data-option'))
         assert '✓' not in page.evaluate('enquiryBody()')
         page.click('.bundleLink')
         assert page.is_checked('#website')
         for i in [3,4,5]:
-            page.locator('.offer').nth(i-1).click()
+            page.locator(f'.offer[data-option="{i}"]').click()
             assert page.locator('select').evaluate('el=>el.selectedIndex')==i
             assert page.locator('.bundleField span').inner_text() in page.evaluate('enquiryBody()')
         page.uncheck('#website')

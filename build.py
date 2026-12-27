@@ -47,9 +47,11 @@ def page(lang,t):
         display=str(pct) if lang=='en' else str(pct).replace('.',',')
         market+=f'<div class="country"><strong>{country}</strong><b>{display}%</b></div><div class="track"><div style="width:{pct}%"></div></div>'
     inputs=''.join(f'<label>{label}<input type="number" step="1" inputmode="numeric" min="0" max="{maximum}" value="{default}" required></label>'
-                   for label,maximum,default in zip(t['inputs'],[10000,100000,100000],[10,250,50]))
+                   for label,maximum,default in zip(t['inputs'],[10000,100000,100000,100000],[1,95,50,20]))
+    inputs=inputs.replace('min="0"','min="1"',1)
+    extras=''.join(f'<label><input type="checkbox" value="{fee}"><span>{label}</span><b>+€{fee}</b></label>' for label,fee in zip(t['money'][6:8],[20,30]))
     bars=''.join(f'<div class="country"><span>{name}</span><b></b></div><div class="track"><div></div></div>' for name in t['money'][1:3])
-    options=''.join(f'<option>{o}</option>' for o in t['options'])
+    options=''.join(f'<option>{o}</option>' for o in t['options']+[t['money'][10]])
     line1,line2=t['headline'].split('<br>')
     faq=''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in t['questions'])
     fields=''.join(f'<label>{label}<input name="field{i}" maxlength="80" {"required" if i<2 else ""} autocomplete="{"organization" if i==0 else "off"}"></label>' for i,label in enumerate(t['fields'][:3]))
@@ -59,7 +61,7 @@ def page(lang,t):
 <title>C1Drive — {t['title']}</title><meta name="description" content="{escape(t['body'])}">
 <meta name="theme-color" content="#0b0e11"><link rel="icon" href="assets/mark.svg">{alternatives}
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=studio5"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-studio5"></script></head>
+<link rel="stylesheet" href="site.css?v=dealer6"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-dealer6"></script></head>
 <body id="top">
 <header><div class="wrap bar">{logo}<nav id="nav">{nav}</nav>
 <div class="tools"><details id="lang"><summary aria-label="{t['language']}">{icon('globe')}{lang.upper()}{icon('down')}</summary><div>{links}</div></details>
@@ -88,6 +90,10 @@ def page(lang,t):
 <figcaption><span>{t['note']}</span><button class="zoom" aria-label="{t['full']}">{icon('expand')}</button></figcaption></figure><p class="audit">{t['audit']} <a href="https://github.com/kallesi/c1drive">{t['sample']} ↗</a></p>
 <aside id="performance"><div><h3>{t['performance'][0]}</h3><p>{t['performance'][1]}</p></div>
 <div class="downloadSize"><strong>≈ 2 MB</strong><span>{t['performance'][2]}</span></div></aside></section>
+<section id="pricing" class="wrap block"><div class="eyebrow">{t['pricing']}</div>
+<h2>{t['plansTitle']}</h2><p>{t['included']}</p><div class="plans">{plans}</div>
+<a class="btn outline estimate" href="#margin">{t['calc']}{icon('arrow')}</a>
+<a class="offer commission" href="#contact" data-option="6">{t['commission']}{icon('arrow')}</a></section>
 <section id="diagnostics" class="wrap block">
 <div class="obdCopy"><div class="eyebrow">{obdTag}</div><h2>{obdTitle}</h2><p>{obdBody}</p>
 <div class="obdTabs" role="group" aria-label="{obdTag}">{diagnostics}</div>
@@ -104,17 +110,20 @@ def page(lang,t):
 </article>
 <div class="compat"><div>{icon('screen')}<h3>{t['keep']}</h3></div><p>{t['keepBody']}</p></div>
 </div></section>
-<section id="pricing" class="wrap block"><div class="eyebrow">{t['pricing']}</div>
-<h2>{t['plansTitle']}</h2><p>{t['included']} {t['bundle'][4]}</p><div class="plans">{plans}</div>
-<a class="offer commission" href="#contact" data-option="6">{t['commission']}{icon('arrow')}</a></section>
 <section class="wrap block market"><div><div class="eyebrow">{t['market']}</div><h2>{t['marketTitle']}</h2><p>{t['marketBody']}</p></div>
 <figure><h3>{t['share']} · 2025</h3>{market}
 <figcaption><span>{t['study']}<br>{t['source']} · <a href="https://doi.org/10.2908/ROAD_EQS_CARAGE">Eurostat</a> · <a href="https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/road_eqs_carage?lang=en&amp;geo=FI&amp;geo=NL&amp;time=2025">{t['data']}</a></span></figcaption></figure></section>
 <section id="margin"><div class="wrap block calculator">
 <div><div class="eyebrow">{t['calc']}</div><h2>{t['calcTitle']}</h2><p>{t['calcBody']}</p>
-<div class="inputs">{inputs}</div><button id="reset">{t['reset']} ↺</button></div>
+<div class="inputs">{inputs}
+<div class="extras">{extras}</div>
+<label>{t['money'][8]}<input id="setup" type="number" step="1" inputmode="numeric" min="0" max="1000000" value="0" required></label>
+<small>{t['money'][9]}</small></div><button id="reset">{t['reset']} ↺</button></div>
 <div class="summary"><h3>{t['money'][0]}</h3><output aria-live="polite"></output><div class="each">{t['money'][3]} <strong></strong></div>
-<div class="bars">{bars}</div><p>{t['disclaimer']}</p><a class="btn" href="#contact">{t['quote']}{icon('up')}</a></div>
+<div class="bars">{bars}</div>
+<div class="costLine">{t['money'][4]}<strong id="licenceCost"></strong></div>
+<div class="costLine">{t['money'][5]}<strong id="breakEven"></strong></div>
+<p>{t['disclaimer']}</p><a class="btn" id="checkOrder" href="#contact">{t['money'][11]}{icon('up')}</a></div>
 </div></section>
 <section id="faq" class="wrap block faq"><h2>{t['faq']}</h2><div>{faq}</div></section>
 <section id="contact"><div class="wrap block contact"><div><div class="eyebrow">{t['contact']}</div><h2>{t['cta']}</h2><p>{t['ctaBody']}</p><p class="team">{t['team']}</p><div class="address"><a href="mailto:{email}" id="mail">{email}</a><button type="button" id="copy" aria-label="{t['copy']}" data-done="{t['copied']}">{icon('copy')}</button></div></div>

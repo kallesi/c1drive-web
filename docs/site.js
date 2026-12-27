@@ -135,19 +135,29 @@ all('.offer').forEach(link=>link.onclick=()=>{
   form.elements.service.selectedIndex=Number(link.dataset.option)
 })
 
-const numbers=all('.inputs input')
+const numbers=all('.inputs input[type=number]')
+const extras=all('.extras input')
+const perCar=new Intl.NumberFormat({en:'en-IE',fi:'fi-FI',nl:'nl-NL'}[document.documentElement.lang],{
+  style:'currency',currency:'EUR',minimumFractionDigits:2
+})
 const currency=new Intl.NumberFormat({en:'en-IE',fi:'fi-FI',nl:'nl-NL'}[document.documentElement.lang],{
   style:'currency',currency:'EUR',maximumFractionDigits:0
 })
 function calculate(){
   const valid=numbers.every(el=>el.validity.valid)
-  const [cars,price,cost]=numbers.map(el=>el.valueAsNumber)
-  const delta=price-cost
+  const [cars,price,radio,fitting,setup]=numbers.map(el=>el.valueAsNumber)
+  const base=Math.floor(cars/5)*80+(cars%5)*19
+  const addOns=extras.reduce((total,box)=>total+(box.checked?Number(box.value):0),0)
+  const software=base+cars*addOns+setup
+  const cost=cars*(radio+fitting)+software
+  const contribution=cars*price-cost
   const euros=n=>valid?currency.format(n):'—'
-  $('output').textContent=euros(cars*delta)
-  $('.each strong').textContent=euros(delta)
-  $('.summary').classList.toggle('loss',valid && delta<0 && cars>0)
-  const values=[cars*price,cars*cost]
+  $('output').textContent=euros(contribution)
+  $('.each strong').textContent=valid?perCar.format(contribution/cars):'—'
+  $('#licenceCost').textContent=euros(software)
+  $('#breakEven').textContent=valid?perCar.format(Math.ceil(cost*100/cars)/100):'—'
+  $('.summary').classList.toggle('loss',valid && contribution<0)
+  const values=[cars*price,cost]
   const scale=Math.max(...values,1)
   all('.bars .track div').forEach((bar,i)=>{
     bar.style.width=valid?(100*values[i]/scale)+'%':'0%'
@@ -155,7 +165,14 @@ function calculate(){
   })
 }
 numbers.forEach(input=>input.oninput=calculate)
+extras.forEach(box=>box.onchange=calculate)
+$('#checkOrder').onclick=e=>{
+  const invalid=numbers.find(n=>!n.validity.valid)
+  if(invalid){ e.preventDefault(); invalid.reportValidity(); return }
+  form.elements.service.selectedIndex=[3,4,5,7][Number(extras[0].checked)+2*Number(extras[1].checked)]
+}
 $('#reset').onclick=()=>{
+  extras.forEach(box=>box.checked=false)
   numbers.forEach(n=>n.value=n.defaultValue)
   calculate()
 }
