@@ -140,6 +140,7 @@ with sync_playwright() as pw:
         assert page.locator('#breakEven').inner_text()==page.evaluate('perCar.format(89)')
         features=page.locator('.feature input')
         assert features.count()==2
+        page.fill('#stockCar','Test model 2016')
         for n,base in [(1,19),(5,80)]:
             assert page.locator(f'.batch button[data-cars="{n}"]').text_content().strip().startswith({"en":["One car","Five cars"],"fi":["Yksi auto","Viisi autoa"],"nl":["Eén auto","Vijf auto’s"]}[lang][int(n)==5])
             page.click(f'.batch button[data-cars="{n}"]')
@@ -161,6 +162,9 @@ with sync_playwright() as pw:
                 page.click('#requestPackage')
                 assert page.locator('select').evaluate('el=>el.selectedIndex')==[3,4,5,7][index]
                 assert page.locator('input[name=cars]').input_value()==str(n)
+                assert page.locator('[data-tip]:visible').get_attribute('data-tip')==str(index)
+                assert page.locator('#artwork').is_visible()==bool(index&1)
+                assert 'Test model 2016' in page.evaluate('enquiryBody()')
                 assert price in page.evaluate('enquiryBody()')
                 assert page.locator('#packageName').inner_text() in page.evaluate('enquiryBody()')
         page.click('.batch button[data-cars="1"]')
@@ -221,6 +225,7 @@ with sync_playwright() as pw:
         assert page.locator('.faq p').first.is_visible()
         page.fill('input[name=field0]','Auto & Co')
         page.fill('input[name=field1]','City car')
+        assert page.locator('#stockCar').input_value()=='City car'
         assert page.locator('form').evaluate('f=>f.checkValidity()')
         assert page.locator('#mail').get_attribute('href')=='mailto:kalle.t.sipila@outlook.com'
         page.click('#lang summary')

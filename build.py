@@ -36,6 +36,7 @@ def page(lang,t):
     <div><h3>{title}</h3><p>{body}</p><a class="offer" href="#contact" data-option="{i+1}">{cta}{icon('arrow')}</a></div></article>"""
     for i,((title,body,cta),picture) in enumerate(zip(t['services'],['city-car','supplier'])))
     ui=t['builder']
+    tips=''.join(f'<p data-tip="{i}" {"hidden" if i else ""}>{text}</p>' for i,text in enumerate(t['pitch'][1:5]))
     basic,car,diagnosticsPlan=t['plans']
     pack=t['pack']
     addons=''.join(f"""<label class="feature"><input type="checkbox" value="{fee}"><span><b>{label}</b><small>{plan[3][0]}. {plan[3][1]}.</small></span><strong>{plan[1]}</strong></label>"""
@@ -61,7 +62,7 @@ def page(lang,t):
 <title>C1Drive — {t['title']}</title><meta name="description" content="{escape(t['body'])}">
 <meta name="theme-color" content="#0b0e11"><link rel="icon" href="assets/mark.svg">{alternatives}
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=dealer8"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-dealer8"></script></head>
+<link rel="stylesheet" href="site.css?v=dealer9"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-dealer9"></script></head>
 <body id="top">
 <header><div class="wrap bar">{logo}<nav id="nav">{nav}</nav>
 <div class="tools"><details id="lang"><summary aria-label="{t['language']}">{icon('globe')}{lang.upper()}{icon('down')}</summary><div>{links}</div></details>
@@ -99,6 +100,7 @@ def page(lang,t):
 <div class="baseLine"><div><b>{basic[0]}</b><span>{ui[2]}</span></div><strong id="baseFee">{basic[1]}</strong></div>
 <p class="baseInfo">{basic[3][0]}. {basic[3][1]}. {basic[3][2]}</p>
 <div class="features">{addons}</div>
+<div class="driveTip"><b>{t['pitch'][0]}</b>{tips}</div>
 </div>
 <div class="proposal">
 <button class="packageImage" aria-label="{t['expand']}"><img width="1024" height="600" src="assets/package-basic.webp?v={release}" alt="{basic[0]}">{icon('expand')}</button>
@@ -108,11 +110,13 @@ def page(lang,t):
 <div><small>{ui[6]}</small><strong id="packagePrice"></strong></div>
 </div>
 <div id="unitPrice" data-unit="{ui[7]}" data-saving="{pack[3]} {ui[9]}"></div>
+<label class="firstCar">{t['pitch'][5]}<input id="stockCar" maxlength="80" placeholder="{t['fields'][1]}" autocomplete="off"></label>
 <a class="btn" href="#contact" id="requestPackage">{ui[10]}{icon('arrow')}</a>
-<small>{ui[11]}</small>
+<small class="assurance">{t['pitch'][6]}</small>
+<small id="artwork" hidden>{ui[11]}</small>
 </div>
 </div>
-<div class="stockDeal"><div><h3>{pack[0]} · {pack[1]}</h3><p>{pack[4]}</p></div><a class="offer" href="#contact" data-option="3" data-count="5">{pack[5]}{icon('arrow')}</a></div>
+<div class="stockDeal"><div><h3>{pack[0]} · {pack[1]} ({pack[2]})</h3><p>{pack[4]}</p></div><a class="offer" href="#contact" data-option="3" data-count="5">{pack[5]}{icon('arrow')}</a></div>
 <a class="btn outline estimate" href="#margin">{ui[17]}{icon('arrow')}</a>
 <a class="offer commission" href="#contact" data-option="6">{t['commission']}{icon('arrow')}</a></section>
 <section id="diagnostics" class="wrap block">

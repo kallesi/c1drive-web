@@ -403,3 +403,10 @@ form .bundleField{display:flex;align-items:center;gap:12px;cursor:pointer;min-he
 .scenarios span{grid-column:1/-1;color:#c8cfd5}
 .scenarios button{border:1px solid #ffffff36;border-radius:12px;padding:12px 4px;min-height:46px;color:white;font-weight:650}
 .scenarios button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#101920}
+.driveTip{margin:22px 4px 0;padding:4px 0 4px 16px;border-left:4px solid var(--accent);font-size:16px}
+.driveTip p{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--mute)}
+.driveTip [hidden],#artwork[hidden]{display:none}
+.firstCar{display:block;font-size:14px;font-weight:650;margin-bottom:12px}
+.firstCar input{display:block;width:100%;margin-top:7px;padding:12px 14px;font-size:16px;font-weight:450;color:white;background:#202a32;border:1px solid #52616b;border-radius:12px}
+.firstCar input::placeholder{color:#c0cbd2}
+.proposal .assurance{text-align:center;color:#e3eaf0}

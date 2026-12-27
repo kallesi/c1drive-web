@@ -215,6 +215,10 @@ carCount.oninput=service.onchange=updateEnquiry
 all('[data-option]').forEach(link=>link.onclick=()=>selectOrder(Number(link.dataset.option),link.dataset.count))
 $('.tools .small').onclick=()=>selectOrder(0,1)
 $('.packageImage').onclick=()=>expandPreview(packagePreview)
+const stockCar=$('#stockCar')
+const enquiryCar=form.elements.field1
+stockCar.oninput=()=>enquiryCar.value=stockCar.value
+enquiryCar.oninput=()=>stockCar.value=enquiryCar.value
 let batch=1
 function configure(){
   const index=selectedIndex(toggles)
@@ -227,6 +231,8 @@ function configure(){
   toggles.forEach(box=>box.closest('label').querySelector('strong').textContent='+'+currency.format(batch*Number(box.value)))
   present(packagePreview,previewURL('package-'+files[index]))
   packagePreview.alt=name
+  all('[data-tip]').forEach((tip,i)=>tip.hidden=i!==index)
+  $('#artwork').hidden=!toggles[0].checked
   selectOrder(planChoices[index],batch)
   numbers[0].value=batch
   extras.forEach((box,i)=>box.checked=toggles[i].checked)

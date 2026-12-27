@@ -1,5 +1,5 @@
 en = {
- 'builder': ['Build my package', 'Choose what buyers see.', 'Included', 'Show the car in 3D', 'Explain faults and warnings', 'Your package', 'Software total', 'per car', 'Save', 'vs single licences', 'Request a free fit check', 'We quote new 3D artwork separately if your car isn’t in our library.', 'One car', 'Five cars', 'Order size', 'Your selection', 'Dashboard preview · simulated data', 'Use this in the margin calculator', 'Check compatibility'],
+ 'builder': ['Build my first dash', 'Choose what buyers see.', 'Included', 'Show the car in 3D', 'Explain faults and warnings', 'Your package', 'Software total', 'per car', 'Save', 'vs single licences', 'Request a free fit check', 'We quote new 3D artwork separately if your car isn’t in our library.', 'One car', 'Five cars', 'Order size', 'Your selection', 'Dashboard preview · simulated data', 'Use this in the margin calculator', 'Check compatibility'],
  'trust': 'One car to start · No subscription · One year of support',
  'quantity': 'Number of cars',
  'pack': ('Five Basic licences',
@@ -37,8 +37,8 @@ en = {
  'language': 'Language',
  'tag': 'Custom software for used car dealers',
  'headline': 'Make older cars<br>feel newer.',
- 'body': ('Already fitting Chinese CarPlay radios? We design the dashboard to look like it came with the car. Start '
-     'with the brand logo and model name for €19, or choose the matching 3D car shown here for €39.'),
+ 'body': 'Pick one car on your lot. We build custom software for its Chinese CarPlay radio. For €19, buyers see the brand logo and model. For €39, they see the car itself in 3D, as shown here.',
+ 'pitch': ['What to show before the test drive', 'Hand the buyer the keys. When they turn on the radio, the screen shows the same badge and model they just saw outside.', 'Match the paint to the car on your lot. Let the buyer rotate it on the screen before they pull away.', 'Invite the buyer to tap the coolant temperature and see the advice from this car’s handbook.', 'Let the buyer rotate the car in 3D. Then tap a live reading to show how the car’s own handbook explains it.', 'Which car should we check?', 'Free compatibility check · No obligation to buy'],
  'tryit': 'Free demo',
  'quote': 'Get a quote',
  'paint': 'Car colour',
@@ -225,8 +225,8 @@ fi = {
  'language': 'Kieli',
  'tag': 'Ohjelmistokehitystä autoliikkeille',
  'headline': 'Vaihtoautoon<br>uuden auton ilme.',
- 'body': ('Asennatko kiinalaisia CarPlay-soittimia? Räätälöimme näytön auton tyyliin. Saat automerkin logon ja '
-     'mallinimen 19 eurolla. Kuvan kaltainen näkymä valmiilla 3D-mallilla maksaa 39 euroa.'),
+ 'body': 'Valitse yksi vaihtoauto. Räätälöimme sen kiinalaiseen CarPlay-soittimeen auton tyyliin sopivan ohjelmiston. Merkin logo ja mallinimi maksavat 19 €. Kuvan kaltainen 3D-näkymä maksaa 39 €.',
+ 'pitch': ['Näytä tämä ennen koeajoa', 'Anna ostajan käynnistää soitin. Näytöllä näkyvät heti auton oma merkki ja mallinimi.', 'Valitse auton väri ja anna ostajan pyörittää tuttua autoa näytöllä ennen koeajoa.', 'Anna ostajan napauttaa jäähdytysnesteen lämpötilaa. Näytölle avautuvat auton omat käyttöohjeet.', 'Anna ostajan pyörittää auton 3D-mallia. Näytä sitten, miten mittausarvosta pääsee suoraan auton käyttöohjeisiin.', 'Minkä auton sopivuuden tarkistamme?', 'Maksuton tarkistus · Ei ostopakkoa'],
  'tryit': 'Ilmainen demo',
  'quote': 'Pyydä tarjous',
  'paint': 'Auton väri',
@@ -382,7 +382,7 @@ fi = {
           'rikkoo lisenssiehtoja.',
  'sample': 'Tutustu esimerkkiohjelmistoon'}
 nl = {
- 'builder': ['Stel samen', 'Wat ziet je koper?', 'Inbegrepen', 'Toon de auto in 3D', 'Leg storingen en meldingen uit', 'Je pakket', 'Totaal software', 'per auto', 'Bespaar', 'vergeleken met losse licenties', 'Vraag de gratis check aan', 'Staat je auto niet in onze 3D-collectie? Dan krijg je vooraf een aparte offerte voor een nieuw 3D-model.', 'Eén auto', 'Vijf auto’s', 'Aantal', 'Je keuze', 'Voorbeeld · gesimuleerde gegevens', 'Bereken de marge voor dit pakket', 'Controleer de compatibiliteit'],
+ 'builder': ['Kies mijn uitvoering', 'Wat ziet je koper?', 'Inbegrepen', 'Toon de auto in 3D', 'Leg storingen en meldingen uit', 'Je pakket', 'Totaal software', 'per auto', 'Bespaar', 'vergeleken met losse licenties', 'Vraag de gratis check aan', 'Staat je auto niet in onze 3D-collectie? Dan krijg je vooraf een aparte offerte voor een nieuw 3D-model.', 'Eén auto', 'Vijf auto’s', 'Aantal', 'Je keuze', 'Voorbeeld · gesimuleerde gegevens', 'Bereken de marge voor dit pakket', 'Controleer de compatibiliteit'],
  'trust': 'Vanaf één auto · Geen abonnement · Eén jaar ondersteuning',
  'quantity': 'Aantal auto’s',
  'pack': ('Vijf basislicenties',
@@ -424,9 +424,8 @@ nl = {
  'language': 'Taal',
  'tag': 'Software op maat voor autodealers',
  'headline': 'Geef occasions<br>een nieuwe look.',
- 'body': ('Bouw je Chinese CarPlay-radio’s in? Wij ontwerpen een dashboard dat bij de auto past, alsof het zo uit '
-     'de fabriek komt. Het merklogo en de modelnaam kosten €19. Met een bestaand 3D-model zoals hier betaal je '
-     '€39.'),
+ 'body': 'Kies één occasion uit je voorraad. Wij maken software op maat voor de Chinese CarPlay-radio. Voor €19 ziet de koper het merklogo en model. Voor €39 staat de auto zelf in 3D op het scherm, zoals hier.',
+ 'pitch': ['Wat laat je zien bij de proefrit?', 'Laat de koper zelf de radio aanzetten. Het merklogo en de modelnaam passen meteen bij de auto.', 'Zet de auto in de juiste kleur op het scherm. Laat de koper het 3D-model draaien voordat je wegrijdt.', 'Laat de koper op de koelvloeistoftemperatuur tikken om het advies uit het instructieboekje te lezen.', 'Laat de koper eerst de auto in 3D draaien. Tik daarna op een meetwaarde om te laten zien wat het instructieboekje adviseert.', 'Welke auto wil je laten controleren?', 'Gratis controle · Geen aankoopverplichting'],
  'tryit': 'Gratis demo',
  'quote': 'Offerte aanvragen',
  'paint': 'Autokleur',
