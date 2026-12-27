@@ -25,7 +25,7 @@ const previewURL=(file,animated=false)=>
 // GitHub image decodes, and only if the visitor still has this view open.
 const snapshot=JSON.parse($('#media').textContent)
 const repository='https://raw.githubusercontent.com/kallesi/c1drive/'
-const previews=all('.shot,.obdScreen img,.packageImage img')
+const previews=all('.shot,.obdScreen img,.packageImage img,dialog img')
 const updates=new Map()
 function present(img,local){
   img.dataset.local=local
@@ -48,7 +48,7 @@ async function refreshMedia(){
       if(/^[a-f0-9]{64}$/.test(files[file]) && files[file]!==hash)
         updates.set(local,repository+revision+'/docs/screenshots/'+file)
     }
-    if(updates.size)previews.forEach(img=>present(img,img.dataset.local||img.getAttribute('src')))
+    if(updates.size)previews.filter(img=>img.hasAttribute("src")).forEach(img=>present(img,img.dataset.local||img.getAttribute('src')))
   }catch{ /* Local previews remain available offline. */ }
 }
 previews.forEach(img=>img.addEventListener('error',()=>{
@@ -57,10 +57,13 @@ previews.forEach(img=>img.addEventListener('error',()=>{
 refreshMedia()
 const heroDrive=$('#heroDrive')
 heroDrive.onclick=()=>$('.animation[data-file="drive"]').click()
+all('[data-scene]').forEach(button=>button.onclick=()=>$('.tab[data-file="'+button.dataset.scene+'"]').click())
 function show(){
   const tab=$('.tab[aria-pressed=true]')
   const paint=$('.paint[aria-pressed=true]')
   const layout=tab.dataset.file
+  choose('[data-scene]',$('[data-scene="'+layout+'"]'))
+  $('.hero').classList.toggle('night',layout==='native-home')
   $('.stage').style.setProperty('--finish',paint.style.getPropertyValue('--swatch'))
   const animated=tab.classList.contains('animation')
   const driving=layout==='drive'
@@ -95,13 +98,63 @@ all('.tab').forEach(t=>t.onclick=()=>{
   show()
 })
 const modal=$('dialog')
+const viewer=$('dialog img')
+const caption=$('#viewerCaption')
+const descriptions=JSON.parse(caption.dataset.captions)
+let slides=[],position=0
+function slide(step){
+  position=(position+step+slides.length)%slides.length
+  const {name,url,description}=slides[position]
+  caption.textContent=description||''
+  caption.hidden=!description
+  present(viewer,url)
+  viewer.alt=name
+  $('.viewerHead strong').textContent=name
+  all('.ticks i').forEach((tick,i)=>tick.classList.toggle('active',i===position))
+}
 function expandPreview(source){
-  const img=modal.querySelector('img')
-  present(img,source.dataset.local||source.getAttribute('src'))
-  img.alt=source.alt
+  // The gallery is independent so exploring never changes the dealer's configuration.
+  const dashboard=source.matches('.shot')
+  const controls=dashboard?all('.tab'):source.closest('.obdScreen')?all('.obdTabs button'):[]
+  const paint=$('.paint[aria-pressed=true]')
+  slides=controls.map((button,index)=>{
+    const file=button.dataset.screen||button.dataset.file
+    const painted=dashboard && ['light','native-home','wide'].includes(file)
+    const name=button.textContent.trim()+(painted?' · '+paint.title:'')
+    const asset=painted && paint!==$('.paint')?
+      ({light:'light-','native-home':'dark-',wide:''}[file]+paint.dataset.file):file
+    return {name,description:dashboard?descriptions[index]:button.dataset.help,url:previewURL(asset,button.classList.contains('animation'))}
+  })
+  position=Math.max(0,controls.findIndex(el=>el.getAttribute('aria-pressed')==='true'))
+  if(!slides.length)slides=[{name:source.alt,url:source.dataset.local||source.getAttribute('src')}]
+  $('.viewerNav').hidden=slides.length<2
+  $('.ticks').replaceChildren(...slides.map(()=>document.createElement('i')))
+  slide(0)
   modal.showModal()
 }
-all('.display,.monitor,.zoom').forEach(b=>b.onclick=()=>expandPreview($('.monitor img')))
+$('#prev').onclick=()=>slide(-1)
+$('#next').onclick=()=>slide(1)
+$('#dismiss').onclick=()=>modal.close()
+modal.onkeydown=e=>{
+  if(slides.length>1 && ['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault()
+    slide(e.key==='ArrowRight'?1:-1)
+  }
+}
+let origin
+viewer.onpointerdown=e=>{
+  if(!e.isPrimary){origin=null;return}
+  origin=[e.clientX,e.clientY]
+  viewer.setPointerCapture(e.pointerId)
+}
+viewer.onpointercancel=()=>origin=null
+viewer.onpointerup=e=>{
+  if(!origin || slides.length<2)return
+  const dx=e.clientX-origin[0],dy=e.clientY-origin[1]
+  origin=null
+  if(Math.abs(dx)>Math.max(36,Math.abs(dy)*1.5))slide(dx<0?1:-1)
+}
+all('.display,.monitor,.zoom,#enlargeCabin').forEach(b=>b.onclick=()=>expandPreview($('.monitor img')))
 all('.obdScreen,.obdZoom').forEach(b=>b.onclick=()=>expandPreview($('.obdScreen img')))
 all('.obdTabs button').forEach(b=>b.onclick=()=>{
   choose('.obdTabs button',b)
@@ -110,7 +163,7 @@ all('.obdTabs button').forEach(b=>b.onclick=()=>{
   screen.alt=b.textContent
   $('.obdHelp').textContent=b.dataset.help
 })
-modal.onclick=e=>{ if(e.target===modal || e.target.closest('button')) modal.close() }
+modal.onclick=e=>{ if(e.target===modal) modal.close() }
 const form=$('form')
 $('.bundleLink').onclick=()=>{ $('#website').checked=true }
 function enquiryBody(){
@@ -254,3 +307,9 @@ toggles.forEach(box=>box.onchange=configure)
 $('#requestPackage').onclick=()=>selectOrder(planChoices[selectedIndex(toggles)],batch)
 $('.estimate').onclick=configure
 configure()
+
+all('[data-variant]').forEach(link=>link.onclick=()=>{
+  toggles[0].checked=link.dataset.variant==='1'
+  toggles[1].checked=false
+  configure()
+})

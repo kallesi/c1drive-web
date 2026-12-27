@@ -10,6 +10,9 @@ languages={'en':('English',en),'fi':('Suomi',fi),'nl':('Nederlands',nl)}
 colors=['#438ce7','#de4d50','#dce0e7','#24262c','#2ca66b','#f39b42','#23babc','#ac83f2','#657189']
 files=['native-home','paint-red','paint-white','paint-black','paint-green','paint-orange','paint-teal','paint-violet','paint-slate']
 icons={
+'sun':'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
+'moon':'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',
+'badge':'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M3 12h5l4-4 4 4h5M12 8v13',
 'play':'M6 4l13 8-13 8z','check':'M4 12l5 5L20 6',
 'parcel':'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4',
 'cube':'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10',
@@ -58,6 +61,8 @@ def page(lang,t):
     extras=''.join(f'<label><input type="checkbox" value="{fee}"><span>{label}</span><b>+€{fee}</b></label>' for label,fee in zip(t['money'][6:8],[20,30]))
     bars=''.join(f'<div class="country"><span>{name}</span><b></b></div><div class="track"><div></div></div>' for name in t['money'][1:3])
     options=''.join(f'<option>{o}</option>' for o in t['options']+[t['money'][8]])
+    gallery=t['gallery']
+    variants=''.join(f'<a href="#pricing" data-variant="{i}">{icon(k)}<span>{gallery[i]}</span><b>{price}</b></a>' for i,(k,price) in enumerate(zip(['badge','cube'],['19 €','39 €'] if lang=='fi' else ['€19','€39'])))
     line1,line2=t['headline'].split('<br>')
     faq=''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in t['questions'])
     fields=''.join(f'<label>{label}<input name="field{i}" maxlength="80" {"required" if i==1 else ""} autocomplete="{"organization" if i==0 else "off"}"></label>' for i,label in enumerate(t['fields'][:3]))
@@ -67,7 +72,7 @@ def page(lang,t):
 <title>C1Drive — {t['title']}</title><meta name="description" content="{escape(t['body'])}">
 <meta name="theme-color" content="#0b0e11"><link rel="icon" href="assets/mark.svg">{alternatives}
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=studio10"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-studio10"></script></head>
+<link rel="stylesheet" href="site.css?v=studio11"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-studio11"></script></head>
 <body id="top">
 <header><div class="wrap bar">{logo}<nav id="nav">{nav}</nav>
 <div class="tools"><details id="lang"><summary aria-label="{t['language']}">{icon('globe')}{lang.upper()}{icon('down')}</summary><div>{links}</div></details>
@@ -75,12 +80,21 @@ def page(lang,t):
 <button id="menu" aria-label="{t['menu']}" aria-controls="nav" aria-expanded="false">{icon('menu')}</button></div></div></header>
 <main>
 <section class="hero">
+<svg class="lightTrail" aria-hidden="true" viewBox="0 0 1000 130" preserveAspectRatio="none">
+<defs><linearGradient id="tail"><stop stop-color="#75beff" stop-opacity=".2"/><stop offset=".26" stop-color="#80dee9"/><stop offset=".55" stop-color="#bbfb76"/><stop offset=".98" stop-color="#bbfb76" stop-opacity="0"/></linearGradient></defs>
+<g stroke="url(#tail)" fill="none">
+<path stroke-width="1.5" d="M-10 42C310 166 410 -10 1020 87"/>
+<path opacity=".6" stroke-width=".75" d="M-10 36C306 162 421 -11 1020 87M-10 68C300 173 401 -7 1020 87"/>
+<path opacity=".4" stroke-width=".7" d="M-10 9C370 161 399 -21 1020 87M-10 100C270 185 397 2 1020 87"/>
+<path stroke-width="12" opacity=".23" style="filter:blur(8px)" d="M-10 42C310 166 410 -10 1020 87"/>
+</g></svg>
 <div class="cabin"><img fetchpriority="high" src="assets/cabin.webp" width="1774" height="887" alt="">
+<div class="sceneTools"><div role="group" aria-label="{t['layout']}"><button data-scene="light" aria-pressed="true">{icon('sun')}{t['layouts'][0]}</button><button data-scene="native-home" aria-pressed="false">{icon('moon')}{t['layouts'][2]}</button></div><button id="enlargeCabin" aria-label="{t['expand']}">{icon('expand')}</button></div>
 <button class="display" aria-label="{t['expand']}"><img class="shot" fetchpriority="high" alt="C1Drive · {t['vehicle'][0]}" src="assets/light.webp?v={release}"></button>
 <div class="quick"><button id="heroDrive" aria-label="{t['motion'][1]}" aria-pressed="false" data-start="{t['motion'][1]}" data-stop="{t['motion'][3]}">{icon('play')}<span>{t['motion'][1]}</span></button><div class="palette" role="group" aria-label="{t['paint']}">{paints.replace('class="paint"', 'class="swatch"')}</div></div></div>
 <div class="wrap intro"><div class="pitch">
 <div class="eyebrow">{t['tag']}</div><h1>{line1}<br><em>{line2}</em></h1>
-<p>{t['body']}</p><div class="actions"><a href="#pricing" class="btn">{ui[0]}{icon('arrow')}</a><a href="#demo" class="btn outline">{icon('screen')}{t['tryit']}</a></div>
+<p>{t['body']}</p><div class="versions" role="group" aria-label="{gallery[4]}">{variants}</div><div class="actions"><a href="#pricing" class="btn">{ui[0]}{icon('arrow')}</a><a href="#demo" class="btn outline">{icon('screen')}{t['tryit']}</a></div>
 <small class="trust">{trust}</small>
 </div></div></section>
 <div class="strip"><div class="wrap benefits">{benefits}</div></div>
@@ -169,6 +183,11 @@ def page(lang,t):
 <small>{t['hint']}</small><button class="btn">{t['send']}{icon('up')}</button><small>{t['privacy']}</small></form>
 </div></section></main>
 <footer><div class="wrap">{logo}<span>© 2026 C1Drive · {t['legal']}</span><a href="#top">{t['top']} ↑</a></div></footer>
-<dialog aria-label="{t['demo']}"><button aria-label="{t['close']}">{icon('close')}</button><img class="shot" alt="C1Drive · {t['vehicle'][0]}" src="assets/light.webp?v={release}"></dialog></body></html>'''
+<dialog aria-label="{t['demo']}">
+<div class="viewerHead"><span>C1Drive</span><strong aria-live="polite"></strong><button id="dismiss" aria-label="{t['close']}">{icon('close')}</button></div>
+<img width="1024" height="600" alt="" draggable="false">
+<p id="viewerCaption" data-captions="{escape(json.dumps(t['captions'],ensure_ascii=False))}"></p>
+<div class="viewerNav"><button id="prev" aria-label="{gallery[2]}">{icon('arrow')}</button><div class="ticks" aria-hidden="true"></div><button id="next" aria-label="{gallery[3]}">{icon('arrow')}</button></div>
+</dialog></body></html>'''
 for code,(_,strings) in languages.items():
     Path('docs',('index' if code=='en' else code)+'.html').write_text(page(code,strings),encoding='utf-8')

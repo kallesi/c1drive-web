@@ -55,10 +55,36 @@ with sync_playwright() as pw:
         page.click('.display')
         assert 'light.webp' in page.locator('dialog img').get_attribute('src')
         page.keyboard.press('Escape')
+        page.click('[data-scene=native-home]')
+        check_theme(page.locator('.display img'),True)
+        page.click('#enlargeCabin')
+        assert page.locator('.ticks i').count()==8
+        page.keyboard.press('ArrowRight')
+        assert 'gps-speed' in page.locator('dialog img').get_attribute('src')
+        assert page.locator('#viewerCaption').inner_text()
+        page.click('#prev')
+        assert 'native-home' in page.locator('dialog img').get_attribute('src')
+        frame=page.locator('dialog img').bounding_box()
+        x,y=frame['x']+.8*frame['width'],frame['y']+.5*frame['height']
+        page.mouse.move(x,y)
+        page.mouse.down()
+        page.mouse.move(x-125,y,steps=6)
+        page.mouse.up()
+        assert 'gps-speed' in page.locator('dialog img').get_attribute('src')
+        page.click('#dismiss')
+        assert 'native-home' in page.locator('.display img').get_attribute('src')
+        page.click('[data-scene=light]')
+        for variant,asset in [(1,'car'),(0,'basic')]:
+            page.click(f'[data-variant="{variant}"]')
+            assert 'package-'+asset in page.locator('.packageImage img').get_attribute('src')
+        page.evaluate('window.scrollTo(0,0)')
         assert '2 G' in page.locator('#performance p').inner_text()
         assert '2 MB' in page.locator('.downloadSize').inner_text()
         for w in [1440,1024,840,768,390,320]:
             page.set_viewport_size(dict(width=w,height=900))
+            for dock in ['.sceneTools','.quick']:
+                box=page.locator(dock).bounding_box()
+                assert box['x']>=0 and box['x']+box['width']<=w,(lang,w,dock)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(lang,w)
             for selector in ('.display img','.monitor img','.obdScreen img','.packageImage img'):
                 box=page.locator(selector).bounding_box()
