@@ -25,7 +25,7 @@ const previewURL=(file,animated=false)=>
 // GitHub image decodes, and only if the visitor still has this view open.
 const snapshot=JSON.parse($('#media').textContent)
 const repository='https://raw.githubusercontent.com/kallesi/c1drive/'
-const previews=all('.shot,.obdScreen img')
+const previews=all('.shot,.obdScreen img,.packageImage img')
 const updates=new Map()
 function present(img,local){
   img.dataset.local=local
@@ -107,8 +107,11 @@ modal.onclick=e=>{ if(e.target===modal || e.target.closest('button')) modal.clos
 const form=$('form')
 $('.bundleLink').onclick=()=>{ $('#website').checked=true }
 function enquiryBody(){
-  return all('form label').filter(label=>!label.querySelector('input[type=checkbox]:not(:checked)')).map(label=>[label.firstChild.textContent,label.querySelector('input,textarea,select').value.trim()])
-    .filter(([,v])=>v).map(([k,v])=>k+' — '+v).join('\r\n')
+  const fields=all('form label').filter(label=>!label.querySelector('input[type=checkbox]:not(:checked)')).map(label=>[label.firstChild.textContent,label.querySelector('input,textarea,select').value.trim()])
+    .filter(([,v])=>v)
+  const summary=$('.quoteSummary')
+  if(!summary.hidden)fields.push([summary.dataset.selection,summary.textContent])
+  return fields.map(([k,v])=>k+' — '+v).join('\r\n')
 }
 form.onsubmit=e=>{
   e.preventDefault()
@@ -131,9 +134,6 @@ $('#copy').onclick=async function(){
 }
 
 all('.swatch').forEach((el,i)=>el.onclick=()=>all('.paint')[i].click())
-all('.offer').forEach(link=>link.onclick=()=>{
-  form.elements.service.selectedIndex=Number(link.dataset.option)
-})
 
 const numbers=all('.inputs input[type=number]')
 const extras=all('.extras input')
@@ -146,9 +146,7 @@ const currency=new Intl.NumberFormat({en:'en-IE',fi:'fi-FI',nl:'nl-NL'}[document
 function calculate(){
   const valid=numbers.every(el=>el.validity.valid)
   const [cars,price,radio,fitting,setup]=numbers.map(el=>el.valueAsNumber)
-  const base=Math.floor(cars/5)*80+(cars%5)*19
-  const addOns=extras.reduce((total,box)=>total+(box.checked?Number(box.value):0),0)
-  const software=base+cars*addOns+setup
+  const software=quote(cars,selectedIndex(extras)).total+setup
   const cost=cars*(radio+fitting)+software
   const contribution=cars*price-cost
   const euros=n=>valid?currency.format(n):'—'
@@ -169,11 +167,71 @@ extras.forEach(box=>box.onchange=calculate)
 $('#checkOrder').onclick=e=>{
   const invalid=numbers.find(n=>!n.validity.valid)
   if(invalid){ e.preventDefault(); invalid.reportValidity(); return }
-  form.elements.service.selectedIndex=[3,4,5,7][Number(extras[0].checked)+2*Number(extras[1].checked)]
+  selectOrder(planChoices[selectedIndex(extras)],numbers[0].valueAsNumber)
 }
 $('#reset').onclick=()=>{
   extras.forEach(box=>box.checked=false)
   numbers.forEach(n=>n.value=n.defaultValue)
   calculate()
 }
-calculate()
+// The same price rules drive the selector, calculator and commercial enquiry.
+const planChoices=[3,4,5,7]
+const files=['basic','car','manual','both']
+const toggles=all('.feature input')
+const carCount=form.elements.cars
+const service=form.elements.service
+const packagePreview=$('.packageImage img')
+const [modelFee,diagnosticFee]=toggles.map(toggle=>Number(toggle.value))
+const includedFees=[0,modelFee,diagnosticFee,modelFee+diagnosticFee]
+const selectedIndex=boxes=>Number(boxes[0].checked)+2*Number(boxes[1].checked)
+function quote(cars,index){
+  const base=Math.floor(cars/5)*80+(cars%5)*19
+  return {base,total:base+cars*includedFees[index],saving:cars*19-base}
+}
+const unitLabel=$('#unitPrice')
+const formattedUnit=(sum,cars)=>perCar.format(sum/cars)+' '+unitLabel.dataset.unit
+function updateEnquiry(){
+  const index=planChoices.indexOf(service.selectedIndex)
+  const summary=$('.quoteSummary')
+  summary.hidden=index<0 || !carCount.validity.valid
+  summary.textContent=''
+  if(summary.hidden)return
+  const cars=carCount.valueAsNumber
+  const {total}=quote(cars,index)
+  summary.textContent=summary.dataset.label+' · '+currency.format(total)+' · '+formattedUnit(total,cars)
+}
+function selectOrder(option,cars){
+  service.selectedIndex=option
+  if(cars)carCount.value=cars
+  updateEnquiry()
+}
+carCount.oninput=service.onchange=updateEnquiry
+all('[data-option]').forEach(link=>link.onclick=()=>selectOrder(Number(link.dataset.option),link.dataset.count))
+$('.tools .small').onclick=()=>selectOrder(0,1)
+$('.packageImage').onclick=()=>expandPreview(packagePreview)
+let batch=1
+function configure(){
+  const index=selectedIndex(toggles)
+  const {base,total,saving}=quote(batch,index)
+  const name=service.options[planChoices[index]].textContent
+  $('#baseFee').textContent=currency.format(base)
+  $('#packageName').textContent=name
+  $('#packagePrice').textContent=currency.format(total)
+  unitLabel.textContent=formattedUnit(total,batch)+(saving?' · '+unitLabel.dataset.saving:'')
+  toggles.forEach(box=>box.closest('label').querySelector('strong').textContent='+'+currency.format(batch*Number(box.value)))
+  present(packagePreview,previewURL('package-'+files[index]))
+  packagePreview.alt=name
+  selectOrder(planChoices[index],batch)
+  numbers[0].value=batch
+  extras.forEach((box,i)=>box.checked=toggles[i].checked)
+  calculate()
+}
+all('.batch button').forEach(button=>button.onclick=()=>{
+  choose('.batch button',button)
+  batch=Number(button.dataset.cars)
+  configure()
+})
+toggles.forEach(box=>box.onchange=configure)
+$('#requestPackage').onclick=()=>selectOrder(planChoices[selectedIndex(toggles)],batch)
+$('.estimate').onclick=configure
+configure()

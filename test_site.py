@@ -60,7 +60,7 @@ with sync_playwright() as pw:
         for w in [1440,1024,840,768,390,320]:
             page.set_viewport_size(dict(width=w,height=900))
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(lang,w)
-            for selector in ('.display img','.monitor img','.obdScreen img'):
+            for selector in ('.display img','.monitor img','.obdScreen img','.packageImage img'):
                 box=page.locator(selector).bounding_box()
                 assert abs(box['width']/box['height']-1024/600)<.01,(lang,w,selector,box)
             for button in page.locator('.animation').all():
@@ -76,7 +76,7 @@ with sync_playwright() as pw:
                 section.screenshot(path=f'/tmp/obd-{lang}-{w}.jpg')
                 page.evaluate('window.scrollTo(0,0)')
             page.screenshot(path=f'/tmp/web-{lang}-{w}.jpg',quality=84)
-            for selector in ('.display img','.monitor img','.obdScreen img'):
+            for selector in ('.display img','.monitor img','.obdScreen img','.packageImage img'):
                 box=page.locator(selector).bounding_box()
                 assert abs(box['width']/box['height']-1024/600)<.01,(lang,w,selector,box)
             for button in page.locator('.animation').all():
@@ -133,7 +133,32 @@ with sync_playwright() as pw:
         assert inputs.nth(2).input_value()=='50'
         assert page.locator('output').inner_text()==page.evaluate('currency.format(6)')
         assert page.locator('#breakEven').inner_text()==page.evaluate('perCar.format(89)')
-        assert page.locator('.plans article').count()==3
+        features=page.locator('.feature input')
+        assert features.count()==2
+        for n,base in [(1,19),(5,80)]:
+            assert page.locator(f'.batch button[data-cars="{n}"]').text_content().strip().startswith({"en":["One car","Five cars"],"fi":["Yksi auto","Viisi autoa"],"nl":["Eén auto","Vijf auto’s"]}[lang][int(n)==5])
+            page.click(f'.batch button[data-cars="{n}"]')
+            for index,fee in enumerate([0,20,30,50]):
+                features.first.set_checked(bool(index&1))
+                features.last.set_checked(bool(index&2))
+                price=page.evaluate("amount=>currency.format(amount)",base+n*fee)
+                img=page.locator('.packageImage img')
+                filename=['basic','car','manual','both'][index]
+                assert 'package-'+filename+'.webp' in img.get_attribute('src')
+                img.evaluate('el=>el.decode()')
+                assert page.locator('#packagePrice').inner_text()==price
+                assert page.locator('#licenceCost').inner_text()==price
+                page.click('.packageImage')
+                assert page.locator('dialog img').get_attribute('src')==img.get_attribute('src')
+                page.keyboard.press('Escape')
+                page.click('#requestPackage')
+                assert page.locator('select').evaluate('el=>el.selectedIndex')==[3,4,5,7][index]
+                assert page.locator('input[name=cars]').input_value()==str(n)
+                assert price in page.evaluate('enquiryBody()')
+                assert page.locator('#packageName').inner_text() in page.evaluate('enquiryBody()')
+        page.click('.batch button[data-cars="1"]')
+        features.first.uncheck()
+        features.last.uncheck()
         for n,base in [(1,19),(4,76),(5,80),(6,99),(10,160),(13,217)]:
             inputs.first.fill(str(n))
             assert page.locator('#licenceCost').inner_text()==page.evaluate("amount=>currency.format(amount)",base)
@@ -147,8 +172,6 @@ with sync_playwright() as pw:
             assert page.locator('output').inner_text()=='—'
         page.click('#reset')
         assert inputs.first.input_value()=='1' and inputs.last.input_value()=='0'
-        prices=page.locator('.plans article > strong').all_text_contents()
-        assert [''.join(filter(str.isdigit, price)) for price in prices]==['19','20','30'],prices
         for a,b,choice,total in [(False,False,3,19),(True,False,4,39),(False,True,5,49),(True,True,7,69)]:
             extras.nth(0).set_checked(a)
             extras.nth(1).set_checked(b)
@@ -166,10 +189,13 @@ with sync_playwright() as pw:
         assert '✓' not in page.evaluate('enquiryBody()')
         page.click('.bundleLink')
         assert page.is_checked('#website')
-        for i in [3,4,5]:
-            page.locator(f'.offer[data-option="{i}"]').click()
-            assert page.locator('select').evaluate('el=>el.selectedIndex')==i
-            assert page.locator('.bundleField span').inner_text() in page.evaluate('enquiryBody()')
+        page.click('.stockDeal a')
+        assert page.locator('input[name=cars]').input_value()=='5'
+        assert page.locator('.bundleField span').inner_text() in page.evaluate('enquiryBody()')
+        page.fill('input[name=cars]','6')
+        assert page.evaluate('currency.format(99)') in page.evaluate('enquiryBody()')
+        page.click('.tools .small') if page.locator('.tools .small').is_visible() else page.locator('select').select_option(index=0)
+        assert page.locator('.quoteSummary').is_hidden()
         page.uncheck('#website')
         assert '✓' not in page.evaluate('enquiryBody()')
         assert page.locator('.obdTabs button').count()==6

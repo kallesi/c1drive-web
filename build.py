@@ -35,11 +35,11 @@ def page(lang,t):
     services=''.join(f"""<article><img src="assets/{picture}.webp" loading="lazy" alt="">
     <div><h3>{title}</h3><p>{body}</p><a class="offer" href="#contact" data-option="{i+1}">{cta}{icon('arrow')}</a></div></article>"""
     for i,((title,body,cta),picture) in enumerate(zip(t['services'],['city-car','supplier'])))
-    plans=''
-    for i,(name,price,description,features,action) in enumerate(t['plans'],3):
-        points=''.join(f'<li>{feature}</li>' for feature in features)
-        plans+=f"""<article><h3>{name}</h3><strong>{price}</strong><p>{description}</p><ul>{points}</ul>
-        <a class="offer" href="#contact" data-option="{i}">{action}{icon('arrow')}</a></article>"""
+    ui=t['builder']
+    basic,car,diagnosticsPlan=t['plans']
+    pack=t['pack']
+    addons=''.join(f"""<label class="feature"><input type="checkbox" value="{fee}"><span><b>{label}</b><small>{plan[3][0]}. {plan[3][1]}.</small></span><strong>{plan[1]}</strong></label>"""
+        for plan,label,fee in [(car,ui[3],20),(diagnosticsPlan,ui[4],30)])
     # Eurostat road_eqs_carage (2025), NR, Y10-20 divided by TOTAL
     market=''
     for country,(count,total) in zip(t['countries'],[(1247286,3792918),(3656146,9415540)]):
@@ -54,14 +54,14 @@ def page(lang,t):
     options=''.join(f'<option>{o}</option>' for o in t['options']+[t['money'][10]])
     line1,line2=t['headline'].split('<br>')
     faq=''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in t['questions'])
-    fields=''.join(f'<label>{label}<input name="field{i}" maxlength="80" {"required" if i<2 else ""} autocomplete="{"organization" if i==0 else "off"}"></label>' for i,label in enumerate(t['fields'][:3]))
+    fields=''.join(f'<label>{label}<input name="field{i}" maxlength="80" {"required" if i==1 else ""} autocomplete="{"organization" if i==0 else "off"}"></label>' for i,label in enumerate(t['fields'][:3]))
     return f'''<!doctype html>
 <html lang="{lang}" data-release="{release}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C1Drive — {t['title']}</title><meta name="description" content="{escape(t['body'])}">
 <meta name="theme-color" content="#0b0e11"><link rel="icon" href="assets/mark.svg">{alternatives}
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=dealer6"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-dealer6"></script></head>
+<link rel="stylesheet" href="site.css?v=dealer7"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-dealer7"></script></head>
 <body id="top">
 <header><div class="wrap bar">{logo}<nav id="nav">{nav}</nav>
 <div class="tools"><details id="lang"><summary aria-label="{t['language']}">{icon('globe')}{lang.upper()}{icon('down')}</summary><div>{links}</div></details>
@@ -74,7 +74,8 @@ def page(lang,t):
 <div class="quick" role="group" aria-label="{t['paint']}"><span>{t['paint']}</span>{paints.replace('class="paint"', 'class="swatch"')}</div></div>
 <div class="wrap intro"><div class="pitch">
 <div class="eyebrow">{t['tag']}</div><h1>{line1}<br><em>{line2}</em></h1>
-<p>{t['body']}</p><div class="actions"><a href="#demo" class="btn">{t['tryit']}{icon('arrow')}</a><a href="#pricing" class="btn outline">{t['see']}</a></div>
+<p>{t['body']}</p><div class="actions"><a href="#pricing" class="btn">{ui[0]}{icon('arrow')}</a><a href="#demo" class="btn outline">{t['tryit']}</a></div>
+<small class="trust">{t['trust']}</small>
 </div></div></section>
 <div class="strip"><div class="wrap benefits">{benefits}</div></div>
 <section class="wrap block demo" id="demo">
@@ -91,8 +92,29 @@ def page(lang,t):
 <aside id="performance"><div><h3>{t['performance'][0]}</h3><p>{t['performance'][1]}</p></div>
 <div class="downloadSize"><strong>≈ 2 MB</strong><span>{t['performance'][2]}</span></div></aside></section>
 <section id="pricing" class="wrap block"><div class="eyebrow">{t['pricing']}</div>
-<h2>{t['plansTitle']}</h2><p>{t['included']}</p><div class="plans">{plans}</div>
-<a class="btn outline estimate" href="#margin">{t['calc']}{icon('arrow')}</a>
+<h2>{ui[1]}</h2><p>{t['included']}</p>
+<div class="builder">
+<div class="configure">
+<div class="batch" role="group" aria-label="{ui[14]}"><button data-cars="1" aria-pressed="true">{ui[12]}</button><button data-cars="5" aria-pressed="false">{ui[13]} <span>{pack[3]}</span></button></div>
+<div class="baseLine"><div><b>{basic[0]}</b><span>{ui[2]}</span></div><strong id="baseFee">{basic[1]}</strong></div>
+<p class="baseInfo">{basic[3][0]}. {basic[3][1]}. {basic[3][2]}</p>
+<div class="features">{addons}</div>
+<small class="setupNotice">{diagnosticsPlan[3][-1]}</small>
+</div>
+<div class="proposal">
+<button class="packageImage" aria-label="{t['expand']}"><img width="1024" height="600" src="assets/package-basic.webp?v={release}" alt="{basic[0]}">{icon('expand')}</button>
+<small>{ui[16]}</small>
+<div aria-live="polite" class="totals">
+<div><small>{ui[5]}</small><h3 id="packageName"></h3></div>
+<div><small>{ui[6]}</small><strong id="packagePrice"></strong></div>
+</div>
+<div id="unitPrice" data-unit="{ui[7]}" data-saving="{pack[3]} {ui[9]}"></div>
+<a class="btn" href="#contact" id="requestPackage">{ui[10]}{icon('arrow')}</a>
+<small>{ui[11]}</small>
+</div>
+</div>
+<div class="stockDeal"><div><h3>{pack[0]} · {pack[1]}</h3><p>{pack[4]}</p></div><a class="offer" href="#contact" data-option="3" data-count="5">{pack[5]}{icon('arrow')}</a></div>
+<a class="btn outline estimate" href="#margin">{ui[17]}{icon('arrow')}</a>
 <a class="offer commission" href="#contact" data-option="6">{t['commission']}{icon('arrow')}</a></section>
 <section id="diagnostics" class="wrap block">
 <div class="obdCopy"><div class="eyebrow">{obdTag}</div><h2>{obdTitle}</h2><p>{obdBody}</p>
@@ -127,7 +149,9 @@ def page(lang,t):
 </div></section>
 <section id="faq" class="wrap block faq"><h2>{t['faq']}</h2><div>{faq}</div></section>
 <section id="contact"><div class="wrap block contact"><div><div class="eyebrow">{t['contact']}</div><h2>{t['cta']}</h2><p>{t['ctaBody']}</p><p class="team">{t['team']}</p><div class="address"><a href="mailto:{email}" id="mail">{email}</a><button type="button" id="copy" aria-label="{t['copy']}" data-done="{t['copied']}">{icon('copy')}</button></div></div>
-<form data-subject="{t['subject']}" action="mailto:{email}" method="post" enctype="text/plain"><label><span>{t['choice']}</span><select name="service">{options}</select></label>{fields}
+<form data-subject="{t['subject']}" action="mailto:{email}" method="post" enctype="text/plain"><label><span>{t['choice']}</span><select name="service">{options}</select></label>
+<label>{t['quantity']}<input name="cars" type="number" min="1" max="10000" value="1" step="1" required></label>
+<div class="quoteSummary" data-label="{ui[6]}" data-selection="{ui[15]}" aria-live="polite" hidden></div>{fields}
 <label>{t['fields'][3]}<textarea name="details" maxlength="400" rows="3"></textarea></label>
 <label class="bundleField"><span>{t['bundle'][5]}</span><input id="website" type="checkbox" name="website" value="✓"></label>
 <small>{t['hint']}</small><button class="btn">{t['send']}{icon('up')}</button><small>{t['privacy']}</small></form>

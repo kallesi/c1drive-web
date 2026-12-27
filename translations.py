@@ -1,4 +1,14 @@
 en = {
+ 'builder': ['Build my package', 'Choose what buyers see.', 'Included', 'Show the car in 3D', 'Explain faults and warnings', 'Your package', 'Software total', 'per car', 'Save', 'vs single licences', 'Request a free fit check', 'Existing models and integrations only. We quote new artwork or handbook work separately before you commit.', 'One car', 'Five cars', 'Order size', 'Your selection', 'Dashboard preview · simulated data', 'Use this in the margin calculator', 'Check compatibility'],
+ 'trust': 'One car to start · No subscription · One year of support',
+ 'quantity': 'Number of cars',
+ 'pack': ('Five Basic licences',
+     '€80',
+     '€16 per car',
+     'Save €15',
+     'Five single licences cost €95. Mix supported makes and models and use each licence as a car '
+     'arrives.',
+     'Check five cars'),
  'bundle': ['Dealer website', 'From the first listing to the test drive.', 'Give buyers a modern, mobile-friendly place to browse your cars, view photos and request a test drive. We design your website and dashboard together, using your colours and logo.', 'Add a website to my quote', 'A custom dealership website can be bundled with any package. We quote it together with your software.', 'Include a custom dealership website in my quote', 'Book a test drive'],
  'obd': ('Explore OBD2',
      'Optional OBD2 integration',
@@ -22,13 +32,13 @@ en = {
  'motion': ['In motion', 'Drive', 'Rotate car', 'Stop'],
  'title': 'Custom dashboard software for used car dealers',
  'nav': ['Demo', 'Services', 'Pricing', 'Margin calculator', 'FAQ'],
- 'contact': 'Check a car',
+ 'contact': 'Free car check',
  'menu': 'Menu',
  'language': 'Language',
- 'tag': 'For Chinese CarPlay radios',
- 'headline': 'Custom software<br>for car dealers',
- 'body': ('We develop custom dashboard software for used cars. Start with one car for €19. Mix makes and models as '
-     'you grow, and choose how much of the design and functionality we build to order.'),
+ 'tag': 'Custom software for used car dealers',
+ 'headline': 'Make older cars<br>feel newer.',
+ 'body': ('Already fitting Chinese CarPlay radios? We design the dashboard to look like it came with the car. Start '
+     'with the brand logo and model name for €19, or choose the matching 3D car shown here for €39.'),
  'tryit': 'Free demo',
  'quote': 'Get a quote',
  'paint': 'Car colour',
@@ -41,9 +51,9 @@ en = {
  'vehicle': ('Your dashboard', 'City car'),
  'demo': 'Example project',
  'performance': ('Built for smooth operation on older radios.', 'C1Drive is designed for older CarPlay radios with as little as 2 GB of RAM. Our lightweight native software draws the car once and reuses that image while the wheels and road move. That leaves more processing power for the radio’s other functions.', 'Demo download'),
- 'demoTitle': 'See what we could build for your cars.',
- 'demoBody': ('This example includes the optional 3D car. Try the paint colours and compare day and night views. The '
-     'basic dashboard uses the car’s logo and model name.'),
+ 'demoTitle': 'Give buyers a reason to look twice.',
+ 'demoBody': ('Pick the colour of a car on your lot. Picture this screen in the first interior photo of your listing. '
+     'Then show the buyer the same car in 3D on the test drive. Basic + 3D costs €39 with an existing model.'),
  'layouts': ['Light', 'Wide', 'Dark', 'Trip', 'Controls', 'Showroom'],
  'layout': 'Screen view',
  'note': 'Design previews in an illustrated cabin. The demo uses English and simulated trip data.',
@@ -77,15 +87,15 @@ en = {
       'The demo is free. Your dealership may use the sample software for an internal technical audit. Selling '
       'it or including it with a vehicle or head unit for sale without written permission violates the '
       'licence.')],
- 'cta': 'Which car should we check?',
- 'ctaBody': ('Send one car or a short stock list. We’ll confirm the available designs, compatible features and price '
-     'before you commit.'),
- 'fields': ['Dealership',
+ 'cta': 'Start with a car in stock.',
+ 'ctaBody': ('Send the make, model and year. We’ll confirm which designs and features fit your radio, what’s included '
+     'and the total price. You decide whether to go ahead.'),
+ 'fields': ['Dealership (optional)',
      'Make, model and year',
      'Radio model or supplier, if known',
      'Other cars or custom requests (optional)'],
  'hint': 'Add photos in your email app if you have them.',
- 'send': 'Open email draft',
+ 'send': 'Prepare my free check request',
  'email': 'Send an email',
  'subject': 'C1Drive dealership enquiry',
  'privacy': 'This opens your email app. Nothing is sent until you press send.',
@@ -149,18 +159,17 @@ en = {
      'Basic + diagnostics and manual',
      'Profit sharing'],
  'pricing': 'Pricing',
- 'see': 'Pricing from €19',
- 'plansTitle': 'Start with one car.',
- 'included': ('Send the model, year and radio for a free compatibility check. We confirm what works before you order. '
-     'Prices cover software only, excluding VAT, hardware and fitting. No subscription. Choose either add-on '
-     'or both.'),
+ 'see': 'See prices',
+ 'plansTitle': 'Try it on your next car.',
+ 'included': ('Choose Basic on its own or add the features your buyer will use. We check compatibility for free before '
+     'you order. Prices exclude VAT, hardware and fitting.'),
  'plans': [('Basic dashboard',
       '€19',
-      'Per car · one supported model',
+      'One licence for one supported car',
       ['Car brand logo and model name',
-       'Clock, media controls, shortcuts and light or dark mode',
-       'Five licences for €80. Mix supported makes and models at €16 per car.'],
-      'Check one car'),
+       'Clock, media controls, shortcuts and day or night themes',
+       'Sell the car with the software installed. One year of support included.'],
+      'Check my car for free'),
      ('3D car',
       '+€20',
       'Optional per car · €39 with Basic',
@@ -180,6 +189,16 @@ en = {
           'permission violates the licence.',
  'sample': 'Review sample software'}
 fi = {
+ 'builder': ['Valitse paketti', 'Mitä ostaja näkee?', 'Sisältyy', 'Näytä auto 3D-mallina', 'Selitä viat ja varoitukset', 'Pakettisi', 'Ohjelmistot yhteensä', 'autolta', 'Säästät', 'yksittäisiin lisensseihin verrattuna', 'Pyydä maksuton tarkistus', 'Hinta koskee valmiita malleja ja integrointeja. Saat uudesta mallinnuksesta tai ohjekirjatyöstä erillisen tarjouksen ennen tilausta.', 'Yksi auto', 'Viisi autoa', 'Erän koko', 'Valintasi', 'Esikatselu · simuloidut tiedot', 'Laske tällä paketilla', 'Tarkista sopivuus'],
+ 'trust': 'Yksi auto riittää · Ei kuukausimaksua · Vuoden tuki',
+ 'quantity': 'Autojen määrä',
+ 'pack': ('Viisi peruslisenssiä',
+     '80 €',
+     '16 € autolta',
+     'Säästä 15 €',
+     'Erikseen ostettuna viisi lisenssiä maksaa 95 €. Yhdistele tuettuja merkkejä ja malleja ja ota '
+     'lisenssit käyttöön sitä mukaa kuin autoja tulee myyntiin.',
+     'Tarkista viisi autoa'),
  'bundle': ['Autoliikkeen verkkosivut', 'Autoilmoituksesta koeajolle.', 'Asiakas voi selata vaihtoautoja, katsoa kuvia ja varata koeajon suoraan puhelimella. Suunnittelemme modernit verkkosivut ja auton näytön käyttöliittymän samalla ilmeellä, liikkeesi väreillä ja logolla.', 'Lisää verkkosivut tarjouspyyntöön', 'Voit yhdistää autoliikkeesi omat verkkosivut mihin tahansa pakettiin. Saat niistä ja ohjelmistosta yhteisen tarjouksen.', 'Pyydän tarjouksen myös autoliikkeeni verkkosivuista', 'Varaa koeajo'],
  'obd': ('Tutustu OBD2-toimintoihin',
      'Valinnainen OBD2-integraatio',
@@ -207,13 +226,13 @@ fi = {
  'motion': ['Liikkeessä', 'Ajo', 'Pyöritä autoa', 'Pysäytä'],
  'title': 'Räätälöity ohjelmisto kiinalaisiin CarPlay-soittimiin',
  'nav': ['Demo', 'Palvelut', 'Hinnasto', 'Katelaskuri', 'Kysymyksiä'],
- 'contact': 'Tarkista auto',
+ 'contact': 'Maksuton tarkistus',
  'menu': 'Valikko',
  'language': 'Kieli',
- 'tag': 'Kiinalaisiin CarPlay-soittimiin',
- 'headline': 'Ohjelmistoja<br>autoliikkeille',
- 'body': ('Kehitämme räätälöityjä ohjelmistoja vaihtoautojen näyttöihin. Aloita yhdestä autosta 19 eurolla. Voit '
-     'yhdistellä eri merkkejä ja malleja ja päättää itse, mitä näkymiä ja toimintoja teemme juuri sinulle.'),
+ 'tag': 'Ohjelmistokehitystä autoliikkeille',
+ 'headline': 'Vaihtoautoon<br>uuden auton ilme.',
+ 'body': ('Asennatko kiinalaisia CarPlay-soittimia? Räätälöimme näytön auton tyyliin. Saat automerkin logon ja '
+     'mallinimen 19 eurolla. Kuvan kaltainen näkymä valmiilla 3D-mallilla maksaa 39 euroa.'),
  'tryit': 'Ilmainen demo',
  'quote': 'Pyydä tarjous',
  'paint': 'Auton väri',
@@ -234,9 +253,10 @@ fi = {
  'vehicle': ('Oma näkymä', 'Kaupunkiauto'),
  'demo': 'Esimerkkiprojekti',
  'performance': ('Suunniteltu toimimaan sujuvasti myös vanhemmissa soittimissa.', 'C1Drive on suunniteltu myös vanhemmille CarPlay-soittimille, joissa on vain 2 Gt keskusmuistia. Kevyt natiivisovellus piirtää auton kerran ja käyttää samaa kuvaa pyörien ja tien liikkuessa. Näin soittimen muille toiminnoille jää enemmän tehoa.', 'Demon latauskoko'),
- 'demoTitle': 'Näin voimme räätälöidä näytön autoihisi.',
- 'demoBody': ('Esimerkissä on mukana valinnainen 3D-auto. Kokeile värejä ja vertaile päivä- ja yönäkymää. '
-     'Perusnäkymässä näkyvät automerkin logo ja mallinimi.'),
+ 'demoTitle': 'Erotu jo myyntikuvissa.',
+ 'demoBody': ('Valitse myynnissä olevan auton väri. Kuvittele näyttö ilmoituksen ensimmäiseen sisäkuvaan. Koeajolla '
+     'voit näyttää ostajalle saman auton näytöllä kolmiulotteisena. Perusnäkymä valmiilla 3D-mallilla maksaa '
+     '39 €.'),
  'layouts': ['Vaalea', 'Laaja', 'Tumma', 'Matka', 'Säädöt', 'Esittely'],
  'layout': 'Näkymä',
  'note': 'Havainnekuvia kojelaudasta ja näytön ulkoasusta. Demo on englanninkielinen ja matkatiedot on simuloitu.',
@@ -270,10 +290,10 @@ fi = {
      ('Voinko myydä demon auton mukana?',
       'Demo on ilmainen. Autoliikkeesi saa käyttää esimerkkiohjelmistoa sisäiseen tekniseen arviointiin. Sen '
       'myynti erikseen tai auton tai soittimen mukana ilman kirjallista lupaa rikkoo lisenssiehtoja.')],
- 'cta': 'Minkä auton tarkistamme?',
- 'ctaBody': ('Lähetä yhden auton tiedot tai lyhyt lista autoista. Vahvistamme saatavilla olevat mallit, toiminnot ja '
-     'hinnan ennen tilausta.'),
- 'fields': ['Autoliike',
+ 'cta': 'Mikä auto on juuri nyt myynnissä?',
+ 'ctaBody': ('Kerro merkki, malli ja vuosimalli. Vahvistamme soittimeesi sopivat näkymät ja toiminnot sekä '
+     'kokonaishinnan. Päätät itse, haluatko tilata.'),
+ 'fields': ['Autoliike (valinnainen)',
      'Merkki, malli ja vuosimalli',
      'Soittimen malli tai toimittaja, jos tiedossa',
      'Muut autot tai erityistoiveet (valinnainen)'],
@@ -344,18 +364,17 @@ fi = {
      'Perusnäkymä, diagnostiikka ja ohjekirja',
      'Provisiomalli'],
  'pricing': 'Hinnasto',
- 'see': 'Hinnat alk. 19 €',
- 'plansTitle': 'Aloita yhdestä autosta.',
- 'included': ('Kerro automalli, vuosimalli ja soitin. Tarkistamme yhteensopivuuden maksutta ennen tilausta. Hinnat '
-     'koskevat ohjelmistoa eivätkä sisällä arvonlisäveroa, laitteita tai asennusta. Ei kuukausimaksua. Voit '
-     'valita kumman tahansa lisätoiminnon tai molemmat.'),
+ 'see': 'Katso hinnat',
+ 'plansTitle': 'Kokeile seuraavassa vaihtoautossa.',
+ 'included': ('Valitse perusnäkymä ja ostajalle sopivat lisätoiminnot. Tarkistamme yhteensopivuuden maksutta ennen '
+     'tilausta. Hinnat eivät sisällä arvonlisäveroa, laitteita tai asennusta.'),
  'plans': [('Perusnäkymä',
       '19 €',
-      'Autolta · yksi tuettu automalli',
+      'Yksi lisenssi yhdelle tuetulle autolle',
       ['Automerkin logo ja mallinimi',
        'Kello, mediasäätimet, pikavalinnat sekä vaalea ja tumma tila',
-       'Viisi lisenssiä 80 €. Yhdistele tuettuja merkkejä ja malleja hintaan 16 € autolta.'],
-      'Tarkista yksi auto'),
+       'Voit myydä auton ohjelmisto asennettuna. Vuoden tuki sisältyy hintaan.'],
+      'Pyydä maksuton tarkistus'),
      ('3D-auto',
       '+20 €',
       'Lisävalinta autolta · yhteensä 39 €',
@@ -376,6 +395,16 @@ fi = {
           'rikkoo lisenssiehtoja.',
  'sample': 'Tutustu esimerkkiohjelmistoon'}
 nl = {
+ 'builder': ['Stel samen', 'Wat ziet je koper?', 'Inbegrepen', 'Toon de auto in 3D', 'Leg storingen en meldingen uit', 'Je pakket', 'Totaal software', 'per auto', 'Bespaar', 'vergeleken met losse licenties', 'Vraag de gratis check aan', 'Voor bestaande modellen en integraties. Voor nieuw ontwerp of integratie van een handboek ontvang je vooraf een aparte offerte.', 'Eén auto', 'Vijf auto’s', 'Aantal', 'Je keuze', 'Voorbeeld · gesimuleerde gegevens', 'Bereken de marge voor dit pakket', 'Controleer de compatibiliteit'],
+ 'trust': 'Vanaf één auto · Geen abonnement · Eén jaar ondersteuning',
+ 'quantity': 'Aantal auto’s',
+ 'pack': ('Vijf basislicenties',
+     '€80',
+     '€16 per auto',
+     'Bespaar €15',
+     'Vijf losse licenties kosten €95. Combineer ondersteunde merken en modellen en gebruik de '
+     'licenties zodra de auto’s binnenkomen.',
+     'Check vijf auto’s'),
  'bundle': ['Website voor je autobedrijf', 'Van advertentie tot proefrit.', 'Laat kopers op hun telefoon je aanbod bekijken, door foto’s bladeren en een proefrit aanvragen. We ontwerpen een moderne website en het dashboard in dezelfde huisstijl, met je eigen kleuren en logo.', 'Voeg een website toe aan mijn aanvraag', 'Je kunt elk pakket combineren met een website op maat voor je autobedrijf. Je ontvangt één offerte voor de website en de software.', 'Neem een website op maat op in mijn offerte', 'Plan een proefrit'],
  'obd': ('Bekijk OBD2',
      'Optionele OBD2-integratie',
@@ -403,14 +432,14 @@ nl = {
  'motion': ['In beweging', 'Rijden', 'Auto draaien', 'Stop'],
  'title': 'Dashboardsoftware op maat voor occasionbedrijven',
  'nav': ['Demo', 'Diensten', 'Prijzen', 'Marge berekenen', 'Veelgestelde vragen'],
- 'contact': 'Check een auto',
+ 'contact': 'Gratis check',
  'menu': 'Menu',
  'language': 'Taal',
- 'tag': 'Voor Chinese CarPlay-radio’s',
- 'headline': 'Software op maat<br>voor autodealers',
- 'body': ('Wij ontwikkelen dashboardsoftware op maat voor occasions. Begin met één auto voor €19. Combineer '
-     'verschillende merken en modellen en bepaal zelf welke schermen en functies we speciaal voor jou '
-     'ontwikkelen.'),
+ 'tag': 'Software op maat voor autodealers',
+ 'headline': 'Geef occasions<br>een nieuwe look.',
+ 'body': ('Bouw je Chinese CarPlay-radio’s in? Wij ontwerpen een dashboard dat bij de auto past, alsof het zo uit '
+     'de fabriek komt. Het merklogo en de modelnaam kosten €19. Met een bestaand 3D-model zoals hier betaal je '
+     '€39.'),
  'tryit': 'Gratis demo',
  'quote': 'Offerte aanvragen',
  'paint': 'Autokleur',
@@ -431,9 +460,10 @@ nl = {
  'vehicle': ('Jouw dashboard', 'Stadsauto'),
  'demo': 'Voorbeeldproject',
  'performance': ('Ontworpen voor soepel gebruik op oudere radio’s.', 'C1Drive is ook ontwikkeld voor oudere CarPlay-radio’s met slechts 2 GB werkgeheugen. Onze lichte, native software tekent de auto één keer en hergebruikt dat beeld terwijl de wielen en de weg bewegen. Zo blijft er meer rekenkracht over voor de andere functies van de radio.', 'Downloadgrootte demo'),
- 'demoTitle': 'Zo kan het dashboard van jouw occasions eruitzien.',
- 'demoBody': ('Dit voorbeeld toont de optionele auto in 3D. Probeer de lakkleuren en vergelijk de dag- en '
-     'nachtweergave. Het basisdashboard toont het merklogo en de modelnaam.'),
+ 'demoTitle': 'Val al op met de eerste interieurfoto.',
+ 'demoBody': ('Kies de kleur van een auto uit je voorraad. Stel je dit scherm voor op de eerste interieurfoto in je '
+     'advertentie. Laat de koper bij de proefrit dezelfde auto in 3D zien. Het basisdashboard met een bestaand '
+     '3D-model kost €39.'),
  'layouts': ['Licht', 'Breed', 'Donker', 'Rit', 'Bediening', 'Showroom'],
  'layout': 'Weergave',
  'note': 'Ontwerpvoorbeelden in een geïllustreerd interieur. De demo is Engelstalig en gebruikt gesimuleerde ritgegevens.',
@@ -469,15 +499,15 @@ nl = {
       'De demo is gratis. Je autobedrijf mag de voorbeeldsoftware gebruiken voor een interne technische audit. '
       'Verkoop zonder schriftelijke toestemming is in strijd met de licentie, ook als je de software meelevert '
       'met een auto of autoradio.')],
- 'cta': 'Welke auto mogen we controleren?',
- 'ctaBody': ('Stuur de gegevens van één auto of een korte voorraadlijst. We bevestigen de beschikbare ontwerpen, '
-     'functies en prijs voordat je bestelt.'),
- 'fields': ['Autobedrijf',
+ 'cta': 'Welke auto heb je al staan?',
+ 'ctaBody': ('Stuur het merk, model en bouwjaar. We bevestigen welke ontwerpen en functies bij de radio passen en wat '
+     'je in totaal betaalt. Jij beslist daarna of je wilt bestellen.'),
+ 'fields': ['Autobedrijf (optioneel)',
      'Merk, model en bouwjaar',
      'Type radio of leverancier, indien bekend',
      'Andere auto’s of wensen (optioneel)'],
  'hint': 'Voeg eventueel foto’s toe in je mailapp.',
- 'send': 'Open conceptmail',
+ 'send': 'Bereid mijn aanvraag voor',
  'email': 'Stuur een e-mail',
  'subject': 'C1Drive aanvraag voor autobedrijf',
  'privacy': 'Je mailapp opent. Je verstuurt het bericht zelf.',
@@ -544,18 +574,17 @@ nl = {
      'Basis met diagnose en handboek',
      'Winstdeling'],
  'pricing': 'Prijzen',
- 'see': 'Prijzen vanaf €19',
- 'plansTitle': 'Begin met één auto.',
- 'included': ('Stuur het model, bouwjaar en type radio. We controleren gratis wat er werkt voordat je bestelt. De '
-     'prijzen gelden voor software, exclusief btw, apparatuur en inbouw. Geen abonnement. Kies één van de '
-     'extra functies of allebei.'),
+ 'see': 'Bekijk prijzen',
+ 'plansTitle': 'Probeer het op je volgende occasion.',
+ 'included': ('Kies het basisdashboard en voeg toe wat je koper gaat gebruiken. We controleren gratis of alles past '
+     'voordat je bestelt. Prijzen zijn exclusief btw, apparatuur en inbouw.'),
  'plans': [('Basisdashboard',
       '€19',
-      'Per auto · één ondersteund model',
-      ['Logo van het automerk en modelnaam',
-       'Klok, mediabediening, snelkoppelingen en lichte of donkere weergave',
-       'Vijf licenties voor €80. Combineer ondersteunde merken en modellen voor €16 per auto.'],
-      'Controleer één auto'),
+      'Eén licentie voor één ondersteunde auto',
+      ['Merklogo en modelnaam',
+       'Klok, mediabediening, snelkoppelingen en dag- of nachtweergave',
+       'Verkoop de auto met de software geïnstalleerd. Eén jaar ondersteuning inbegrepen.'],
+      'Vraag de gratis check aan'),
      ('Auto in 3D',
       '+€20',
       'Optioneel per auto · €39 inclusief basis',

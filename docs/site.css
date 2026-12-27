@@ -225,7 +225,7 @@ output{display:block;color:var(--accent);font-size:clamp(42px,4.5vw,76px);letter
 .summary p{font-size:13px;margin:0 0 24px}
 .team{margin-top:28px;font-size:15px}
 form label:first-child{grid-column:1/-1}
-form label:nth-child(3){grid-column:auto}
+form label:nth-child(2){grid-column:1/-1}
 select{appearance:auto;width:100%;margin-top:8px;background:#171c21;color:white;border:1px solid #ffffff30;border-radius:10px;padding:12px 10px;font:inherit;font-size:16px}
 @media(max-width:1050px){
 .quick{padding:3px 11px}.quick span{display:none}
@@ -254,23 +254,10 @@ html[lang=nl] h1{font-size:clamp(30px,9vw,54px)}
 .audit a{text-decoration:underline;text-underline-offset:3px;color:var(--dark)}
 #pricing{border-bottom:1px solid var(--line);overflow-wrap:anywhere;hyphens:auto}
 #pricing>p{max-width:48em;color:var(--mute)}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:36px 0 24px}
-.plans article{padding:clamp(22px,2.4vw,36px);border-radius:24px;display:flex;flex-direction:column;background:var(--fog)}
-.plans h3{font-size:20px;letter-spacing:-.03em}
-.plans strong{font-size:clamp(31px,3vw,48px);letter-spacing:-.055em;line-height:1.15;margin:16px 0}
-.plans ul{list-style:none;padding:20px 0 0;margin:20px 0 30px;border-top:1px solid #91989c55}
-.plans li{padding-left:24px;position:relative;margin-bottom:12px}
-.plans li:before{content:'✓';position:absolute;left:0;color:#507800;font-weight:800}
-.plans li,.plans p{font-size:16px;line-height:1.55}
-.plans article:first-child{background:var(--dark);color:white}
-.plans article:first-child :is(strong,li:before){color:var(--accent)}
-.plans article:first-child p{color:#dae0e4}
-.plans .offer{justify-content:space-between}
 .offer svg{color:var(--dark)}
 .commission{width:fit-content;line-height:1.5}
 #pricing+.market{padding-top:clamp(56px,6vw,90px)}
 @media(max-width:1100px){nav{font-size:13px;gap:12px}}
-@media(max-width:950px){.plans{grid-template-columns:1fr}.plans article{padding:26px}.plans strong{font-size:36px}}
 .clips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .animation{display:flex;gap:9px;align-items:center;background:#e6f4ce;border-radius:22px;padding-inline:16px}
 @media(max-width:800px){.demo .clips{order:1;margin-top:0}.clips .animation{padding-inline:12px}}
@@ -361,8 +348,6 @@ form .bundleField{display:flex;align-items:center;gap:12px;cursor:pointer;min-he
 
 #pricing .estimate{width:fit-content;background:var(--fog);border:1px solid var(--line);color:var(--dark);margin-bottom:20px}
 #pricing .commission{font-size:15px;color:var(--mute)}
-.plans strong{font-variant-numeric:tabular-nums}
-.plans .offer{min-height:44px}
 .inputs .extras label{cursor:pointer;justify-content:flex-start}
 .inputs .extras b{margin-left:auto;color:var(--accent)}
 .inputs .extras input{width:22px;height:22px;accent-color:var(--accent);padding:0;appearance:auto}
@@ -371,3 +356,46 @@ form .bundleField{display:flex;align-items:center;gap:12px;cursor:pointer;min-he
 .costLine strong{color:white;white-space:nowrap;font-variant-numeric:tabular-nums}
 .costLine+p{margin-top:16px}
 #checkOrder{max-width:100%;white-space:normal}
+
+/* Interactive dealer quote */
+.trust{display:block;color:#ced6db;margin-top:18px;font-size:13px;font-weight:600}
+.pitch p{margin:18px 0 24px}
+.builder{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(26px,5vw,78px);margin-top:32px;align-items:start}
+.configure,.proposal{min-width:0}
+.batch,.baseLine,.feature,.totals,.stockDeal{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.batch{padding:5px;border-radius:16px;background:#eef0f1;gap:4px}
+.batch button{font-size:15px;font-weight:750;flex:1;min-height:48px;border-radius:12px;padding:8px}
+.batch button[aria-pressed=true]{color:white;background:var(--dark)}
+.batch span,.baseLine span{display:inline-block;font-size:12px;font-weight:750;border-radius:7px;background:var(--accent);padding:4px 8px;color:#19250c;margin:2px 0 2px 6px}
+.baseLine{margin:23px 4px 6px;font-size:19px}
+.baseInfo{font-size:15px;margin:0 4px 20px}
+.feature{border:1px solid #d5dadf;border-radius:17px;margin-top:12px;cursor:pointer;padding:18px;align-items:start}
+.feature:has(:checked){background:#f6fce9;border-color:#84a442;box-shadow:inset 0 0 0 1px #84a442}
+.feature input{appearance:auto;width:22px;height:22px;accent-color:#273d11;flex-shrink:0;margin:1px 0 0;padding:0}
+.feature span{flex:1}
+.feature b,.feature strong{font-size:16px}
+.feature small,.setupNotice{display:block;margin-top:6px;color:var(--mute);font-size:14px;font-weight:450;line-height:1.55}
+.setupNotice{margin:14px 4px}
+.proposal{padding:clamp(18px,2.4vw,36px);background:#101820;border-radius:26px;color:white}
+.packageImage{display:block;position:relative;width:100%;border-radius:14px;overflow:hidden;border:5px solid #070a0d;cursor:zoom-in}
+.packageImage img{width:100%;height:auto;display:block}
+.packageImage svg{position:absolute;top:8%;right:2%;background:#101820ce;color:white;border-radius:50%;padding:6px;width:30px;height:30px}
+.proposal>small{display:block;margin:10px 0 0;color:#c0cbd2;font-size:12px}
+.totals{align-items:flex-start;margin:22px 0 6px}
+.totals h3{margin-top:6px;font-size:clamp(18px,1.7vw,25px);line-height:1.25;letter-spacing:-.04em}
+.totals div:last-child{text-align:right}
+.totals strong{display:block;color:var(--accent);font-size:clamp(28px,3vw,46px);line-height:1.2;letter-spacing:-.05em;white-space:nowrap}
+#unitPrice{font-size:14px;color:#dfe6ee;margin-bottom:20px}
+.stockDeal{background:var(--fog);border-radius:18px;padding:22px 28px;margin:24px 0}
+.stockDeal h3{font-size:21px;letter-spacing:-.03em}
+.stockDeal p{font-size:15px;max-width:62ch;margin-top:6px}
+.stockDeal .offer{margin:0;flex-shrink:0}
+.quoteSummary{color:var(--accent);font-weight:600;font-size:15px}
+@media(max-width:900px){
+ .builder{grid-template-columns:1fr;gap:16px}
+ .stockDeal{align-items:start;flex-direction:column;padding:20px}
+ .feature{gap:10px;padding:14px}
+ .batch button{font-size:14px}
+ .proposal{border-radius:20px}
+ .builder .btn{font-size:14px;text-align:center;padding:10px 14px;gap:10px}
+}

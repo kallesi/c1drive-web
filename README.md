@@ -33,3 +33,7 @@ The cabin, car and supplier packing illustrations were generated for this site. 
 On page load, the site checks the [launcher demo index](https://raw.githubusercontent.com/kallesi/c1drive/demo-media/demo.json). The launcher workflow updates it on pushes to main that change media in `docs/screenshots/`. Keep the same filenames. The browser only requests changed previews, pinned to the indexed commit, and displays them once decoded. GitHub caching can delay updates by a few minutes. The bundled copy stays visible if a request fails.
 
 `media.json` maps each bundled preview to its source filename and SHA-256 at capture time. Refresh the corresponding hash when replacing a local fallback. New screens need a matching entry and UI control. The workflow publishes existing screenshots and GIFs. It does not record an APK.
+
+## Package selector
+
+The selector uses four captures of the 2.6.0 dashboard with simulated data. The basic and 3D configurations each have a separate diagnostics preview. The quantity and selected features set the margin calculator inputs and prefill the editable enquiry. The email draft includes the selected software price and number of cars. Local assumptions about the dealer’s revenue, hardware costs and labour stay out of the draft. The compatibility check confirms availability before ordering.
