@@ -55,12 +55,19 @@ previews.forEach(img=>img.addEventListener('error',()=>{
   if(img.dataset.local && img.getAttribute('src')!==img.dataset.local)img.src=img.dataset.local
 }))
 refreshMedia()
+const heroDrive=$('#heroDrive')
+heroDrive.onclick=()=>$('.animation[data-file="drive"]').click()
 function show(){
   const tab=$('.tab[aria-pressed=true]')
   const paint=$('.paint[aria-pressed=true]')
   const layout=tab.dataset.file
   $('.stage').style.setProperty('--finish',paint.style.getPropertyValue('--swatch'))
   const animated=tab.classList.contains('animation')
+  const driving=layout==='drive'
+  heroDrive.setAttribute('aria-pressed',driving)
+  heroDrive.querySelector('span').textContent=driving?heroDrive.dataset.stop:heroDrive.dataset.start
+  heroDrive.setAttribute('aria-label',heroDrive.querySelector('span').textContent)
+  $('.hero').style.setProperty('--finish',paint.style.getPropertyValue('--swatch'))
   all('.animation').forEach(button=>{
     button.setAttribute('aria-label',button===tab?button.dataset.stop:button.lastChild.textContent.trim())
   })

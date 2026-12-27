@@ -10,6 +10,10 @@ languages={'en':('English',en),'fi':('Suomi',fi),'nl':('Nederlands',nl)}
 colors=['#438ce7','#de4d50','#dce0e7','#24262c','#2ca66b','#f39b42','#23babc','#ac83f2','#657189']
 files=['native-home','paint-red','paint-white','paint-black','paint-green','paint-orange','paint-teal','paint-violet','paint-slate']
 icons={
+'play':'M6 4l13 8-13 8z','check':'M4 12l5 5L20 6',
+'parcel':'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4',
+'cube':'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10',
+'pulse':'M2 12h5l3-9 4 18 3-9h5',
 'arrow':'M4 12h16m-7-7 7 7-7 7','up':'M5 19 19 5M6 5h13v13','down':'M5 9l7 7 7-7',
 'globe':'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20',
 'play':'M9 6l9 6-9 6z','menu':'M3 8h18M3 16h18',
@@ -26,7 +30,7 @@ def page(lang,t):
     alternatives=''.join(f'<link rel="alternate" hreflang="{k}" href="{href(k)}">' for k in languages)
     links=''.join(f'<a lang="{k}" hreflang="{k}" href="{href(k)}" {"aria-current=page" if lang==k else ""}>{v[0]}</a>' for k,v in languages.items())
     logo='<a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="43" height="32">C1Drive</a>'
-    benefits=''.join(f'<article>{icon(k)}<div><h3>{a}</h3><span>{b}</span></div></article>' for (a,b),k in zip(t['benefits'],['car','screen','offline']))
+    benefits=''.join(f'<article>{icon(k)}<div><h3>{a}</h3><span>{b}</span></div></article>' for (a,b),k in zip(t['benefits'],['car','screen','parcel']))
     paints=''.join(f'<button type="button" class="paint" data-file="{f}" style="--swatch:{v}" aria-label="{label}" title="{label}" aria-pressed="{str(i==0).lower()}"></button>' for i,(v,f,label) in enumerate(zip(colors,files,t['colours'])))
     tabs=''.join(f'<button class="tab" data-file="{k}" aria-pressed="{str(i==0).lower()}">{name}</button>' for i,(k,name) in enumerate(zip(['light','wide','native-home','gps-speed','controls','showroom'],t['layouts'])))
     motion=''.join(f'<button class="tab animation" data-file="{file}" aria-pressed="false" data-stop="{t["motion"][3]}"><svg aria-hidden="true" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11"/><path d="M8.5 6.5 16 11 8.5 15.5Z"/><rect x="7" y="7" width="8" height="8" rx="1"/></svg> {title}</button>' for file,title in zip(['drive','orbit'],t['motion'][1:]))
@@ -35,11 +39,12 @@ def page(lang,t):
     services=''.join(f"""<article><img src="assets/{picture}.webp" loading="lazy" alt="">
     <div><h3>{title}</h3><p>{body}</p><a class="offer" href="#contact" data-option="{i+1}">{cta}{icon('arrow')}</a></div></article>"""
     for i,((title,body,cta),picture) in enumerate(zip(t['services'],['city-car','supplier'])))
+    trust=''.join(f'<span>{icon("check")}{item}</span>' for item in t['trust'].split(' · '))
     ui=t['builder']
     tips=''.join(f'<p data-tip="{i}" {"hidden" if i else ""}>{text}</p>' for i,text in enumerate(t['pitch'][1:5]))
     basic,car,diagnosticsPlan=t['plans']
     pack=t['pack']
-    addons=''.join(f"""<label class="feature"><input type="checkbox" value="{fee}"><span><b>{label}</b><small>{plan[3][0]}. {plan[3][1]}.</small></span><strong>{plan[1]}</strong></label>"""
+    addons=''.join(f"""<label class="feature"><input type="checkbox" value="{fee}"><span><b>{icon('cube' if fee==20 else 'pulse')}{label}</b><small>{plan[3][0]}. {plan[3][1]}.</small></span><strong>{plan[1]}</strong></label>"""
         for plan,label,fee in [(car,ui[3],20),(diagnosticsPlan,ui[4],30)])
     # Eurostat road_eqs_carage (2025), NR, Y10-20 divided by TOTAL
     market=''
@@ -62,7 +67,7 @@ def page(lang,t):
 <title>C1Drive — {t['title']}</title><meta name="description" content="{escape(t['body'])}">
 <meta name="theme-color" content="#0b0e11"><link rel="icon" href="assets/mark.svg">{alternatives}
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=dealer9"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-dealer9"></script></head>
+<link rel="stylesheet" href="site.css?v=studio10"><script type="application/json" id="media">{media}</script><script defer src="site.js?v={release}-studio10"></script></head>
 <body id="top">
 <header><div class="wrap bar">{logo}<nav id="nav">{nav}</nav>
 <div class="tools"><details id="lang"><summary aria-label="{t['language']}">{icon('globe')}{lang.upper()}{icon('down')}</summary><div>{links}</div></details>
@@ -72,11 +77,11 @@ def page(lang,t):
 <section class="hero">
 <div class="cabin"><img fetchpriority="high" src="assets/cabin.webp" width="1774" height="887" alt="">
 <button class="display" aria-label="{t['expand']}"><img class="shot" fetchpriority="high" alt="C1Drive · {t['vehicle'][0]}" src="assets/light.webp?v={release}"></button>
-<div class="quick" role="group" aria-label="{t['paint']}"><span>{t['paint']}</span>{paints.replace('class="paint"', 'class="swatch"')}</div></div>
+<div class="quick"><button id="heroDrive" aria-label="{t['motion'][1]}" aria-pressed="false" data-start="{t['motion'][1]}" data-stop="{t['motion'][3]}">{icon('play')}<span>{t['motion'][1]}</span></button><div class="palette" role="group" aria-label="{t['paint']}">{paints.replace('class="paint"', 'class="swatch"')}</div></div></div>
 <div class="wrap intro"><div class="pitch">
 <div class="eyebrow">{t['tag']}</div><h1>{line1}<br><em>{line2}</em></h1>
-<p>{t['body']}</p><div class="actions"><a href="#pricing" class="btn">{ui[0]}{icon('arrow')}</a><a href="#demo" class="btn outline">{t['tryit']}</a></div>
-<small class="trust">{t['trust']}</small>
+<p>{t['body']}</p><div class="actions"><a href="#pricing" class="btn">{ui[0]}{icon('arrow')}</a><a href="#demo" class="btn outline">{icon('screen')}{t['tryit']}</a></div>
+<small class="trust">{trust}</small>
 </div></div></section>
 <div class="strip"><div class="wrap benefits">{benefits}</div></div>
 <section class="wrap block demo" id="demo">
@@ -116,7 +121,7 @@ def page(lang,t):
 <small id="artwork" hidden>{ui[11]}</small>
 </div>
 </div>
-<div class="stockDeal"><div><h3>{pack[0]} · {pack[1]} ({pack[2]})</h3><p>{pack[4]}</p></div><a class="offer" href="#contact" data-option="3" data-count="5">{pack[5]}{icon('arrow')}</a></div>
+<div class="stockDeal">{icon('parcel')}<div><h3>{pack[0]} · {pack[1]} ({pack[2]})</h3><p>{pack[4]}</p></div><a class="offer" href="#contact" data-option="3" data-count="5">{pack[5]}{icon('arrow')}</a></div>
 <a class="btn outline estimate" href="#margin">{ui[17]}{icon('arrow')}</a>
 <a class="offer commission" href="#contact" data-option="6">{t['commission']}{icon('arrow')}</a></section>
 <section id="diagnostics" class="wrap block">

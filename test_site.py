@@ -88,6 +88,11 @@ with sync_playwright() as pw:
                 page.locator('#pricing').screenshot(path=f'/tmp/pricing-{lang}-{w}.jpg')
                 page.screenshot(full_page=True,path=f'/tmp/long-{lang}-{w}.jpg',quality=84)
                 page.evaluate('window.scrollTo(0,0)')
+        page.click('#heroDrive')
+        assert page.locator('.display img').get_attribute('src').startswith('assets/drive.gif')
+        assert page.locator('#heroDrive').get_attribute('aria-pressed')=='true'
+        page.click('#heroDrive')
+        assert page.locator('#heroDrive').get_attribute('aria-pressed')=='false'
         page.locator('.swatch').nth(1).click()
         assert 'light-paint-red' in page.locator('.display img').get_attribute('src')
         page.click('#menu')
